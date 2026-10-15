@@ -14,7 +14,7 @@ class HomeController extends Controller
     {
         $sliders  = Slider::orderBy('position')->take(4)->get();
         $sambutan = Welcome::first();
-        $services = OperatingHours::all();
+        $clusters = OperatingHours::all();
         $latestNews = News::latest()->take(6)->get();
 
         // Galeri gabungan: foto utama berita + foto dari menu Galeri admin
@@ -37,6 +37,6 @@ class HomeController extends Controller
             ->values()
             ->take(12);
 
-        return view('welcome', compact('sliders', 'sambutan', 'services', 'latestNews', 'photos'));
+        return view('welcome', compact('sliders', 'sambutan', 'clusters', 'latestNews', 'photos'));
     }
 }

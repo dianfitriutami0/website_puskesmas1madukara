@@ -623,222 +623,363 @@
 
     <main>
 
-        {{-- ================= SECTION 1: HERO CAROUSEL ================= --}}
-        <section id="beranda" aria-label="Slider utama">
-            @if ($sliders->isNotEmpty())
-                <div class="swiper hero-swiper">
-                    <div class="swiper-wrapper">
-                        @foreach ($sliders as $slide)
-                            <div class="swiper-slide hero-slide">
-                                <img src="{{ $img($slide->image) }}"
-                                     alt="{{ $slide->title ?: 'Slide ' . $slide->position }}"
-                                     onerror="this.onerror=null;this.src='{{ $placeholder }}'">
-                                @if ($slide->title)
-                                    <div class="hero-caption"><h2>{{ $slide->title }}</h2></div>
-                                @endif
-                            </div>
-                        @endforeach
+    {{-- ================= SECTION 1: HERO CAROUSEL ================= --}}
+<section id="beranda" aria-label="Slider utama" style="width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important;">
+    @if ($sliders->isNotEmpty())
+        {{-- JIKA ADA FOTO SLIDER --}}
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                @foreach ($sliders as $slide)
+                    <div class="swiper-slide hero-slide">
+                        <img src="{{ $img($slide->image) }}"
+                             alt="{{ $slide->title ?: 'Slide ' . $slide->position }}"
+                             onerror="this.onerror=null;this.src='{{ $placeholder }}'">
+                        @if ($slide->title)
+                            <div class="hero-caption"><h2>{{ $slide->title }}</h2></div>
+                        @endif
                     </div>
-                    <div class="swiper-pagination"></div>
-                    <div class="swiper-button-prev"></div>
-                    <div class="swiper-button-next"></div>
-                </div>
-            @else
-                <div class="hero-fallback">
-                    <div>
-                        <h1>{{ $namaPuskesmas }}</h1>
-                        <p>{{ $alamat }}</p>
-                    </div>
+                @endforeach
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    @else
+        {{-- JIKA SLIDER KOSONG / TAMPILAN HIJAU FALLBACK --}}
+        <div class="hero-fallback">
+            <div class="hero-fallback-content">
+                <h1>{{ $namaPuskesmas }}</h1>
+                <p>{{ $alamat }}</p>
+            </div>
+        </div>
+    @endif
+
+    {{-- KUNCI RASIO 1920 x 800 (800 / 1920 = 41.67vw) --}}
+    <style>
+        .hero-swiper,
+        .hero-swiper .swiper-wrapper,
+        .hero-swiper .swiper-slide,
+        .hero-slide,
+        .hero-fallback {
+            width: 100% !important;
+            height: 41.67vw !important; /* Proporsi persis 1920 x 800 */
+            min-height: 400px !important; /* Batas aman di layar HP/tablet */
+            max-height: 550px !important; /* Kunci tinggi maksimal 800px di layar 1920px */
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .hero-slide img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center !important;
+            display: block !important;
+        }
+
+        .hero-fallback {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            padding: 0 24px !important;
+            box-sizing: border-box !important;
+        }
+
+        .hero-fallback-content h1 {
+            font-size: clamp(26px, 3.5vw, 48px) !important;
+            font-weight: 800 !important;
+            color: #ffffff !important;
+            margin-bottom: 12px !important;
+        }
+
+        .hero-fallback-content p {
+            font-size: clamp(14px, 1.4vw, 18px) !important;
+            color: rgba(255, 255, 255, 0.9) !important;
+            max-width: 750px !important;
+            margin: 0 auto !important;
+            line-height: 1.6 !important;
+        }
+    </style>
+</section>    
+    
+      {{-- ================= SECTION 2: SAMBUTAN KEPALA PUSKESMAS ================= --}}
+<section id="sambutan" class="welcome-section" style="padding: 20px 20px;">
+    {{-- max-width dinaikkan ke 1240px dan width 95% agar kotak tulisan jauh lebih panjang --}}
+    <div class="welcome-container" style="max-width: 1240px; width: 95%; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: stretch; justify-content: center;">
+
+        <div class="welcome-profile-card reveal reveal-left" style="margin: 0; width: 100%;">
+            <div class="welcome-photo-frame">
+                <img src="{{ $img($sambutan->foto ?? null) }}"
+                     alt="{{ $sambutan->nama_lengkap ?? 'Kepala Puskesmas' }}"
+                     onerror="this.onerror=null;this.src='{{ $placeholder }}'">
+            </div>
+            <div class="welcome-profile-info">
+                <h3>{{ $sambutan ? $sambutan->nama_lengkap . ($sambutan->gelar ? ', ' . $sambutan->gelar : '') : 'Nama Kepala Puskesmas' }}</h3>
+                <p>{{ $sambutan->jabatan ?? 'Kepala Puskesmas' }}</p>
+            </div>
+        </div>
+
+        <div class="welcome-text-card reveal reveal-right" style="margin: 0; width: 100%; padding: 36px 40px;">
+            <span class="welcome-tag">SAMBUTAN KEPALA PUSKESMAS</span>
+            <div class="welcome-header">
+                <h2>Selamat Datang di {{ $namaPuskesmas }}</h2>
+            </div>
+
+            @if ($quote)
+                <div class="welcome-quote-box">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <p>{{ $quote }}</p>
                 </div>
             @endif
-        </section>
 
-        {{-- ================= SECTION 2: SAMBUTAN KEPALA PUSKESMAS ================= --}}
-        <section id="sambutan" class="welcome-section">
-            <div class="welcome-container">
+            <div class="welcome-body-text">
+                @foreach ($bodyParas as $paragraph)
+                    <p>{{ $paragraph }}</p>
+                @endforeach
+            </div>
+        </div>
 
-                <div class="welcome-profile-card reveal reveal-left">
-                    <div class="welcome-photo-frame">
-                        <img src="{{ $img($sambutan->foto ?? null) }}"
-                             alt="{{ $sambutan->nama_lengkap ?? 'Kepala Puskesmas' }}"
-                             onerror="this.onerror=null;this.src='{{ $placeholder }}'">
-                    </div>
-                    <div class="welcome-profile-info">
-                        <h3>{{ $sambutan ? $sambutan->nama_lengkap . ($sambutan->gelar ? ', ' . $sambutan->gelar : '') : 'Nama Kepala Puskesmas' }}</h3>
-                        <p>{{ $sambutan->jabatan ?? 'Kepala Puskesmas' }}</p>
-                    </div>
-                </div>
+    </div>
+</section>
 
-                <div class="welcome-text-card reveal reveal-right">
-                    <span class="welcome-tag">SAMBUTAN KEPALA PUSKESMAS</span>
-                    <div class="welcome-header">
-                        <h2>Selamat Datang di {{ $namaPuskesmas }}</h2>
-                    </div>
+    {{-- ================= SECTION 3: JADWAL PELAYANAN (KLASTER ILP) ================= --}}
+<section id="jam-pelayanan" class="section hours-section" style="padding: 30px 20px;">
 
-                    @if ($quote)
-                        <div class="welcome-quote-box">
-                            <i class="fa-solid fa-quote-left"></i>
-                            <p>{{ $quote }}</p>
+    <div class="container" style="max-width: 98%; width: 100%; margin: 0 auto; padding: 0;">
+
+        <div class="sec-head reveal" style="margin-bottom: 28px; text-align: center;">
+            <span class="eyebrow"><i class="fa-regular fa-hospital"></i> Jadwal Pelayanan</span>
+            <br>
+            <h2 style="font-size: 36px; font-weight: 800; display: inline-block; background: linear-gradient(135deg, #0f172a 20%, #0d9488 100%); -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important; letter-spacing: -0.5px; margin-bottom: 8px;">
+                Jadwal Pelayanan Puskesmas Madukara 1
+            </h2>
+           
+        </div>
+
+        {{-- Cluster Grid: 4 Kolom, Jarak Lebih Lebar, Item Sama Tinggi (stretch) --}}
+<div class="hours-grid" style="display: grid; width: 90%; margin: 0 auto; gap: 40px; grid-template-columns: repeat(4, 1fr); align-items: stretch;">
+
+            @php
+                $clusterStyles = [
+                    'klaster-2' => [
+                        'bg' => '#d1fae5',
+                        'icon_bg' => '#ecfdf5',
+                        'icon_color' => '#065f46',
+                        'accent' => '#10b981',
+                        'badge_bg' => '#d1fae5',
+                        'badge_color' => '#065f46',
+                        'gradient' => 'linear-gradient(135deg, #10b981, #059669)',
+                    ],
+                    'klaster-3' => [
+                        'bg' => '#dbeafe',
+                        'icon_bg' => '#eff6ff',
+                        'icon_color' => '#1e40af',
+                        'accent' => '#3b82f6',
+                        'badge_bg' => '#dbeafe',
+                        'badge_color' => '#1e40af',
+                        'gradient' => 'linear-gradient(135deg, #3b82f6, #2563eb)',
+                    ],
+                    'klaster-4' => [
+                        'bg' => '#ffedd5',
+                        'icon_bg' => '#fff7ed',
+                        'icon_color' => '#9a3412',
+                        'accent' => '#f97316',
+                        'badge_bg' => '#ffedd5',
+                        'badge_color' => '#9a3412',
+                        'gradient' => 'linear-gradient(135deg, #f97316, #ea580c)',
+                    ],
+                    'lintas-klaster' => [
+                        'bg' => '#e0f2fe',
+                        'icon_bg' => '#f0f9ff',
+                        'icon_color' => '#0c4a6e',
+                        'accent' => '#0ea5e9',
+                        'badge_bg' => '#e0f2fe',
+                        'badge_color' => '#0c4a6e',
+                        'gradient' => 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                    ],
+                ];
+            @endphp
+
+            @foreach($clusters as $clusterIndex => $cluster)
+                @php
+                    $style = $clusterStyles[$cluster['id']] ?? [
+                        'bg' => '#f3f4f6',
+                        'icon_bg' => '#f9fafb',
+                        'icon_color' => '#374151',
+                        'accent' => '#6b7280',
+                        'badge_bg' => '#f3f4f6',
+                        'badge_color' => '#374151',
+                        'gradient' => 'linear-gradient(135deg, #6b7280, #4b5563)',
+                    ];
+                    $icon = $cluster['icon'] ?? 'fa-circle';
+                    $layanan = $cluster['layanan'] ?? [];
+                @endphp
+
+                <article class="hour-card reveal" style="--d: {{ $clusterIndex * 90 }}ms; background: #ffffff; border: 2px solid #10b981; padding: 22px 18px; border-radius: 20px; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08); display: flex; flex-direction: column; justify-content: flex-start; height: 100%;">
+                    {{-- Cluster Header --}}
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px solid #f1f5f9;">
+                        <div style="width: 44px; height: 44px; background: #ecfdf5; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.15); flex-shrink: 0;">
+                            <i class="fa-solid {{ $icon }}" style="font-size: 20px; color: #10b981;"></i>
                         </div>
-                    @endif
+                        <div style="flex: 1; min-width: 0;">
+                            <span style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #10b981; display: block;">Klaster ILP</span>
+                            <h3 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.25; word-break: break-word;">{{ $cluster['nama'] }}</h3>
+                        </div>
+                    </div>
 
-                    <div class="welcome-body-text">
-                        @foreach ($bodyParas as $paragraph)
-                            <p>{{ $paragraph }}</p>
+                    {{-- Services List (Memanjang ke bawah secara konsisten) --}}
+                    <div style="display: flex; flex-direction: column; gap: 9px; flex: 1;">
+                        @foreach($layanan as $layananItem)
+                            @php
+                                $is24Jam = stripos($layananItem['jadwal'] ?? '', '24') !== false;
+                                $jadwalBadge = $layananItem['jadwal'] ?? '-';
+                            @endphp
+                            <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; transition: all 0.2s; gap: 8px;">
+                                <div style="flex: 1; min-width: 0;">
+                                    <span style="font-size: 13px; font-weight: 600; color: #1e293b; line-height: 1.35; display: block;">{{ $layananItem['nama'] ?? '-' }}</span>
+                                </div>
+                                <span style="font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 14px; background: {{ $is24Jam ? '#fef2f2' : '#ecfdf5' }}; color: {{ $is24Jam ? '#dc2626' : '#047857' }}; border: 1px solid {{ $is24Jam ? '#fecaca' : '#a7f3d0' }}; white-space: nowrap; flex-shrink: 0; letter-spacing: 0.2px;">
+                                    @if($is24Jam)
+                                        <i class="fa-solid fa-clock" style="margin-right: 3px;"></i>
+                                    @endif
+                                    {{ $jadwalBadge }}
+                                </span>
+                            </div>
                         @endforeach
                     </div>
-                </div>
+                </article>
+            @endforeach
+        </div>
 
-            </div>
-        </section>
-
-        {{-- ================= SECTION 3: JAM PELAYANAN ================= --}}
-        <section id="jam-pelayanan" class="section hours-section">
-            <div class="container">
-                <div class="sec-head reveal">
-                    <span class="eyebrow"><i class="fa-regular fa-clock"></i> Layanan Kami</span>
-                    <h2>Jam Pelayanan</h2>
-                    <p>Informasi hari dan jam buka setiap unit pelayanan agar kunjungan Anda lebih nyaman.</p>
-                </div>
-
-                <div class="hours-grid">
-                    @foreach ($services as $i => $service)
-                        <article class="hour-card reveal" style="--d: {{ $i * 90 }}ms">
-                            <div class="hour-top">
-                                <div class="hour-icon"><i class="fa-solid {{ $serviceIcons[$i] ?? 'fa-notes-medical' }}"></i></div>
-                                @if (stripos($service['jam'] ?? '', '24') !== false)
-                                    <span class="hour-badge">24 JAM</span>
-                                @endif
-                            </div>
-                            <h3>{{ $service['nama'] }}</h3>
-
-                            <div class="hour-row">
-                                <i class="fa-regular fa-calendar-days"></i>
-                                <div><small>Hari</small><strong>{{ $service['hari'] }}</strong></div>
-                            </div>
-                            <div class="hour-row">
-                                <i class="fa-regular fa-clock"></i>
-                                <div><small>Jam</small><strong>{{ $service['jam'] }}</strong></div>
-                            </div>
-
-                            @if (! empty($service['keterangan']))
-                                <p class="hour-note">{{ $service['keterangan'] }}</p>
-                            @endif
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        </section>
+    </div>
+</section>
 
         {{-- ================= SECTION 4: BERITA PUSKESMAS ================= --}}
-        <section id="berita" class="section news-section">
-            <div class="container">
-                <div class="news-head reveal">
-                    <div class="sec-head is-left">
-                        <span class="eyebrow"><i class="fa-regular fa-newspaper"></i> Informasi Terkini</span>
-                        <h2>Berita Puskesmas</h2>
-                    </div>
-                    <div class="news-actions">
-                        @if ($latestNews->isNotEmpty())
-                            <button type="button" class="nav-circle news-prev" aria-label="Berita sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" class="nav-circle news-next" aria-label="Berita berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-                        @endif
-                        <a href="{{ route('news.index') }}" class="btn-primary">Lihat Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
+<section id="berita" class="section news-section" style="padding: 40px 0;">
+    <div class="container" style="padding-left: 1rem; padding-right: 1rem;">
+        <div class="news-head reveal" style="margin-bottom: 24px;">
+            <div class="sec-head is-left">
+                <span class="eyebrow"><i class="fa-regular fa-newspaper"></i> Informasi Terkini</span>
+                <h2>Berita Puskesmas</h2>
+            </div>
+            <div class="news-actions">
                 @if ($latestNews->isNotEmpty())
-                    <div class="swiper news-swiper reveal">
-                        <div class="swiper-wrapper">
-                            @foreach ($latestNews as $item)
-                                <div class="swiper-slide">
-                                    <a href="{{ route('news.show', $item->slug) }}" class="news-card">
-                                        <div class="news-thumb">
-                                            <img src="{{ $img($item->image) }}" alt="{{ $item->title }}" loading="lazy"
-                                                 onerror="this.onerror=null;this.src='{{ $placeholder }}'">
-                                            <span class="badge-cat">Berita</span>
-                                            <span class="badge-date"><i class="fa-regular fa-calendar"></i> {{ $item->created_at->translatedFormat('d M Y') }}</span>
-                                        </div>
-                                        <div class="news-body">
-                                            <h3>{{ $item->title }}</h3>
-                                            <p>{{ $item->excerpt }}</p>
-                                            <span class="news-more">Baca selengkapnya <i class="fa-solid fa-arrow-right"></i></span>
-                                        </div>
-                                    </a>
-                                </div>
-                            @endforeach
-                        </div>
-                        <div class="swiper-pagination"></div>
-                    </div>
-                @else
-                    <div class="empty-state reveal"><i class="fa-regular fa-newspaper" style="font-size:28px;margin-bottom:10px;"></i><br>Belum ada berita yang dipublikasikan.</div>
+                    <button type="button" class="nav-circle news-prev" aria-label="Berita sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" class="nav-circle news-next" aria-label="Berita berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
                 @endif
+                <a href="{{ route('news.index') }}" class="btn-primary">Lihat Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
             </div>
-        </section>
+        </div>
 
-        {{-- ================= SECTION 5: GALERI FOTO ================= --}}
-        <section id="galeri" class="section gallery-section">
-            <div class="container">
-                <div class="sec-head reveal">
-                    <span class="eyebrow"><i class="fa-regular fa-images"></i> Dokumentasi</span>
-                    <h2>Galeri Foto</h2>
-                    <p>Momen kegiatan dan pelayanan di {{ $namaPuskesmas }}. Klik foto untuk memperbesar.</p>
-                </div>
-
-                @if ($photos->isNotEmpty())
-                    <div class="gallery-grid" id="gallery-grid">
-                        @foreach ($photos as $photo)
-                            <button type="button" class="g-item reveal" style="--d: {{ ($loop->index % 8) * 60 }}ms"
-                                    data-src="{{ $img($photo->image) }}"
-                                    data-title="{{ $photo->title ?: 'Dokumentasi Puskesmas' }}"
-                                    aria-label="Perbesar foto: {{ $photo->title ?: 'Dokumentasi Puskesmas' }}">
-                                <img src="{{ $img($photo->image) }}" alt="{{ $photo->title ?: 'Dokumentasi Puskesmas' }}" loading="lazy"
-                                     onerror="this.onerror=null;this.src='{{ $placeholder }}'">
-                                <span class="g-source">{{ $photo->source }}</span>
-                                <span class="g-zoom"><i class="fa-solid fa-expand"></i></span>
-                                <span class="g-overlay"><span>{{ $photo->title ?: 'Dokumentasi Puskesmas' }}</span></span>
-                            </button>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="empty-state reveal"><i class="fa-regular fa-images" style="font-size:28px;margin-bottom:10px;"></i><br>Belum ada foto dokumentasi.</div>
-                @endif
-            </div>
-        </section>
-
-        {{-- ================= SECTION 6: PETA LOKASI ================= --}}
-        <section id="lokasi" class="section map-section">
-            <div class="container">
-                <div class="sec-head reveal">
-                    <span class="eyebrow"><i class="fa-solid fa-location-dot"></i> Temukan Kami</span>
-                    <h2>Lokasi Puskesmas</h2>
-                    <p>Kunjungi kami dan dapatkan pelayanan kesehatan terbaik.</p>
-                </div>
-
-                <div class="map-card reveal">
-                    <div class="map-inner">
-                        <div class="map-top">
-                            <div class="map-place">
-                                <div class="map-pin"><i class="fa-solid fa-hospital"></i></div>
-                                <div>
-                                    <strong>{{ $namaPuskesmas }}</strong>
-                                    <span>{{ $alamat }}</span>
+        @if ($latestNews->isNotEmpty())
+            <div class="swiper news-swiper reveal">
+                <div class="swiper-wrapper">
+                    @foreach ($latestNews as $item)
+                        <div class="swiper-slide">
+                            <a href="{{ route('news.show', $item->slug) }}" class="news-card">
+                                <div class="news-thumb">
+                                    <img src="{{ $img($item->image) }}" alt="{{ $item->title }}" loading="lazy"
+                                         onerror="this.onerror=null;this.src='{{ $placeholder }}'">
+                                    <span class="badge-cat">Berita</span>
+                                    <span class="badge-date"><i class="fa-regular fa-calendar"></i> {{ $item->created_at->translatedFormat('d M Y') }}</span>
                                 </div>
-                            </div>
-                            <a href="{{ $mapsLink }}" target="_blank" rel="noopener" class="btn-ghost"><i class="fa-solid fa-diamond-turn-right"></i> Petunjuk Arah</a>
+                                <div class="news-body" style="padding: 16px;">
+                                    <h3>{{ $item->title }}</h3>
+                                    <p>{{ $item->excerpt }}</p>
+                                    <span class="news-more">Baca selengkapnya <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </a>
                         </div>
-                        <div class="map-frame">
-                            <iframe src="{{ config('puskesmas.maps_embed_url') }}"
-                                    allowfullscreen loading="lazy"
-                                    referrerpolicy="no-referrer-when-downgrade"
-                                    title="Peta lokasi {{ $namaPuskesmas }}"></iframe>
+                    @endforeach
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        @else
+            <div class="empty-state reveal" style="padding: 30px 15px;"><i class="fa-regular fa-newspaper" style="font-size:28px;margin-bottom:10px;"></i><br>Belum ada berita yang dipublikasikan.</div>
+        @endif
+    </div>
+</section>
+
+     {{-- ================= SECTION 5: GALERI FOTO ================= --}}
+<section id="galeri" class="section gallery-section" style="padding: 35px 0;">
+    <div class="container" style="max-width: 90%; width: 100%; margin: 0 auto; padding-left: 48px; padding-right: 48px;">
+        
+        {{-- Jarak judul ke foto tetap proporsional dan tidak menempel --}}
+        <div class="sec-head reveal" style="margin-bottom: 20px;">
+            <span class="eyebrow" style="margin-bottom: 6px; display: inline-block;">
+                <i class="fa-regular fa-images"></i> Dokumentasi
+            </span>
+            <h2 style="margin: 0; padding: 10px 0;">Galeri Foto</h2>
+        </div>
+
+        @if ($photos->isNotEmpty())
+            <div class="gallery-grid" id="gallery-grid" style="gap: 24px; padding: 16px 0;">
+                @foreach ($photos as $photo)
+                    <button type="button" class="g-item reveal" style="--d: {{ ($loop->index % 8) * 60 }}ms"
+                            data-src="{{ $img($photo->image) }}"
+                            data-title="{{ $photo->title ?: 'Dokumentasi Puskesmas' }}"
+                            aria-label="Perbesar foto: {{ $photo->title ?: 'Dokumentasi Puskesmas' }}">
+                        <img src="{{ $img($photo->image) }}" alt="{{ $photo->title ?: 'Dokumentasi Puskesmas' }}" loading="lazy"
+                             onerror="this.onerror=null;this.src='{{ $placeholder }}'">
+                        <span class="g-source">{{ $photo->source }}</span>
+                        <span class="g-zoom"><i class="fa-solid fa-expand"></i></span>
+                        <span class="g-overlay"><span>{{ $photo->title ?: 'Dokumentasi Puskesmas' }}</span></span>
+                    </button>
+                @endforeach
+            </div>
+        @else
+            <div class="empty-state reveal" style="padding: 48px 24px;"><i class="fa-regular fa-images" style="font-size:28px;margin-bottom:12px;"></i><br>Belum ada foto dokumentasi.</div>
+        @endif
+
+    </div>
+</section>
+
+       {{-- ================= SECTION 6: PETA LOKASI ================= --}}
+<section id="lokasi" class="section map-section" style="padding: 35px 0;">
+    <div class="container" style="max-width: 90%; width: 100%; margin: 0 auto; padding-left: 48px; padding-right: 48px;">
+        
+        <div class="sec-head reveal" style="margin-bottom: 28px;">
+            <span class="eyebrow" style="margin-bottom: 6px; display: inline-block;">
+                <i class="fa-solid fa-location-dot"></i> Temukan Kami
+            </span>
+            <h2 style="margin: 0; padding: 0;">Lokasi Puskesmas</h2>
+        </div>
+
+        {{-- Lebar dibuat FULL 100% --}}
+        <div class="map-card reveal" style="width: 100%; margin: 0 auto; overflow: hidden; border-radius: 16px;">
+            <div class="map-inner">
+                <div class="map-top" style="padding: 14px 20px;">
+                    <div class="map-place">
+                        <div class="map-pin"><i class="fa-solid fa-hospital"></i></div>
+                        <div>
+                            <strong>{{ $namaPuskesmas }}</strong>
+                            <span>{{ $alamat }}</span>
                         </div>
                     </div>
+                    <a href="{{ $mapsLink }}" target="_blank" rel="noopener" class="btn-ghost">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Petunjuk Arah
+                    </a>
+                </div>
+
+                {{-- ======================================================== --}}
+                {{-- [TITIK EDIT HEIGHT PETA DI SINI]                           --}}
+                {{-- Nilai saat ini: 240px (ceper/ramping).                   --}}
+                {{-- Ganti ke 200px (lebih ceper) atau 260px sesuai kebutuhan --}}
+                {{-- ======================================================== --}}
+                <div class="map-frame" style="width: 100%; height: 240px; overflow: hidden;">
+                    <iframe src="{{ config('puskesmas.maps_embed_url') }}"
+                            style="width: 100%; height: 100%; border: 0; display: block;"
+                            allowfullscreen loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Peta lokasi {{ $namaPuskesmas }}"></iframe>
                 </div>
             </div>
-        </section>
+        </div>
 
-    </main>
+    </div>
+</section>
+</main>
 
     {{-- ===================== FOOTER ===================== --}}
     <footer class="footer" id="kontak">

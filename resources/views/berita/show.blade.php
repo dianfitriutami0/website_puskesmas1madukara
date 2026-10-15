@@ -5,11 +5,22 @@
 @push('styles')
 <style>
     /* =========================================================
-       ARTICLE PAGE SPECIFIC STYLES
+       ARTICLE PAGE SPECIFIC STYLES (FULL-WIDTH)
     ========================================================= */
     .article-page {
-        padding-top: 40px;
+        width: 100%;
+        padding-top: 32px;
         padding-bottom: 80px;
+        box-sizing: border-box;
+    }
+
+    /* Article Container Full-Width */
+    .article-container {
+        width: 100%;
+        max-width: 100% !important;
+        margin: 0;
+        padding: 0 40px;
+        box-sizing: border-box;
     }
 
     /* Breadcrumb */
@@ -21,7 +32,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 8px 16px;
+        padding: 8px 18px;
         background: var(--mint);
         border-radius: 999px;
         font-size: 13px;
@@ -31,6 +42,7 @@
     .breadcrumb a {
         color: var(--primary-color);
         font-weight: 500;
+        text-decoration: none;
         transition: color 0.2s;
     }
 
@@ -43,38 +55,36 @@
         color: var(--muted);
     }
 
-    /* Article Container */
-    .article-container {
-        max-width: 800px;
-        margin: 0 auto;
-    }
-
     /* Article Header */
     .article-header {
         text-align: center;
-        margin-bottom: 40px;
+        margin-bottom: 36px;
+        width: 100%;
     }
 
     .article-category {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 6px 14px;
+        padding: 6px 16px;
         background: var(--mint);
         color: var(--primary-color);
         border-radius: 999px;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
         margin-bottom: 16px;
     }
 
     .article-title {
         font-family: 'League Spartan', sans-serif;
-        font-size: clamp(28px, 4vw, 40px);
+        font-size: clamp(28px, 4.5vw, 44px);
         font-weight: 800;
         color: var(--ink);
         line-height: 1.25;
         margin-bottom: 16px;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .article-meta {
@@ -83,7 +93,7 @@
         justify-content: center;
         gap: 20px;
         color: var(--muted);
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .article-meta-item {
@@ -103,46 +113,57 @@
         border-radius: 50%;
     }
 
-    /* Featured Image */
+    /* Featured Image (Full Width & Responsive) */
     .article-featured-image {
+        width: 100%;
         margin-bottom: 40px;
         border-radius: var(--radius);
         overflow: hidden;
         box-shadow: var(--shadow-lg);
+        background: #f1f5f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
     .article-featured-image img {
         width: 100%;
-        height: auto;
+        max-height: 580px;
+        object-fit: cover;
         display: block;
         transition: transform 0.6s var(--ease);
     }
 
     .article-featured-image:hover img {
-        transform: scale(1.02);
+        transform: scale(1.01);
     }
 
-    /* Article Content */
+    /* Article Content (Full Width) */
     .article-content {
+        width: 100%;
         background: #fff;
         border-radius: var(--radius);
-        padding: 40px;
+        padding: 48px;
         box-shadow: var(--shadow-md);
         border: 1px solid rgba(4, 120, 87, 0.08);
+        box-sizing: border-box;
     }
 
-    .article-content p {
-        font-size: 15px;
-        line-height: 1.85;
+    .article-text {
+        font-size: 16px;
+        line-height: 1.9;
         color: #475569;
-        margin-bottom: 20px;
     }
 
-    .article-content p:last-child {
+    .article-text p {
+        margin-bottom: 24px;
+    }
+
+    .article-text p:last-child {
         margin-bottom: 0;
     }
 
-    .article-content strong {
+    .article-text strong {
         color: var(--ink);
         font-weight: 600;
     }
@@ -152,9 +173,10 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-top: 40px;
-        padding-top: 30px;
+        margin-top: 48px;
+        padding-top: 28px;
         border-top: 1px solid var(--line);
+        width: 100%;
     }
 
     .share-label {
@@ -172,12 +194,12 @@
 
     .share-buttons {
         display: flex;
-        gap: 10px;
+        gap: 12px;
     }
 
     .share-btn {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -187,10 +209,11 @@
         transition: all 0.25s var(--ease);
         border: none;
         cursor: pointer;
+        text-decoration: none;
     }
 
     .share-btn:hover {
-        transform: translateY(-3px) scale(1.1);
+        transform: translateY(-3px) scale(1.08);
     }
 
     .share-btn.whatsapp { background: #25D366; }
@@ -202,31 +225,25 @@
     .share-btn.twitter { background: #1DA1F2; }
     .share-btn.twitter:hover { box-shadow: 0 6px 20px rgba(29, 161, 242, 0.4); }
 
-    .share-btn.link {
-        background: var(--primary-color);
-    }
-    .share-btn.link:hover { box-shadow: 0 6px 20px rgba(4, 120, 87, 0.4); }
-
-    .share-btn.copy {
-        background: var(--muted);
-    }
+    .share-btn.copy { background: var(--muted); }
     .share-btn.copy:hover { box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4); }
 
     /* Related Articles */
     .related-section {
         margin-top: 80px;
+        width: 100%;
     }
 
     .related-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 24px;
+        margin-bottom: 28px;
     }
 
     .related-title {
         font-family: 'League Spartan', sans-serif;
-        font-size: 24px;
+        font-size: 26px;
         font-weight: 700;
         color: var(--ink);
         display: flex;
@@ -245,7 +262,8 @@
     .related-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
+        gap: 28px;
+        width: 100%;
     }
 
     @media (max-width: 992px) {
@@ -268,6 +286,8 @@
         border: 1px solid rgba(4, 120, 87, 0.1);
         box-shadow: var(--shadow-sm);
         transition: all 0.35s var(--ease);
+        display: flex;
+        flex-direction: column;
     }
 
     .related-card:hover {
@@ -277,7 +297,7 @@
     }
 
     .related-card-image {
-        height: 160px;
+        height: 190px;
         overflow: hidden;
         background: var(--mint);
     }
@@ -294,11 +314,14 @@
     }
 
     .related-card-body {
-        padding: 20px;
+        padding: 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
     }
 
     .related-card-date {
-        font-size: 12px;
+        font-size: 13px;
         color: var(--primary-color);
         font-weight: 600;
         margin-bottom: 8px;
@@ -308,10 +331,10 @@
     }
 
     .related-card-title {
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 600;
         color: var(--ink);
-        line-height: 1.4;
+        line-height: 1.45;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
@@ -321,28 +344,6 @@
 
     .related-card:hover .related-card-title {
         color: var(--primary-color);
-    }
-
-    /* Back Button */
-    .back-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 20px;
-        background: #fff;
-        color: var(--primary-color);
-        border: 1px solid var(--primary-color);
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 600;
-        transition: all 0.25s var(--ease);
-        margin-bottom: 32px;
-    }
-
-    .back-button:hover {
-        background: var(--primary-color);
-        color: #fff;
-        transform: translateX(-4px);
     }
 
     /* Toast Notification */
@@ -374,15 +375,20 @@
         color: var(--success);
     }
 
-    /* Responsive */
+    /* Mobile Responsive */
     @media (max-width: 768px) {
+        .article-container {
+            padding: 0 16px;
+        }
+
         .article-content {
-            padding: 24px;
+            padding: 24px 20px;
         }
 
         .article-share {
             flex-direction: column;
             gap: 16px;
+            align-items: flex-start;
         }
 
         .article-meta {
@@ -404,7 +410,7 @@
                 <i class="fa-solid fa-chevron-right"></i>
                 <a href="{{ route('news.index') }}">Berita</a>
                 <i class="fa-solid fa-chevron-right"></i>
-                <span>{{ Str::limit($news->title, 30) }}</span>
+                <span>{{ Str::limit($news->title, 40) }}</span>
             </div>
         </nav>
 
@@ -468,7 +474,7 @@
                        title="Bagikan ke Twitter">
                         <i class="fa-brands fa-x-twitter"></i>
                     </a>
-                    <button onclick="copyLink()" class="share-btn copy" title="Salin tautan">
+                    <button type="button" onclick="copyLink()" class="share-btn copy" title="Salin tautan">
                         <i class="fa-solid fa-link"></i>
                     </button>
                 </div>

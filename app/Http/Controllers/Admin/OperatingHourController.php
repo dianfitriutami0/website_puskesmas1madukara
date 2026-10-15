@@ -10,21 +10,48 @@ class OperatingHourController extends Controller
 {
     public function edit()
     {
-        return view('admin.jam-pelayanan.edit', ['services' => OperatingHours::all()]);
+        $clusters = OperatingHours::all();
+        return view('admin.jam-pelayanan.edit', ['clusters' => $clusters]);
     }
 
     public function update(Request $request)
     {
-        $data = $request->validate([
-            'services'              => ['required', 'array', 'size:4'],
-            'services.*.nama'       => ['required', 'string', 'max:60'],
-            'services.*.hari'       => ['required', 'string', 'max:80'],
-            'services.*.jam'        => ['required', 'string', 'max:80'],
-            'services.*.keterangan' => ['nullable', 'string', 'max:150'],
+        $request->validate([
+            'clusters' => ['required', 'array', 'size:4'],
+            'clusters.*.id' => ['required', 'string', 'max:30'],
+            'clusters.*.nama' => ['required', 'string', 'max:60'],
+            'clusters.*.icon' => ['nullable', 'string', 'max:50'],
+            'clusters.*.warna' => ['nullable', 'string', 'max:20'],
+            'clusters.*.layanan' => ['required', 'array'],
+            'clusters.*.layanan.*.nama' => ['required', 'string', 'max:100'],
+            'clusters.*.layanan.*.jadwal' => ['required', 'string', 'max:50'],
         ]);
 
-        OperatingHours::save($data['services']); // menulis ulang operating_hours.json
+        $clusters = [];
 
-        return back()->with('success', 'Jam pelayanan berhasil disimpan.');
+        foreach ($request->input('clusters') as $cluster) {
+            $layanan = [];
+
+            foreach (($cluster['layanan'] ?? []) as $l) {
+                if (!empty(trim($l['nama'] ?? ''))) {
+                    $layanan[] = [
+                        'nama' => trim($l['nama']),
+                        'jadwal' => trim($l['jadwal']) ?: '-',
+                    ];
+                }
+            }
+
+            $clusters[] = [
+                'id' => $cluster['id'] ?? '',
+                'nama' => trim($cluster['nama']),
+                'icon' => $cluster['icon'] ?? 'fa-circle',
+                'warna' => $cluster['warna'] ?? 'hijau',
+                'layanan' => $layanan,
+            ];
+        }
+
+        OperatingHours::save($clusters);
+
+        return back()->with('success', 'Jadwal pelayanan berhasil disimpan.');
     }
 }
