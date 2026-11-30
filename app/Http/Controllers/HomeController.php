@@ -13,7 +13,7 @@ class HomeController extends Controller
     public function index()
     {
         $sliders  = Slider::orderBy('position')->take(4)->get();
-        $sambutan = Welcome::first();
+        $sambutan = Welcome::first() ?? new Welcome(['jabatan' => 'Kepala Puskesmas']);
         $clusters = OperatingHours::all();
         $latestNews = News::latest()->take(6)->get();
 
