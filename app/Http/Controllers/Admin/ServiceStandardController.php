@@ -3,99 +3,79 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\ServiceStandard;
+use App\Support\ServiceStandards;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class ServiceStandardController extends Controller
 {
-    public function index()
+    public function edit()
     {
-        $services = ServiceStandard::orderBy('urutan')->orderBy('id')->paginate(10);
-        return view('admin.service-standards.index', compact('services'));
+        $cover     = ServiceStandards::cover();
+        $standards = ServiceStandards::all();
+
+        return view('admin.service-standards.edit', compact('cover', 'standards'));
     }
 
-    public function create()
-    {
-        return view('admin.service-standards.create');
-    }
-
-    public function store(Request $request)
+    public function update(Request $request)
     {
         $request->validate([
-            'nama' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:service_standards,slug',
-            'deskripsi' => 'nullable|string',
-            'konten' => 'nullable|string',
-            'icon' => 'nullable|string|max:100',
-            'urutan' => 'nullable|integer|min:0',
+            'cover.title'         => ['required', 'string', 'max:150'],
+            'cover.description'   => ['nullable', 'string', 'max:500'],
+            'cover.image'         => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:6144'],
+            'items'               => ['required', 'array'],
+            'items.*.slug'        => ['required', 'string'],
+            'items.*.nama'        => ['required', 'string', 'max:120'],
+            'items.*.description' => ['nullable', 'string', 'max:500'],
+            'items.*.image'       => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:6144'],
         ]);
 
-        $data = $request->all();
-        $data['slug'] = $request->slug ?: Str::slug($request->nama);
+        // 1. Simpan Poster Sampul Utama (Standar Pelayanan Publik)
+        $existingCover = ServiceStandards::cover();
+        $coverImage    = $existingCover['image'] ?? null;
 
-        ServiceStandard::create($data);
+        if ($request->hasFile('cover.image')) {
+            if (!empty($coverImage) && Storage::disk('public')->exists($coverImage)) {
+                Storage::disk('public')->delete($coverImage);
+            }
+            $coverImage = $request->file('cover.image')->store('standar-layanan', 'public');
+        }
 
-        return redirect()
-            ->route('admin.service-standards.index')
-            ->with('success', 'Standar layanan berhasil ditambahkan.');
-    }
-
-    public function edit(ServiceStandard $serviceStandard)
-    {
-        return view('admin.service-standards.edit', compact('serviceStandard'));
-    }
-
-    public function update(Request $request, ServiceStandard $serviceStandard)
-    {
-        $request->validate([
-            'nama' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:service_standards,slug,' . $serviceStandard->id,
-            'deskripsi' => 'nullable|string',
-            'konten' => 'nullable|string',
-            'icon' => 'nullable|string|max:100',
-            'urutan' => 'nullable|integer|min:0',
-            'status' => 'nullable|boolean',
+        ServiceStandards::saveCover([
+            'title'       => $request->input('cover.title'),
+            'description' => $request->input('cover.description'),
+            'image'       => $coverImage,
         ]);
 
-        $data = $request->all();
-        if (empty($request->slug)) {
-            $data['slug'] = Str::slug($request->nama);
+        // 2. Simpan 9 Poster Standar Layanan Unit
+        $existingBySlug = [];
+        foreach (ServiceStandards::all() as $row) {
+            $existingBySlug[$row['slug']] = $row;
         }
 
-        $serviceStandard->update($data);
+        $updated = [];
+        foreach ($request->input('items', []) as $idx => $row) {
+            $slug     = $row['slug'];
+            $oldImage = $existingBySlug[$slug]['image'] ?? null;
+            $newImage = $oldImage;
 
-        return redirect()
-            ->route('admin.service-standards.index')
-            ->with('success', 'Standar layanan berhasil diperbarui.');
-    }
+            if ($request->hasFile("items.$idx.image")) {
+                if (!empty($oldImage) && Storage::disk('public')->exists($oldImage)) {
+                    Storage::disk('public')->delete($oldImage);
+                }
+                $newImage = $request->file("items.$idx.image")->store('standar-layanan', 'public');
+            }
 
-    public function destroy(ServiceStandard $serviceStandard)
-    {
-        $serviceStandard->delete();
-
-        return redirect()
-            ->route('admin.service-standards.index')
-            ->with('success', 'Standar layanan berhasil dihapus.');
-    }
-
-    public function toggleStatus(ServiceStandard $serviceStandard)
-    {
-        $serviceStandard->update(['status' => !$serviceStandard->status]);
-
-        return redirect()
-            ->route('admin.service-standards.index')
-            ->with('success', 'Status standar layanan berhasil diubah.');
-    }
-
-    public function reorder(Request $request)
-    {
-        $order = $request->input('order', []);
-
-        foreach ($order as $index => $id) {
-            ServiceStandard::where('id', $id)->update(['urutan' => $index]);
+            $updated[] = [
+                'slug'        => $slug,
+                'nama'        => trim($row['nama']),
+                'description' => trim($row['description'] ?? ''),
+                'image'       => $newImage,
+            ];
         }
 
-        return response()->json(['success' => true]);
+        ServiceStandards::save($updated);
+
+        return back()->with('success', 'Poster Sampul & seluruh Standar Layanan berhasil disimpan.');
     }
 }

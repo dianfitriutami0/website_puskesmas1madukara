@@ -18,6 +18,10 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\Public\PageController;
 use App\Http\Controllers\Public\ServiceStandardController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\EducationalVideoController;
+use App\Http\Controllers\Admin\SiteSettingController;
+use App\Http\Controllers\Admin\SkmInfographicController;
+use App\Http\Controllers\Admin\ServiceCharterController;
 
 // ---------- Publik ----------
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -72,14 +76,10 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::delete('/galeri/{gallery}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
 
     // Standar Layanan
-    Route::get('/standar-layanan', [AdminServiceStandardController::class, 'index'])->name('service-standards.index');
-    Route::get('/standar-layanan/create', [AdminServiceStandardController::class, 'create'])->name('service-standards.create');
-    Route::post('/standar-layanan', [AdminServiceStandardController::class, 'store'])->name('service-standards.store');
-    Route::get('/standar-layanan/{serviceStandard}/edit', [AdminServiceStandardController::class, 'edit'])->name('service-standards.edit');
-    Route::put('/standar-layanan/{serviceStandard}', [AdminServiceStandardController::class, 'update'])->name('service-standards.update');
-    Route::delete('/standar-layanan/{serviceStandard}', [AdminServiceStandardController::class, 'destroy'])->name('service-standards.destroy');
-    Route::post('/standar-layanan/{serviceStandard}/toggle-status', [AdminServiceStandardController::class, 'toggleStatus'])->name('service-standards.toggle-status');
-    Route::post('/standar-layanan/reorder', [AdminServiceStandardController::class, 'reorder'])->name('service-standards.reorder');
+    Route::get('standar-layanan', [\App\Http\Controllers\Admin\ServiceStandardController::class, 'edit'])
+    ->name('service-standards.index');
+    Route::put('standar-layanan', [\App\Http\Controllers\Admin\ServiceStandardController::class, 'update'])
+    ->name('service-standards.update');
 
     // Profil
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profiles.edit');
@@ -100,10 +100,29 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('/jenis-layanan/reorder', [ServiceTypeController::class, 'reorder'])->name('service-types.reorder');
 
     // Maklumat Layanan
-    Route::get('/maklumat-layanan', [ServiceCharterController::class, 'edit'])->name('service-charters.edit');
-    Route::put('/maklumat-layanan', [ServiceCharterController::class, 'update'])->name('service-charters.update');
+   Route::get('maklumat-layanan', [\App\Http\Controllers\Admin\ServiceCharterController::class, 'edit'])
+    ->name('service-charters.edit');
+   Route::put('maklumat-layanan', [\App\Http\Controllers\Admin\ServiceCharterController::class, 'update'])
+    ->name('service-charters.update');
 
     // Mutu Pelayanan
-    Route::get('/mutu-pelayanan', [ServiceQualityController::class, 'edit'])->name('service-qualities.edit');
-    Route::put('/mutu-pelayanan', [ServiceQualityController::class, 'update'])->name('service-qualities.update');
+    Route::get('mutu-pelayanan', [\App\Http\Controllers\Admin\ServiceQualityController::class, 'edit'])
+    ->name('service-qualities.edit');
+    Route::put('mutu-pelayanan', [\App\Http\Controllers\Admin\ServiceQualityController::class, 'update'])
+    ->name('service-qualities.update');
+
+    // Video Edukasi
+    Route::get('/video-edukasi', [EducationalVideoController::class, 'index'])->name('videos.index');
+    Route::post('/video-edukasi', [EducationalVideoController::class, 'store'])->name('videos.store');
+    Route::put('/video-edukasi/{video}', [EducationalVideoController::class, 'update'])->name('videos.update');
+    Route::delete('/video-edukasi/{video}', [EducationalVideoController::class, 'destroy'])->name('videos.destroy');
+
+    // Infografis SKM
+    Route::get('/infografis-skm', [SkmInfographicController::class, 'index'])->name('skm.index');
+    Route::post('/infografis-skm', [SkmInfographicController::class, 'store'])->name('skm.store');
+    Route::delete('/infografis-skm/{skm}', [SkmInfographicController::class, 'destroy'])->name('skm.destroy');
+
+    // Pengaturan Beranda, Kontak & Tautan
+    Route::get('/pengaturan-beranda', [SiteSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/pengaturan-beranda', [SiteSettingController::class, 'update'])->name('settings.update');
 });

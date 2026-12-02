@@ -12,28 +12,34 @@ use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
-    public function profile()
+        public function profile()
     {
-        $profile = Profile::first();
-        return view('public.pages.profile', compact('profile'));
+        $profile  = \App\Models\Profile::first();
+        $settings = \App\Models\SiteSetting::allAsArray();
+
+        return view('public.pages.profile', compact('profile', 'settings'));
     }
 
     public function visionMission()
     {
-        $profile = Profile::first();
-        return view('public.pages.vision-mission', compact('profile'));
+        $profile  = Profile::first();
+        $settings = \App\Models\SiteSetting::allAsArray();
+
+        return view('public.pages.vision-mission', compact('profile', 'settings'));
     }
 
     public function organizationStructure()
     {
-        $structure = OrganizationStructure::first();
-        return view('public.pages.organization-structure', compact('structure'));
+        $settings = \App\Models\SiteSetting::allAsArray();
+
+        return view('public.pages.organization-structure', compact('settings'));
     }
 
     public function serviceTypes()
     {
-        $services = ServiceType::where('status', true)->orderBy('urutan')->get();
-        return view('public.pages.service-types', compact('services'));
+        $settings = \App\Models\SiteSetting::allAsArray();
+
+        return view('public.service-types.index', compact('settings'));
     }
 
     public function serviceTypeDetail($slug)

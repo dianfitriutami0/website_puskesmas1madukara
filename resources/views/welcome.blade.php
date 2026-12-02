@@ -1,6 +1,7 @@
 @php
-    $namaPuskesmas = config('puskesmas.name', 'Puskesmas Madukara 1');
-    $alamat = 'Jl. Raya Madukara No.KM.5, Bugar Aji, Madukara, Kec. Madukara, Kab. Banjarnegara, Jawa Tengah 53482';
+    $namaPuskesmas = $settings['puskesmas_name'] ?? config('puskesmas.name', 'Puskesmas Madukara 1');
+    $alamat = $settings['address'] ?? 'Jl. Raya Madukara No.KM.5, Bugar Aji, Madukara, Kec. Madukara, Kab. Banjarnegara, Jawa Tengah 53482';
+    $logoPuskesmas = !empty($settings['logo_puskesmas']) ? asset('storage/' . $settings['logo_puskesmas']) : 'https://www.freepnglogos.com/uploads/logo-puskesmas-png/logo-puskesmas-lambang-baru-puskesmas-puskesmas-makale-3.png';
     $placeholder = 'data:image/svg+xml;utf8,' . rawurlencode(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">'
         . '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d1fae5"/><stop offset="1" stop-color="#bae6fd"/></linearGradient></defs>'
@@ -1349,1175 +1350,1155 @@
         }
 
 
-/* ================= SECTION: PENGADUAN, SURVEI & LAYANAN (ESTETIK & PROPORSIONAL) ================= */
-.puskesmas-feedback-section {
-    background: linear-gradient(180deg, #ffffff 0%, #effaf5 100%);
-    padding: 28px 0 48px 0;
-    overflow-x: clip;
-}
-
-.puskesmas-feedback-container {
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding-left: clamp(28px, 5vw, 76px);
-    padding-right: clamp(28px, 5vw, 76px);
-    box-sizing: border-box;
-}
-
-/* Proporsi Kolom Asimetris dengan Jarak Seimbang */
-.puskesmas-feedback-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 285px 0.95fr; /* Kolom 3 diperkecil dari 1.24fr menjadi 0.95fr */
-    gap: 36px; /* Jarak antarkolom diperbesar dari 24px menjadi 36px */
-    align-items: stretch;
-    margin-top: 16px;
-}
-
-@media (max-width: 1200px) {
-    .puskesmas-feedback-grid {
-        grid-template-columns: 1.15fr 270px 0.95fr;
-        gap: 28px;
-    }
-}
-
-@media (max-width: 992px) {
-    .puskesmas-feedback-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
-    }
-}
-
-/* Animasi Masuk Halus */
-@keyframes feedbackFadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes liveDotPulse {
-    0%, 100% {
-        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
-    }
-    50% {
-        box-shadow: 0 0 0 5px rgba(22, 163, 74, 0);
-    }
-}
-
-.feedback-anim-col {
-    animation: feedbackFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.feedback-anim-col:nth-child(2) {
-    animation-delay: 0.1s;
-}
-
-.feedback-anim-col:nth-child(3) {
-    animation-delay: 0.2s;
-}
-
-.skm-col-center {
-    align-items: center;
-}
-
-/* --- KOLOM 1: KARTU TAUTAN SP4N LAPOR! (ESTETIK & MODERN) --- */
-.lapor-embed-card {
-    position: relative;
-    flex: 1;
-    width: 100%;
-    height: 405px;
-    min-height: 405px;
-    background: #ffffff;
-    border: 1px solid rgba(16, 185, 129, 0.28);
-    border-radius: 18px;
-    padding: 13px;
-    box-shadow: 0 10px 28px rgba(6, 95, 70, 0.07);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    overflow: hidden;
-    box-sizing: border-box;
-    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-}
-
-.lapor-embed-card:hover {
-    border-color: rgba(5, 150, 105, 0.5);
-    box-shadow: 0 16px 34px rgba(5, 150, 105, 0.13);
-    transform: translateY(-2px);
-}
-
-/* Aksen Dekoratif Latar Belakang Kartu 1 */
-.lapor-bg-orb {
-    position: absolute;
-    top: -45px;
-    right: -45px;
-    width: 150px;
-    height: 150px;
-    border-radius: 999px;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.lapor-bg-watermark {
-    position: absolute;
-    right: -10px;
-    bottom: 54px;
-    font-size: 92px;
-    color: rgba(5, 150, 105, 0.045);
-    transform: rotate(-16deg);
-    pointer-events: none;
-    z-index: 0;
-    transition: transform 0.4s ease, color 0.4s ease;
-}
-
-.lapor-embed-card:hover .lapor-bg-watermark {
-    transform: rotate(-10deg) scale(1.05);
-    color: rgba(5, 150, 105, 0.07);
-}
-
-.lapor-embed-header {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 12px;
-    background: linear-gradient(120deg, #ecfdf5 0%, #f0fdf4 100%);
-    border: 1px solid rgba(16, 185, 129, 0.22);
-    border-radius: 12px;
-    flex-shrink: 0;
-}
-
-.lapor-embed-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
-
-.lapor-logo-box {
-    background: #ffffff;
-    padding: 3px 6px;
-    border-radius: 8px;
-    border: 1px solid rgba(16, 185, 129, 0.18);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-}
-
-.lapor-logo-box img {
-    height: 24px;
-    width: auto;
-    max-width: 72px;
-    object-fit: contain;
-    display: block;
-}
-
-.lapor-embed-title strong {
-    display: block;
-    font-size: 13.5px;
-    font-weight: 900;
-    color: #064e3b;
-    letter-spacing: -0.01em;
-    line-height: 1.15;
-}
-
-.lapor-embed-title span {
-    display: block;
-    font-size: 11px;
-    font-weight: 600;
-    color: #475569;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.lapor-tag-resmi {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid rgba(22, 163, 74, 0.28);
-    color: #15803d;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.08);
-}
-
-.lapor-live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: #16a34a;
-    animation: liveDotPulse 2s infinite;
-}
-
-.lapor-link-showcase {
-    position: relative;
-    z-index: 1;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 13px 14px;
-    border-radius: 13px;
-    background: linear-gradient(180deg, rgba(236, 253, 245, 0.65) 0%, rgba(248, 250, 252, 0.85) 55%, #ffffff 100%);
-    border: 1px solid rgba(16, 185, 129, 0.18);
-    gap: 9px;
-    box-sizing: border-box;
-}
-
-.lapor-top-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-align: left;
-}
-
-.lapor-hero-badge {
-    width: 46px;
-    height: 46px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #047857 0%, #10b981 100%);
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    font-size: 19px;
-    flex-shrink: 0;
-    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
-    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.lapor-embed-card:hover .lapor-hero-badge {
-    transform: scale(1.07) rotate(-5deg);
-}
-
-.lapor-showcase-copy h4 {
-    margin: 0 0 3px 0;
-    font-size: 14.5px;
-    font-weight: 900;
-    color: #0f172a;
-    letter-spacing: -0.015em;
-    line-height: 1.22;
-}
-
-.lapor-text-accent {
-    background: linear-gradient(110deg, #047857 0%, #059669 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.lapor-showcase-copy p {
-    margin: 0;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: #475569;
-    line-height: 1.35;
-}
-
-/* Strip Alur 3 Langkah */
-.lapor-mini-steps {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    padding: 6px 10px;
-    border-radius: 9px;
-    background: #ecfdf5;
-    border: 1px dashed rgba(5, 150, 105, 0.35);
-}
-
-.lapor-step-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 10.5px;
-    font-weight: 700;
-    color: #065f46;
-    white-space: nowrap;
-}
-
-.lapor-step-item .step-num {
-    width: 16px;
-    height: 16px;
-    border-radius: 999px;
-    background: #059669;
-    color: #ffffff;
-    font-size: 9.5px;
-    font-weight: 800;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-}
-
-.lapor-mini-steps .step-sep {
-    font-size: 10px;
-    color: #10b981;
-    opacity: 0.75;
-}
-
-/* List Keunggulan dengan Ikon Kapsul */
-.lapor-benefit-list {
-    list-style: none;
-    margin: 0;
-    padding: 9px 11px;
-    border-radius: 11px;
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid rgba(15, 23, 42, 0.07);
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    text-align: left;
-}
-
-.lapor-benefit-list li {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 11.5px;
-    line-height: 1.3;
-    color: #334155;
-}
-
-.lapor-benefit-list li strong {
-    color: #0f172a;
-    font-weight: 700;
-}
-
-.lapor-benefit-list .benefit-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 7px;
-    background: #dcfce7;
-    color: #047857;
-    font-size: 10.5px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-}
-
-/* Tombol CTA Kolom 1 */
-.lapor-cta-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
-
-.lapor-cta-link-btn {
-    width: 100%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px 10px 9px 16px;
-    border-radius: 12px;
-    background: linear-gradient(110deg, #065f46 0%, #059669 55%, #10b981 100%);
-    color: #ffffff;
-    font-size: 12.5px;
-    font-weight: 800;
-    text-decoration: none;
-    box-sizing: border-box;
-    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.26);
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.25s ease;
-}
-
-.lapor-cta-link-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(5, 150, 105, 0.36);
-    filter: brightness(1.04);
-}
-
-.cta-icon-pill {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.2);
-    display: grid;
-    place-items: center;
-    font-size: 11px;
-    flex-shrink: 0;
-    transition: transform 0.25s ease, background-color 0.25s ease;
-}
-
-.lapor-cta-link-btn:hover .cta-icon-pill {
-    background: rgba(255, 255, 255, 0.3);
-    transform: translate(1px, -1px);
-}
-
-.lapor-note-sub {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 10.5px;
-    color: #64748b;
-    font-weight: 600;
-}
-
-.lapor-note-sub i {
-    color: #059669;
-    font-size: 10px;
-}
-
-/* --- KOLOM 2: INFOGRAFIS SKM UKURAN POSTER A4 (PAS MENGISI KOLOM) --- */
-.skm-center-card {
-    width: 100%;
-    height: 405px;
-    min-height: 405px;
-    padding: 0;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-}
-
-.skm-ratio-box {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 18px;
-    overflow: hidden;
-    background: #ffffff;
-    border: 1px solid rgba(16, 185, 129, 0.28);
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-    transition: transform 0.28s ease, box-shadow 0.28s ease;
-}
-
-.skm-ratio-box:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 32px rgba(5, 150, 105, 0.14);
-}
-
-.skm-manual-swiper {
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-}
-
-.skm-manual-swiper .swiper-wrapper {
-    align-items: stretch;
-    height: 100%;
-}
-
-.skm-manual-swiper .swiper-slide {
-    width: 100% !important;
-    height: 100% !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    background: #f8fafc;
-}
-
-.skm-manual-swiper .swiper-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* Tombol Navigasi Manual Slider */
-.skm-manual-swiper .swiper-button-prev,
-.skm-manual-swiper .swiper-button-next {
-    width: 30px;
-    height: 30px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.94);
-    color: #047857;
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
-    transition: all 0.22s ease;
-}
-
-.skm-manual-swiper .swiper-button-prev:after,
-.skm-manual-swiper .swiper-button-next:after {
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.skm-manual-swiper .swiper-button-prev:hover,
-.skm-manual-swiper .swiper-button-next:hover {
-    background: #059669;
-    color: #ffffff;
-    transform: scale(1.08);
-}
-
-.skm-manual-swiper .swiper-pagination-bullet {
-    background: rgba(255, 255, 255, 0.82);
-    opacity: 0.85;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
-    transition: all 0.25s ease;
-}
-
-.skm-manual-swiper .swiper-pagination-bullet-active {
-    background: #ffffff;
-    opacity: 1;
-    width: 18px;
-    border-radius: 999px;
-}
-
-/* ================= KOLOM 3: 3 TOMBOL BADGE PENUH & PROPORSIONAL ================= */
-@keyframes btnShimmerSweep {
-    0% {
-        transform: translateX(-140%) skewX(-20deg);
-    }
-    100% {
-        transform: translateX(260%) skewX(-20deg);
-    }
-}
-
-@keyframes ringPulseSoft {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 0.55;
-    }
-    50% {
-        transform: scale(1.1);
-        opacity: 0.15;
-    }
-}
-
-.right-action-list {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    height: 405px;
-    min-height: 405px;
-    padding: 5px 4px 5px 16px;
-    box-sizing: border-box;
-}
-
-.badge-pill-btn {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    padding: 12px 16px 12px 70px;
-    margin-left: 34px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    text-decoration: none;
-    color: #ffffff;
-    overflow: visible;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.11);
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, filter 0.32s ease;
-    box-sizing: border-box;
-}
-
-.badge-pill-btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 16px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.24) 50%, transparent 100%);
-    width: 45%;
-    opacity: 0;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.badge-pill-btn:hover {
-    transform: translateY(-3px) translateX(3px);
-    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
-    filter: brightness(1.04);
-}
-
-.badge-pill-btn:hover::before {
-    opacity: 1;
-    animation: btnShimmerSweep 0.75s ease forwards;
-}
-
-.badge-circle-icon {
-    position: absolute;
-    left: -46px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 106px;
-    height: 106px;
-    border-radius: 999px;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
-    border: 4px solid #ffffff;
-    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
-    z-index: 3;
-}
-
-.badge-icon-ring {
-    position: absolute;
-    inset: -6px;
-    border-radius: 999px;
-    border: 2px solid currentColor;
-    opacity: 0.35;
-    animation: ringPulseSoft 2.6s ease-in-out infinite;
-    pointer-events: none;
-}
-
-.badge-main-glyph {
-    font-size: 36px;
-    line-height: 1;
-    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.15));
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.badge-mini-tag {
-    position: absolute;
-    right: 3px;
-    bottom: 3px;
-    width: 28px;
-    height: 28px;
-    border-radius: 999px;
-    background: #ffffff;
-    color: #0f172a;
-    font-size: 12px;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
-    border: 2px solid currentColor;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.badge-pill-btn:hover .badge-circle-icon {
-    transform: translateY(-50%) scale(1.07) rotate(-4deg);
-    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.25);
-}
-
-.badge-pill-btn:hover .badge-main-glyph {
-    transform: scale(1.08);
-}
-
-.badge-pill-btn:hover .badge-mini-tag {
-    transform: scale(1.15) rotate(12deg);
-}
-
-.badge-btn-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    text-align: left;
-    line-height: 1.2;
-    min-width: 0;
-    flex: 1;
-}
-
-.badge-btn-eyebrow {
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-    width: fit-content;
-    margin-bottom: 1px;
-}
-
-.badge-btn-main {
-    font-family: inherit;
-    font-size: 15.5px;
-    font-weight: 900;
-    color: #ffffff;
-    letter-spacing: -0.01em;
-    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
-}
-
-.badge-btn-sub {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.95);
-}
-
-.badge-btn-highlight {
-    font-size: 14px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #fef08a;
-    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.24);
-}
-
-.badge-arrow-cta {
-    width: 28px;
-    height: 28px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-    display: grid;
-    place-items: center;
-    font-size: 12px;
-    color: #ffffff;
-    flex-shrink: 0;
-    margin-left: 8px;
-    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
-}
-
-.badge-pill-btn:hover .badge-arrow-cta {
-    transform: translateX(4px);
-    background: rgba(255, 255, 255, 0.32);
-}
-
-.badge-pill-btn.btn-theme-skm {
-    background: linear-gradient(115deg, #1f8a3b 0%, #38a852 55%, #4bc266 100%);
-}
-
-.badge-pill-btn.btn-theme-skm .badge-circle-icon {
-    background: radial-gradient(circle at 30% 30%, #fef9c3 0%, #fde047 100%);
-    color: #15803d;
-}
-
-.badge-pill-btn.btn-theme-aduan {
-    background: linear-gradient(115deg, #394b78 0%, #4f659c 55%, #657db8 100%);
-}
-
-.badge-pill-btn.btn-theme-aduan .badge-circle-icon {
-    background: radial-gradient(circle at 30% 30%, #99f6e4 0%, #5eead4 100%);
-    color: #0f766e;
-}
-
-.badge-pill-btn.btn-theme-korupsi {
-    background: linear-gradient(115deg, #cf3c48 0%, #e5535f 55%, #f56c77 100%);
-}
-
-.badge-pill-btn.btn-theme-korupsi .badge-circle-icon {
-    background: radial-gradient(circle at 30% 30%, #fef08a 0%, #facc15 100%);
-    color: #b91c1c;
-}
-
-/* Responsif Tablet & Mobile */
-@media (max-width: 992px) {
-    .lapor-embed-card,
-    .right-action-list {
-        height: auto;
-        min-height: 0;
-    }
-
-    .skm-center-card {
-        height: 405px;
-        min-height: 405px;
-    }
-
-    .skm-ratio-box {
-        width: auto;
-        height: 100%;
-        aspect-ratio: 210 / 297;
-    }
-
-    .right-action-list {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 24px;
-        height: auto;
-        min-height: 0;
-        padding: 5px 4px 5px 10px;
-        box-sizing: border-box;
-    }
-
-    .badge-pill-btn {
-        min-height: 92px;
-        padding: 10px 14px 10px 60px;
-        margin-left: 30px;
-    }
-}
-
-@media (max-width: 600px) {
-    .lapor-mini-steps {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .right-action-list {
-        gap: 22px;
-        padding: 6px 2px 6px 10px;
-    }
-
-    .badge-pill-btn {
-        min-height: 82px;
-        margin-left: 28px;
-        padding: 8px 12px 8px 54px;
-    }
-
-    .badge-circle-icon {
-        left: -40px;
-        width: 94px;
-        height: 94px;
-    }
-
-    .badge-main-glyph {
-        font-size: 32px;
-    }
-
-    .badge-btn-main {
-        font-size: 14.5px;
-    }
-
-    .badge-mini-tag {
-        width: 24px;
-        height: 24px;
-        font-size: 11px;
-    }
-} /* <--- KURUNG KURAWAL INI YANG TADI HILANG */
-
-/* =========================================================
-   SECTION 6: PETA (FULL WIDTH SEJAJAR & TINGGI COMPACT)
-========================================================= */
-.map-section {
-    background: linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%);
-    padding: 20px 0 32px 0;
-}
-
-.map-container {
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding-left: clamp(28px, 5vw, 76px);
-    padding-right: clamp(28px, 5vw, 76px);
-    box-sizing: border-box;
-}
-
-.map-sec-head {
-    margin-bottom: 14px !important;
-}
-
-.map-sec-head .eyebrow {
-    margin-bottom: 6px;
-    padding: 4px 12px;
-    font-size: 11px;
-}
-
-.map-sec-head h2 {
-    font-size: clamp(22px, 2.8vw, 28px);
-}
-
-.map-sec-head h2::after {
-    margin-top: 8px;
-    height: 3px;
-}
-
-/* Kartu Peta dengan Bingkai Gradien & Bayangan Halus */
-.map-card {
-    position: relative;
-    border-radius: 18px;
-    padding: 4px;
-    background: linear-gradient(135deg, rgba(4, 120, 87, 0.28) 0%, rgba(14, 165, 233, 0.25) 50%, rgba(255, 204, 0, 0.32) 100%);
-    box-shadow: 0 10px 26px rgba(4, 120, 87, 0.09);
-    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-}
-
-.map-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 34px rgba(4, 120, 87, 0.14);
-}
-
-.map-inner {
-    background: #ffffff;
-    border-radius: 15px;
-    overflow: hidden;
-}
-
-/* Bar Informasi Atas Lebih Padat */
-.map-top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 18px;
-    background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 55%, #f0f9ff 100%);
-    border-bottom: 1px solid rgba(4, 120, 87, 0.12);
-}
-
-.map-place {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex: 1 1 320px;
-    min-width: 0;
-}
-
-.map-pin {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    font-size: 16px;
-    color: #ffffff;
-    background: linear-gradient(135deg, #047857 0%, #0f766e 100%);
-    box-shadow: 0 4px 12px rgba(4, 120, 87, 0.24);
-    flex-shrink: 0;
-    transition: transform 0.3s var(--ease);
-}
-
-.map-card:hover .map-pin {
-    transform: scale(1.06) rotate(-4deg);
-}
-
-.map-place-text {
-    min-width: 0;
-}
-
-.map-title-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 2px;
-}
-
-.map-title-row strong {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.2;
-}
-
-.map-city-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 10px;
-    font-weight: 700;
-    color: #047857;
-    background: #dcfce7;
-    border: 1px solid rgba(4, 120, 87, 0.2);
-    padding: 1.5px 8px;
-    border-radius: 999px;
-}
-
-.map-place-text > span {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.35;
-}
-
-/* Tombol Petunjuk Arah Mencolok */
-.map-cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #047857 0%, #059669 100%);
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 5px 14px rgba(4, 120, 87, 0.24);
-    transition: transform 0.25s var(--ease), box-shadow 0.25s ease, filter 0.25s ease;
-}
-
-.map-cta-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(4, 120, 87, 0.32);
-    filter: brightness(1.05);
-}
-
-.map-cta-btn i {
-    color: var(--accent-color);
-    font-size: 12.5px;
-    transition: transform 0.25s var(--ease);
-}
-
-.map-cta-btn:hover i {
-    transform: translateX(2px);
-}
-
-/* Bingkai Peta Ceper & Penuh */
-.map-frame {
-    position: relative;
-    width: 100%;
-    height: 175px; /* Tinggi peta dikurangi agar lebih ceper & padat */
-    background: #e2e8f0;
-    overflow: hidden;
-}
-
-.map-frame iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-@media (max-width: 640px) {
-    .map-top {
-        padding: 12px 14px;
-    }
-
-    .map-cta-btn {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .map-frame {
-        height: 165px;
-    }
-}
-/* =========================================================
-   FOOTER
-========================================================= */
-.footer {
-    background: linear-gradient(135deg, #047857 0%, #064e3b 60%, #022c22 100%);
-    color: #ffffff; padding: 48px 5% 18px; font-size: 13px; position: relative; overflow: hidden;
-}
-.footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-color), var(--sky), var(--accent-color)); }
-.footer-container { display: flex; justify-content: space-between; gap: 30px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
-.footer-col { flex: 1 1 210px; }
-.footer-col h3 { font-family: 'League Spartan', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 12px; color: var(--accent-color); text-transform: uppercase; display: inline-block; }
-.footer-col h3::after { content: ''; display: block; width: 25px; height: 2px; background-color: var(--accent-color); margin-top: 4px; border-radius: 2px; }
-.footer-col h3.sub-heading { margin-top: 18px; }
-.footer-logo-group { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; flex-wrap: wrap; }
-.footer-logo-group img { height: 72px; width: auto; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)); transition: transform 0.3s ease; }
-.footer-logo-group img:hover { transform: scale(1.08); }
-.footer-title { font-size: 20px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; color: #ffffff; }
-.footer-sub-title { font-size:--+ 14px; letter-spacing: 1px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
-.footer-address { font-size: 13.5px; margin-top: 8px; color: rgba(255, 255, 255, 0.75); line-height: 1.6; }
-.footer-contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; word-break: break-all; transition: transform 0.2s ease; }
-.footer-contact-item:hover { transform: translateX(4px); }
-.footer-contact-item a, .footer-contact-item span { color: rgba(255, 255, 255, 0.85); text-decoration: none; transition: color 0.2s ease; font-size: 12.5px; }
-.footer-contact-item a:hover { color: #ffffff; }
-.footer-contact-item i {
-    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); min-width: 28px; height: 28px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; color: var(--accent-color); font-size: 12px; transition: all 0.3s ease;
-}
-.footer-contact-item:hover i { background: var(--accent-color); color: #022c22; box-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
-.footer-links { list-style: none; }
-.footer-links li { margin-bottom: 6px; }
-.footer-links a { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: all 0.25s ease; font-size: 12.5px; display: inline-block; }
-.footer-links a:hover { color: var(--accent-color); transform: translateX(5px); }
-.footer-links a::before { content: '›'; margin-right: 6px; color: var(--accent-color); font-weight: bold; opacity: 0.6; transition: opacity 0.2s; }
-.footer-links a:hover::before { opacity: 1; }
-.visitor-stats { list-style: none; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px; }
-.visitor-stats li { display: flex; justify-content: space-between; margin-bottom: 6px; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); padding-bottom: 4px; font-size: 12px; color: rgba(255, 255, 255, 0.8); }
-.visitor-stats li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.visitor-stats .val { color: var(--accent-color); font-weight: 700; font-family: 'Courier New', Courier, monospace; letter-spacing: 0.5px; }
-.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 28px; padding-top: 14px; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, 0.6); }
-.footer-bottom a { color: rgba(255, 255, 255, 0.45); text-decoration: none; margin-left: 10px; }
-.footer-bottom a:hover { color: #fff; }
-
-
-/* =========================================================
-   LIGHTBOX GALERI (MENYEMBUNYIKAN TOMBOL × < > SAAT TERTUTUP)
-========================================================= */
-.lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(2, 44, 34, 0.92);
-    backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-}
-
-.lightbox.open {
-    display: flex;
-}
-
-.lb-figure {
-    max-width: min(92vw, 1000px);
-    max-height: 85vh;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.lb-figure img {
-    max-width: 100%;
-    max-height: 74vh;
-    width: auto;
-    height: auto;
-    border-radius: 14px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    object-fit: contain;
-}
-
-.lb-caption {
-    color: #ffffff;
-    font-size: 14.5px;
-    font-weight: 600;
-    margin-top: 14px;
-    line-height: 1.4;
-}
-
-.lb-count {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 12px;
-    margin-top: 4px;
-}
-
-.lb-btn {
-    position: fixed;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    font-size: 16px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: background 0.25s ease, transform 0.25s ease;
-}
-
-.lb-btn:hover {
-    background: var(--primary-color);
-    transform: scale(1.08);
-}
-
-.lb-close {
-    top: 20px;
-    right: 20px;
-}
-
-.lb-prev {
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.lb-prev:hover {
-    transform: translateY(-50%) scale(1.08);
-}
-
-.lb-next {
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.lb-next:hover {
-    transform: translateY(-50%) scale(1.08);
-}
+        /* SECTION: PENGADUAN, SURVEI & LAYANAN */
+        .puskesmas-feedback-section {
+            background: linear-gradient(180deg, #ffffff 0%, #effaf5 100%);
+            padding: 28px 0 48px 0;
+            overflow-x: clip;
+        }
+
+        .puskesmas-feedback-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding-left: clamp(28px, 5vw, 76px);
+            padding-right: clamp(28px, 5vw, 76px);
+            box-sizing: border-box;
+        }
+
+        .puskesmas-feedback-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 285px 0.95fr; 
+            gap: 36px; 
+            align-items: stretch;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 1200px) {
+            .puskesmas-feedback-grid {
+                grid-template-columns: 1.15fr 270px 0.95fr;
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .puskesmas-feedback-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 24px;
+            }
+        }
+
+        @keyframes feedbackFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes liveDotPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 0 5px rgba(22, 163, 74, 0);
+            }
+        }
+
+        .feedback-anim-col {
+            animation: feedbackFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feedback-anim-col:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .feedback-anim-col:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .skm-col-center {
+            align-items: center;
+        }
+
+        .lapor-embed-card {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            height: 405px;
+            min-height: 405px;
+            background: #ffffff;
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            border-radius: 18px;
+            padding: 13px;
+            box-shadow: 0 10px 28px rgba(6, 95, 70, 0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+            box-sizing: border-box;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .lapor-embed-card:hover {
+            border-color: rgba(5, 150, 105, 0.5);
+            box-shadow: 0 16px 34px rgba(5, 150, 105, 0.13);
+            transform: translateY(-2px);
+        }
+
+        .lapor-bg-orb {
+            position: absolute;
+            top: -45px;
+            right: -45px;
+            width: 150px;
+            height: 150px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .lapor-bg-watermark {
+            position: absolute;
+            right: -10px;
+            bottom: 54px;
+            font-size: 92px;
+            color: rgba(5, 150, 105, 0.045);
+            transform: rotate(-16deg);
+            pointer-events: none;
+            z-index: 0;
+            transition: transform 0.4s ease, color 0.4s ease;
+        }
+
+        .lapor-embed-card:hover .lapor-bg-watermark {
+            transform: rotate(-10deg) scale(1.05);
+            color: rgba(5, 150, 105, 0.07);
+        }
+
+        .lapor-embed-header {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 12px;
+            background: linear-gradient(120deg, #ecfdf5 0%, #f0fdf4 100%);
+            border: 1px solid rgba(16, 185, 129, 0.22);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .lapor-embed-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .lapor-logo-box {
+            background: #ffffff;
+            padding: 3px 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .lapor-logo-box img {
+            height: 24px;
+            width: auto;
+            max-width: 72px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lapor-embed-title strong {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 900;
+            color: #064e3b;
+            letter-spacing: -0.01em;
+            line-height: 1.15;
+        }
+
+        .lapor-embed-title span {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #475569;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lapor-tag-resmi {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid rgba(22, 163, 74, 0.28);
+            color: #15803d;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.08);
+        }
+
+        .lapor-live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #16a34a;
+            animation: liveDotPulse 2s infinite;
+        }
+
+        .lapor-link-showcase {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 13px 14px;
+            border-radius: 13px;
+            background: linear-gradient(180deg, rgba(236, 253, 245, 0.65) 0%, rgba(248, 250, 252, 0.85) 55%, #ffffff 100%);
+            border: 1px solid rgba(16, 185, 129, 0.18);
+            gap: 9px;
+            box-sizing: border-box;
+        }
+
+        .lapor-top-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .lapor-hero-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #047857 0%, #10b981 100%);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .lapor-embed-card:hover .lapor-hero-badge {
+            transform: scale(1.07) rotate(-5deg);
+        }
+
+        .lapor-showcase-copy h4 {
+            margin: 0 0 3px 0;
+            font-size: 14.5px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -0.015em;
+            line-height: 1.22;
+        }
+
+        .lapor-text-accent {
+            background: linear-gradient(110deg, #047857 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lapor-showcase-copy p {
+            margin: 0;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #475569;
+            line-height: 1.35;
+        }
+
+        /* Strip Alur 3 Langkah */
+        .lapor-mini-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            padding: 6px 10px;
+            border-radius: 9px;
+            background: #ecfdf5;
+            border: 1px dashed rgba(5, 150, 105, 0.35);
+        }
+
+        .lapor-step-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #065f46;
+            white-space: nowrap;
+        }
+
+        .lapor-step-item .step-num {
+            width: 16px;
+            height: 16px;
+            border-radius: 999px;
+            background: #059669;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .lapor-mini-steps .step-sep {
+            font-size: 10px;
+            color: #10b981;
+            opacity: 0.75;
+        }
+
+        .lapor-benefit-list {
+            list-style: none;
+            margin: 0;
+            padding: 9px 11px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            text-align: left;
+        }
+
+        .lapor-benefit-list li {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 11.5px;
+            line-height: 1.3;
+            color: #334155;
+        }
+
+        .lapor-benefit-list li strong {
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .lapor-benefit-list .benefit-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            background: #dcfce7;
+            color: #047857;
+            font-size: 10.5px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .lapor-cta-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .lapor-cta-link-btn {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 10px 9px 16px;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #065f46 0%, #059669 55%, #10b981 100%);
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-decoration: none;
+            box-sizing: border-box;
+            box-shadow: 0 8px 18px rgba(5, 150, 105, 0.26);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .lapor-cta-link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(5, 150, 105, 0.36);
+            filter: brightness(1.04);
+        }
+
+        .cta-icon-pill {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .lapor-cta-link-btn:hover .cta-icon-pill {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(1px, -1px);
+        }
+
+        .lapor-note-sub {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10.5px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .lapor-note-sub i {
+            color: #059669;
+            font-size: 10px;
+        }
+
+        .skm-center-card {
+            width: 100%;
+            height: 405px;
+            min-height: 405px;
+            padding: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .skm-ratio-box {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .skm-ratio-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 32px rgba(5, 150, 105, 0.14);
+        }
+
+        .skm-manual-swiper {
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+        }
+
+        .skm-manual-swiper .swiper-wrapper {
+            align-items: stretch;
+            height: 100%;
+        }
+
+        .skm-manual-swiper .swiper-slide {
+            width: 100% !important;
+            height: 100% !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+        }
+
+        .skm-manual-swiper .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .skm-manual-swiper .swiper-button-prev,
+        .skm-manual-swiper .swiper-button-next {
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #047857;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+            transition: all 0.22s ease;
+        }
+
+        .skm-manual-swiper .swiper-button-prev:after,
+        .skm-manual-swiper .swiper-button-next:after {
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .skm-manual-swiper .swiper-button-prev:hover,
+        .skm-manual-swiper .swiper-button-next:hover {
+            background: #059669;
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        .skm-manual-swiper .swiper-pagination-bullet {
+            background: rgba(255, 255, 255, 0.82);
+            opacity: 0.85;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+            transition: all 0.25s ease;
+        }
+
+        .skm-manual-swiper .swiper-pagination-bullet-active {
+            background: #ffffff;
+            opacity: 1;
+            width: 18px;
+            border-radius: 999px;
+        }
+
+        @keyframes btnShimmerSweep {
+            0% {
+                transform: translateX(-140%) skewX(-20deg);
+            }
+            100% {
+                transform: translateX(260%) skewX(-20deg);
+            }
+        }
+
+        @keyframes ringPulseSoft {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.55;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.15;
+            }
+        }
+
+        .right-action-list {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+            height: 405px;
+            min-height: 405px;
+            padding: 5px 4px 5px 16px;
+            box-sizing: border-box;
+        }
+
+        .badge-pill-btn {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            padding: 12px 16px 12px 70px;
+            margin-left: 34px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+            color: #ffffff;
+            overflow: visible;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.11);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, filter 0.32s ease;
+            box-sizing: border-box;
+        }
+
+        .badge-pill-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.24) 50%, transparent 100%);
+            width: 45%;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .badge-pill-btn:hover {
+            transform: translateY(-3px) translateX(3px);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+            filter: brightness(1.04);
+        }
+
+        .badge-pill-btn:hover::before {
+            opacity: 1;
+            animation: btnShimmerSweep 0.75s ease forwards;
+        }
+
+        .badge-circle-icon {
+            position: absolute;
+            left: -46px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 106px;
+            height: 106px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+            border: 4px solid #ffffff;
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
+            z-index: 3;
+        }
+
+        .badge-icon-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: 999px;
+            border: 2px solid currentColor;
+            opacity: 0.35;
+            animation: ringPulseSoft 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .badge-main-glyph {
+            font-size: 36px;
+            line-height: 1;
+            filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.15));
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .badge-mini-tag {
+            position: absolute;
+            right: 3px;
+            bottom: 3px;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 12px;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+            border: 2px solid currentColor;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .badge-pill-btn:hover .badge-circle-icon {
+            transform: translateY(-50%) scale(1.07) rotate(-4deg);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.25);
+        }
+
+        .badge-pill-btn:hover .badge-main-glyph {
+            transform: scale(1.08);
+        }
+
+        .badge-pill-btn:hover .badge-mini-tag {
+            transform: scale(1.15) rotate(12deg);
+        }
+
+        .badge-btn-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-align: left;
+            line-height: 1.2;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .badge-btn-eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            width: fit-content;
+            margin-bottom: 1px;
+        }
+
+        .badge-btn-main {
+            font-family: inherit;
+            font-size: 15.5px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+            text-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
+        }
+
+        .badge-btn-sub {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .badge-btn-highlight {
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #fef08a;
+            text-shadow: 0 1px 2px rgba(15, 23, 42, 0.24);
+        }
+
+        .badge-arrow-cta {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            color: #ffffff;
+            flex-shrink: 0;
+            margin-left: 8px;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+        }
+
+        .badge-pill-btn:hover .badge-arrow-cta {
+            transform: translateX(4px);
+            background: rgba(255, 255, 255, 0.32);
+        }
+
+        .badge-pill-btn.btn-theme-skm {
+            background: linear-gradient(115deg, #1f8a3b 0%, #38a852 55%, #4bc266 100%);
+        }
+
+        .badge-pill-btn.btn-theme-skm .badge-circle-icon {
+            background: radial-gradient(circle at 30% 30%, #fef9c3 0%, #fde047 100%);
+            color: #15803d;
+        }
+
+        .badge-pill-btn.btn-theme-aduan {
+            background: linear-gradient(115deg, #394b78 0%, #4f659c 55%, #657db8 100%);
+        }
+
+        .badge-pill-btn.btn-theme-aduan .badge-circle-icon {
+            background: radial-gradient(circle at 30% 30%, #99f6e4 0%, #5eead4 100%);
+            color: #0f766e;
+        }
+
+        .badge-pill-btn.btn-theme-korupsi {
+            background: linear-gradient(115deg, #cf3c48 0%, #e5535f 55%, #f56c77 100%);
+        }
+
+        .badge-pill-btn.btn-theme-korupsi .badge-circle-icon {
+            background: radial-gradient(circle at 30% 30%, #fef08a 0%, #facc15 100%);
+            color: #b91c1c;
+        }
+
+        @media (max-width: 992px) {
+            .lapor-embed-card,
+            .right-action-list {
+                height: auto;
+                min-height: 0;
+            }
+
+            .skm-center-card {
+                height: 405px;
+                min-height: 405px;
+            }
+
+            .skm-ratio-box {
+                width: auto;
+                height: 100%;
+                aspect-ratio: 210 / 297;
+            }
+
+            .right-action-list {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 24px;
+                height: auto;
+                min-height: 0;
+                padding: 5px 4px 5px 10px;
+                box-sizing: border-box;
+            }
+
+            .badge-pill-btn {
+                min-height: 92px;
+                padding: 10px 14px 10px 60px;
+                margin-left: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lapor-mini-steps {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .right-action-list {
+                gap: 22px;
+                padding: 6px 2px 6px 10px;
+            }
+
+            .badge-pill-btn {
+                min-height: 82px;
+                margin-left: 28px;
+                padding: 8px 12px 8px 54px;
+            }
+
+            .badge-circle-icon {
+                left: -40px;
+                width: 94px;
+                height: 94px;
+            }
+
+            .badge-main-glyph {
+                font-size: 32px;
+            }
+
+            .badge-btn-main {
+                font-size: 14.5px;
+            }
+
+            .badge-mini-tag {
+                width: 24px;
+                height: 24px;
+                font-size: 11px;
+            }
+        } 
+
+        /* SECTION 6: PETA */
+        .map-section {
+            background: linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%);
+            padding: 20px 0 32px 0;
+        }
+
+        .map-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding-left: clamp(28px, 5vw, 76px);
+            padding-right: clamp(28px, 5vw, 76px);
+            box-sizing: border-box;
+        }
+
+        .map-sec-head {
+            margin-bottom: 14px !important;
+        }
+
+        .map-sec-head .eyebrow {
+            margin-bottom: 6px;
+            padding: 4px 12px;
+            font-size: 11px;
+        }
+
+        .map-sec-head h2 {
+            font-size: clamp(22px, 2.8vw, 28px);
+        }
+
+        .map-sec-head h2::after {
+            margin-top: 8px;
+            height: 3px;
+        }
+
+        .map-card {
+            position: relative;
+            border-radius: 18px;
+            padding: 4px;
+            background: linear-gradient(135deg, rgba(4, 120, 87, 0.28) 0%, rgba(14, 165, 233, 0.25) 50%, rgba(255, 204, 0, 0.32) 100%);
+            box-shadow: 0 10px 26px rgba(4, 120, 87, 0.09);
+            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        .map-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px rgba(4, 120, 87, 0.14);
+        }
+
+        .map-inner {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .map-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 18px;
+            background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 55%, #f0f9ff 100%);
+            border-bottom: 1px solid rgba(4, 120, 87, 0.12);
+        }
+
+        .map-place {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1 1 320px;
+            min-width: 0;
+        }
+
+        .map-pin {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #047857 0%, #0f766e 100%);
+            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.24);
+            flex-shrink: 0;
+            transition: transform 0.3s var(--ease);
+        }
+
+        .map-card:hover .map-pin {
+            transform: scale(1.06) rotate(-4deg);
+        }
+
+        .map-place-text {
+            min-width: 0;
+        }
+
+        .map-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+
+        .map-title-row strong {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .map-city-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #047857;
+            background: #dcfce7;
+            border: 1px solid rgba(4, 120, 87, 0.2);
+            padding: 1.5px 8px;
+            border-radius: 999px;
+        }
+
+        .map-place-text > span {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        .map-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #047857 0%, #059669 100%);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            box-shadow: 0 5px 14px rgba(4, 120, 87, 0.24);
+            transition: transform 0.25s var(--ease), box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .map-cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(4, 120, 87, 0.32);
+            filter: brightness(1.05);
+        }
+
+        .map-cta-btn i {
+            color: var(--accent-color);
+            font-size: 12.5px;
+            transition: transform 0.25s var(--ease);
+        }
+
+        .map-cta-btn:hover i {
+            transform: translateX(2px);
+        }
+
+        .map-frame {
+            position: relative;
+            width: 100%;
+            height: 175px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .map-frame iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (max-width: 640px) {
+            .map-top {
+                padding: 12px 14px;
+            }
+
+            .map-cta-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .map-frame {
+                height: 165px;
+            }
+        }
+        /* FOOTER */
+        .footer {
+            background: linear-gradient(135deg, #047857 0%, #064e3b 60%, #022c22 100%);
+            color: #ffffff; padding: 48px 5% 18px; font-size: 13px; position: relative; overflow: hidden;
+        }
+        .footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-color), var(--sky), var(--accent-color)); }
+        .footer-container { display: flex; justify-content: space-between; gap: 30px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
+        .footer-col { flex: 1 1 210px; }
+        .footer-col h3 { font-family: 'League Spartan', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 12px; color: var(--accent-color); text-transform: uppercase; display: inline-block; }
+        .footer-col h3::after { content: ''; display: block; width: 25px; height: 2px; background-color: var(--accent-color); margin-top: 4px; border-radius: 2px; }
+        .footer-col h3.sub-heading { margin-top: 18px; }
+        .footer-logo-group { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; flex-wrap: wrap; }
+        .footer-logo-group img { height: 72px; width: auto; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)); transition: transform 0.3s ease; }
+        .footer-logo-group img:hover { transform: scale(1.08); }
+        .footer-title { font-size: 20px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; color: #ffffff; }
+        .footer-sub-title { font-size:--+ 14px; letter-spacing: 1px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
+        .footer-address { font-size: 13.5px; margin-top: 8px; color: rgba(255, 255, 255, 0.75); line-height: 1.6; }
+        .footer-contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; word-break: break-all; transition: transform 0.2s ease; }
+        .footer-contact-item:hover { transform: translateX(4px); }
+        .footer-contact-item a, .footer-contact-item span { color: rgba(255, 255, 255, 0.85); text-decoration: none; transition: color 0.2s ease; font-size: 12.5px; }
+        .footer-contact-item a:hover { color: #ffffff; }
+        .footer-contact-item i {
+            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); min-width: 28px; height: 28px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: var(--accent-color); font-size: 12px; transition: all 0.3s ease;
+        }
+        .footer-contact-item:hover i { background: var(--accent-color); color: #022c22; box-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 6px; }
+        .footer-links a { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: all 0.25s ease; font-size: 12.5px; display: inline-block; }
+        .footer-links a:hover { color: var(--accent-color); transform: translateX(5px); }
+        .footer-links a::before { content: '›'; margin-right: 6px; color: var(--accent-color); font-weight: bold; opacity: 0.6; transition: opacity 0.2s; }
+        .footer-links a:hover::before { opacity: 1; }
+        .visitor-stats { list-style: none; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px; }
+        .visitor-stats li { display: flex; justify-content: space-between; margin-bottom: 6px; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); padding-bottom: 4px; font-size: 12px; color: rgba(255, 255, 255, 0.8); }
+        .visitor-stats li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .visitor-stats .val { color: var(--accent-color); font-weight: 700; font-family: 'Courier New', Courier, monospace; letter-spacing: 0.5px; }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 28px; padding-top: 14px; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, 0.6); }
+        .footer-bottom a { color: rgba(255, 255, 255, 0.45); text-decoration: none; margin-left: 10px; }
+        .footer-bottom a:hover { color: #fff; }
+
+
+        /* LIGHTBOX GALERI  */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(2, 44, 34, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lb-figure {
+            max-width: min(92vw, 1000px);
+            max-height: 85vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .lb-figure img {
+            max-width: 100%;
+            max-height: 74vh;
+            width: auto;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            object-fit: contain;
+        }
+
+        .lb-caption {
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 600;
+            margin-top: 14px;
+            line-height: 1.4;
+        }
+
+        .lb-count {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .lb-btn {
+            position: fixed;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .lb-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.08);
+        }
+
+        .lb-close {
+            top: 20px;
+            right: 20px;
+        }
+
+        .lb-prev {
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lb-prev:hover {
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .lb-next {
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lb-next:hover {
+            transform: translateY(-50%) scale(1.08);
+        }
 
     </style>
 </head>
@@ -2573,7 +2554,7 @@
                 <li class="nav-item dropdown-toggle">
                     <a href="javascript:void(0)"><span>Tentang Kami</span><i class="fa-solid fa-chevron-down nav-icon"></i></a>
                     <ul class="dropdown-menu">
-                        <li><a href="#visi-misi">Profil</a></li>
+                        <li><a href="{{ route('profile') }}">Profil</a></li>
                         <li><a href="#visi-misi">Visi Misi dan Motto</a></li>
                         <li><a href="#tata-nilai">Tata Nilai</a></li>
                         <li><a href="#struktur">Struktur Organisasi</a></li>
@@ -2583,8 +2564,8 @@
                 <li class="nav-item dropdown-toggle">
                     <a href="javascript:void(0)"><span>Layanan</span><i class="fa-solid fa-chevron-down nav-icon"></i></a>
                     <ul class="dropdown-menu">
-                        <li><a href="{{ route('home') }}#jam-pelayanan">Jam Pelayanan</a></li>
-                        <li><a href="#jenis-pelayanan">Jenis Pelayanan</a></li>
+                        <li><a href="{{ route('service-types.index') }}#jam-pelayanan">Jam Pelayanan</a></li>
+                        <li><a href="{{ route('service-types.index') }}#jenis-pelayanan">Jenis Pelayanan</a></li>
                         <li><a href="#maklumat">Maklumat Pelayanan</a></li>
                         <li><a href="#mutu">Mutu Pelayanan</a></li>
                     </ul>
@@ -2727,10 +2708,8 @@
                     </div>
                 </div>
             </a>
-
         </div>
- 
-</section>
+    </section>
     
       {{-- ================= SECTION 2: SAMBUTAN KEPALA PUSKESMAS ================= --}}
     <section id="sambutan" class="welcome-section">
@@ -2767,9 +2746,8 @@
     </section>
 
     
-{{-- ================================================================= --}}
-{{-- SECTION 3: JADWAL PELAYANAN (KLASTER ILP) - ULTRA MODERN          --}}
-{{-- ================================================================= --}}
+    {{-- SECTION 3: JADWAL PELAYANAN--}}
+
     <section id="jam-pelayanan" class="section hours-section">
         <div class="container hours-container-wrapper">
 
@@ -2911,13 +2889,11 @@
                         </div>
                     </article>
                 @endforeach
-
             </div>
-
         </div> 
     </section>
 
-        {{-- ================= SECTION 4: BERITA PUSKESMAS ================= --}}
+    {{-- ================= SECTION 4: BERITA PUSKESMAS ================= --}}
     <section id="berita" class="section news-section">
         <div class="container news-container">
             <div class="news-head reveal">
@@ -2966,360 +2942,353 @@
         </div>
     </section>
 
-{{-- ================= SECTION 5: VIDEO EDUKASI KESEHATAN ================= --}}
-<section id="edukasi-video" class="section video-section">
-    <div class="container video-container">
-        <!-- Header Section -->
-        <div class="news-head reveal" style="margin-bottom: 15px;">
-            <div class="sec-head is-left">
-                <span class="eyebrow"><i class="fa-brands fa-youtube"></i> Media Edukasi</span>
-                <h2 style="color: var(--ink);">Video Edukasi Kesehatan</h2>
+    {{-- ================= SECTION 5: VIDEO EDUKASI KESEHATAN ================= --}}
+    <section id="edukasi-video" class="section video-section">
+        <div class="container video-container">
+            <!-- Header Section -->
+            <div class="news-head reveal" style="margin-bottom: 15px;">
+                <div class="sec-head is-left">
+                    <span class="eyebrow"><i class="fa-brands fa-youtube"></i> Media Edukasi</span>
+                    <h2 style="color: var(--ink);">Video Edukasi Kesehatan</h2>
+                </div>
+                <div class="news-actions">
+                    <a href="https://youtube.com/@puskesmadukara1chanel740" target="_blank" class="btn-primary" style="background: #ef4444; color: #fff;">
+        <i class="fa-brands fa-youtube"></i> Kunjungi Channel YouTube
+    </a>
+                </div>
             </div>
-            <div class="news-actions">
-                <a href="https://youtube.com/@puskesmadukara1chanel740" target="_blank" class="btn-primary" style="background: #ef4444; color: #fff;">
-    <i class="fa-brands fa-youtube"></i> Kunjungi Channel YouTube
-</a>
+
+            <!-- Layout Grid Kiri & Kanan Seimbang -->
+            <div class="video-grid-layout reveal">
+                <!-- SISI KIRI: Video Utama -->
+                <div class="featured-video-wrapper">
+                    <div class="featured-video-card">
+                        <div class="featured-video-player">
+                            @php
+                                $mainVidId = $featuredVideo?->youtube_id ?? 'fPBnfMDS70o';
+                                $mainVidTitle = $featuredVideo?->title ?? 'WANI NYEDAK';
+                            @endphp
+                            <iframe src="https://www.youtube.com/embed/{{ $mainVidId }}"
+                                    loading="lazy"
+                                    title="{{ $mainVidTitle }}"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                    <h3 class="featured-video-title">{{ $mainVidTitle }}</h3>
+                </div>
+
+                <!-- SISI KANAN: 3 Daftar Video Pendukung -->
+                <div class="video-playlist">
+                    @forelse($playlistVideos as $vid)
+                        <a href="{{ $vid->youtube_url }}" target="_blank" class="playlist-item">
+                            <div class="playlist-thumb">
+                                <img class="auto-thumb"
+                                    src="{{ $vid->youtube_id ? 'https://img.youtube.com/vi/' . $vid->youtube_id . '/hqdefault.jpg' : $placeholder }}"
+                                    alt="{{ $vid->title }}">
+                            </div>
+                            <div class="playlist-meta">
+                                <h4>{{ $vid->title }}</h4>
+                                <span><i class="fa-solid fa-play"></i> Tonton Video</span>
+                            </div>
+                        </a>
+                    @empty
+                        {{-- Fallback jika admin belum input video playlist --}}
+                        <a href="https://www.youtube.com/watch?v=E5r0jbftq78" target="_blank" class="playlist-item">
+                            <div class="playlist-thumb"><img class="auto-thumb" alt="Thumbnail"></div>
+                            <div class="playlist-meta">
+                                <h4>Profil Zona Integritas Puskesmas Madukara 1 Menuju WBK &amp; WBBM</h4>
+                                <span><i class="fa-solid fa-play"></i> Tonton Video</span>
+                            </div>
+                        </a>
+                    @endforelse
+                </div>
+            </div>
             </div>
         </div>
-
-        <!-- Layout Grid Kiri & Kanan Seimbang -->
-        <div class="video-grid-layout reveal">
+    </section>
+        
+    {{-- ================= SECTION 7: GALERI FOTO ================= --}}
+    <section id="galeri" class="section gallery-section">
+        <div class="container gallery-container">
             
-            <!-- SISI KIRI: Video Utama -->
-            <div class="featured-video-wrapper">
-                <div class="featured-video-card">
-                    <div class="featured-video-player">
-                        <iframe src="https://www.youtube.com/embed/fPBnfMDS70o" 
-                                loading="lazy"
-                                title="WANI NYEDAK" 
-                                allowfullscreen>
-                        </iframe>
+            <div class="sec-head reveal">
+                <span class="eyebrow">
+                    <i class="fa-regular fa-images"></i> Dokumentasi
+                </span>
+                <h2>Kilasan Kegiatan</h2>
+            </div>
+
+            @php
+                // Membatasi hanya mengambil 8 foto agar komposisi bento pas sempurna
+                $displayPhotos = $photos->take(8);
+            @endphp
+
+            @if ($displayPhotos->isNotEmpty())
+                <div class="gallery-grid" id="gallery-grid">
+                    @foreach ($displayPhotos as $photo)
+                        <button type="button" class="g-item reveal" style="--d: {{ ($loop->index % 8) * 60 }}ms"
+                                data-src="{{ $img($photo->image) }}"
+                                data-title="{{ $photo->title ?: 'Dokumentasi Puskesmas' }}"
+                                aria-label="Perbesar foto: {{ $photo->title ?: 'Dokumentasi Puskesmas' }}">
+                            <img src="{{ $img($photo->image) }}" alt="{{ $photo->title ?: 'Dokumentasi Puskesmas' }}" loading="lazy"
+                                onerror="this.onerror=null;this.src='{{ $placeholder }}'">
+                            <span class="g-source">{{ $photo->source }}</span>
+                            <span class="g-zoom"><i class="fa-solid fa-expand"></i></span>
+                            <span class="g-overlay"><span>{{ $photo->title ?: 'Dokumentasi Puskesmas' }}</span></span>
+                        </button>
+                    @endforeach
+                </div>
+            @else
+                <div class="empty-state reveal" style="padding: 36px 20px;">
+                    <i class="fa-regular fa-images" style="font-size:28px;margin-bottom:10px;"></i><br>
+                    Belum ada foto dokumentasi.
+                </div>
+            @endif
+
+        </div>
+    </section>
+
+    {{-- ================= SECTION: LAPOR SP4N & SURVEI KEPUASAN (3 KOLOM RINGKAS) ================= --}}
+    <section id="pengaduan-survei" class="puskesmas-feedback-section">
+        <div class="puskesmas-feedback-container">
+
+            <!-- Header Section -->
+            <div class="sec-head reveal" style="margin-bottom: 10px;">
+                <span class="eyebrow"><i class="fa-regular fa-comments"></i> Transparansi &amp; Aspirasi</span>
+                <h2 style="color: var(--ink);">Pengaduan &amp; Survei Kepuasan Masyarakat</h2>
+            </div>
+
+            <div class="puskesmas-feedback-grid">
+
+                <!-- KOLOM 1: KARTU TAUTAN LANGSUNG KE SP4N LAPOR! (ESTETIK & INTERAKTIF) -->
+                <div class="feedback-anim-col">
+                    <div class="lapor-embed-card">
+                        <!-- Aksen Dekoratif Latar -->
+                        <div class="lapor-bg-orb" aria-hidden="true"></div>
+                        <i class="fa-solid fa-bullhorn lapor-bg-watermark" aria-hidden="true"></i>
+
+                        <!-- Header Instansi -->
+                        <div class="lapor-embed-header">
+                            <div class="lapor-embed-title">
+                                <div class="lapor-logo-box">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIwiolpJ5b5EOMoLZ7PePvCTUopK4i8yKZcoFHPyY88Q&s=10"
+                                        alt="Logo SP4N LAPOR!"
+                                        referrerpolicy="no-referrer"
+                                        loading="lazy">
+                                </div>
+                                <div>
+                                    <strong>SP4N LAPOR!</strong>
+                                    <span>Pemkab Banjarnegara</span>
+                                </div>
+                            </div>
+                            <span class="lapor-tag-resmi">
+                                <span class="lapor-live-dot"></span> Kanal Resmi
+                            </span>
+                        </div>
+
+                        <!-- Konten Utama -->
+                        <div class="lapor-link-showcase">
+                            <div class="lapor-top-row">
+                                <div class="lapor-hero-badge">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                </div>
+                                <div class="lapor-showcase-copy">
+                                    <h4>Sampaikan <span class="lapor-text-accent">Aspirasi &amp; Aduan</span></h4>
+                                    <p>Layanan pengaduan publik terintegrasi nasional secara cepat &amp; transparan.</p>
+                                </div>
+                            </div>
+
+                            <!-- Alur Singkat 3 Langkah (Visual Pill) -->
+                            <div class="lapor-mini-steps" aria-label="Alur Pengaduan">
+                                <div class="lapor-step-item">
+                                    <span class="step-num">1</span>
+                                    <span>Tulis Laporan</span>
+                                </div>
+                                <i class="fa-solid fa-angle-right step-sep"></i>
+                                <div class="lapor-step-item">
+                                    <span class="step-num">2</span>
+                                    <span>Verifikasi</span>
+                                </div>
+                                <i class="fa-solid fa-angle-right step-sep"></i>
+                                <div class="lapor-step-item">
+                                    <span class="step-num">3</span>
+                                    <span>Tindak Lanjut</span>
+                                </div>
+                            </div>
+
+                            <!-- Keunggulan -->
+                            <ul class="lapor-benefit-list">
+                                <li>
+                                    <span class="benefit-icon"><i class="fa-solid fa-building-shield"></i></span>
+                                    <span>Terhubung langsung ke <strong>Pemkab Banjarnegara</strong></span>
+                                </li>
+                                <li>
+                                    <span class="benefit-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+                                    <span>Pantau progres penanganan secara <strong>real-time</strong></span>
+                                </li>
+                                <li>
+                                    <span class="benefit-icon"><i class="fa-solid fa-lock"></i></span>
+                                    <span>Identitas pelapor terjamin aman di <strong>lapor.go.id</strong></span>
+                                </li>
+                            </ul>
+
+                            <!-- Tombol CTA -->
+                            <div class="lapor-cta-wrap">
+                                <a href="https://www.lapor.go.id/instansi/pemerintah-kabupaten-banjarnegara"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="lapor-cta-link-btn">
+                                    <span>Buat Laporan di SP4N LAPOR!</span>
+                                    <span class="cta-icon-pill"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                                </a>
+                                <span class="lapor-note-sub"><i class="fa-solid fa-globe"></i> Portal Resmi &bull; lapor.go.id</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <h3 class="featured-video-title">WANI NYEDAK</h3>
-            </div>
 
-            <!-- SISI KANAN: 3 Daftar Video Pendukung -->
-<div class="video-playlist">
-    
-    <!-- Item Playlist 1 -->
-    <a href="https://www.youtube.com/watch?v=E5r0jbftq78" target="_blank" class="playlist-item">
-        <div class="playlist-thumb">
-            <!-- Tag img dikosongkan src-nya, nanti otomatis diisi oleh script -->
-            <img class="auto-thumb" alt="Thumbnail">
-        </div>
-        <div class="playlist-meta">
-            <h4>Profil Zona Integritas Puskesmas Madukara 1 Menuju WBK & WBBM</h4>
-            <span><i class="fa-solid fa-play"></i> Tonton Video</span>
-        </div>
-    </a>
-
-    <!-- Item Playlist 2 -->
-    <a href="https://www.youtube.com/watch?v=p7oJZM_7cD0" target="_blank" class="playlist-item">
-        <div class="playlist-thumb">
-            <img class="auto-thumb" alt="Thumbnail">
-        </div>
-        <div class="playlist-meta">
-            <h4>INOVASI ETIKA (Etiket Obat Terstandar, Informatif dan Akurat) Puskesmas Madukara 1</h4>
-            <span><i class="fa-solid fa-play"></i> Tonton Video</span>
-        </div>
-    </a>
-
-    <!-- Item Playlist 3 -->
-    <a href="https://www.youtube.com/watch?v=wfy4YQPHhvo" target="_blank" class="playlist-item">
-        <div class="playlist-thumb">
-            <img class="auto-thumb" alt="Thumbnail">
-        </div>
-        <div class="playlist-meta">
-            <h4>"MAK KLUNTING" #Kaderposyanduterbaikbidangkesehatan*26 #Posyanduterbaikbidangkesehatan*26</h4>
-            <span><i class="fa-solid fa-play"></i> Tonton Video</span>
-        </div>
-    </a>
-
-</div>
-
-        </div>
-    </div>
-</section>
-    
-     {{-- ================= SECTION 7: GALERI FOTO ================= --}}
-{{-- ================= SECTION 7: GALERI FOTO ================= --}}
-<section id="galeri" class="section gallery-section">
-    <div class="container gallery-container">
-        
-        <div class="sec-head reveal">
-            <span class="eyebrow">
-                <i class="fa-regular fa-images"></i> Dokumentasi
-            </span>
-            <h2>Kilasan Kegiatan</h2>
-        </div>
-
-        @php
-            // Membatasi hanya mengambil 8 foto agar komposisi bento pas sempurna
-            $displayPhotos = $photos->take(8);
-        @endphp
-
-        @if ($displayPhotos->isNotEmpty())
-            <div class="gallery-grid" id="gallery-grid">
-                @foreach ($displayPhotos as $photo)
-                    <button type="button" class="g-item reveal" style="--d: {{ ($loop->index % 8) * 60 }}ms"
-                            data-src="{{ $img($photo->image) }}"
-                            data-title="{{ $photo->title ?: 'Dokumentasi Puskesmas' }}"
-                            aria-label="Perbesar foto: {{ $photo->title ?: 'Dokumentasi Puskesmas' }}">
-                        <img src="{{ $img($photo->image) }}" alt="{{ $photo->title ?: 'Dokumentasi Puskesmas' }}" loading="lazy"
-                            onerror="this.onerror=null;this.src='{{ $placeholder }}'">
-                        <span class="g-source">{{ $photo->source }}</span>
-                        <span class="g-zoom"><i class="fa-solid fa-expand"></i></span>
-                        <span class="g-overlay"><span>{{ $photo->title ?: 'Dokumentasi Puskesmas' }}</span></span>
-                    </button>
-                @endforeach
-            </div>
+                <!-- KOLOM 2: INFOGRAFIS SURVEI KEPUASAN MASYARAKAT (RASIO POSTER A4) -->
+                <div class="feedback-anim-col skm-col-center">
+                    <div class="skm-center-card">
+                        <div class="skm-ratio-box">
+                            <div class="swiper skm-manual-swiper">
+                                <div class="swiper-wrapper">
+        @if($skmInfographics->isNotEmpty())
+            @foreach($skmInfographics as $skm)
+                <div class="swiper-slide">
+                    <img src="{{ asset('storage/' . $skm->image) }}"
+                        alt="{{ $skm->title }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='{{ $placeholder }}'">
+                </div>
+            @endforeach
         @else
-            <div class="empty-state reveal" style="padding: 36px 20px;">
-                <i class="fa-regular fa-images" style="font-size:28px;margin-bottom:10px;"></i><br>
-                Belum ada foto dokumentasi.
+            <div class="swiper-slide">
+                <img src="{{ asset('images/skm-infografis-1.jpg') }}" alt="Infografis SKM 1" onerror="this.onerror=null;this.src='{{ $placeholder }}'">
+            </div>
+            <div class="swiper-slide">
+                <img src="{{ asset('images/skm-infografis-2.jpg') }}" alt="Infografis SKM 2" onerror="this.onerror=null;this.src='{{ $placeholder }}'">
             </div>
         @endif
-
     </div>
-</section>
 
-{{-- ================= SECTION: LAPOR SP4N & SURVEI KEPUASAN (3 KOLOM RINGKAS) ================= --}}
-<section id="pengaduan-survei" class="puskesmas-feedback-section">
-    <div class="puskesmas-feedback-container">
-
-        <!-- Header Section -->
-        <div class="sec-head reveal" style="margin-bottom: 10px;">
-            <span class="eyebrow"><i class="fa-regular fa-comments"></i> Transparansi &amp; Aspirasi</span>
-            <h2 style="color: var(--ink);">Pengaduan &amp; Survei Kepuasan Masyarakat</h2>
-        </div>
-
-        <div class="puskesmas-feedback-grid">
-
-            <!-- KOLOM 1: KARTU TAUTAN LANGSUNG KE SP4N LAPOR! (ESTETIK & INTERAKTIF) -->
-            <div class="feedback-anim-col">
-                <div class="lapor-embed-card">
-                    <!-- Aksen Dekoratif Latar -->
-                    <div class="lapor-bg-orb" aria-hidden="true"></div>
-                    <i class="fa-solid fa-bullhorn lapor-bg-watermark" aria-hidden="true"></i>
-
-                    <!-- Header Instansi -->
-                    <div class="lapor-embed-header">
-                        <div class="lapor-embed-title">
-                            <div class="lapor-logo-box">
-                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIwiolpJ5b5EOMoLZ7PePvCTUopK4i8yKZcoFHPyY88Q&s=10"
-                                     alt="Logo SP4N LAPOR!"
-                                     referrerpolicy="no-referrer"
-                                     loading="lazy">
+                                <!-- Tombol Navigasi Manual -->
+                                <div class="swiper-button-prev" aria-label="Slide sebelumnya"></div>
+                                <div class="swiper-button-next" aria-label="Slide berikutnya"></div>
+                                <div class="swiper-pagination"></div>
                             </div>
-                            <div>
-                                <strong>SP4N LAPOR!</strong>
-                                <span>Pemkab Banjarnegara</span>
-                            </div>
-                        </div>
-                        <span class="lapor-tag-resmi">
-                            <span class="lapor-live-dot"></span> Kanal Resmi
-                        </span>
-                    </div>
-
-                    <!-- Konten Utama -->
-                    <div class="lapor-link-showcase">
-                        <div class="lapor-top-row">
-                            <div class="lapor-hero-badge">
-                                <i class="fa-solid fa-bullhorn"></i>
-                            </div>
-                            <div class="lapor-showcase-copy">
-                                <h4>Sampaikan <span class="lapor-text-accent">Aspirasi &amp; Aduan</span></h4>
-                                <p>Layanan pengaduan publik terintegrasi nasional secara cepat &amp; transparan.</p>
-                            </div>
-                        </div>
-
-                        <!-- Alur Singkat 3 Langkah (Visual Pill) -->
-                        <div class="lapor-mini-steps" aria-label="Alur Pengaduan">
-                            <div class="lapor-step-item">
-                                <span class="step-num">1</span>
-                                <span>Tulis Laporan</span>
-                            </div>
-                            <i class="fa-solid fa-angle-right step-sep"></i>
-                            <div class="lapor-step-item">
-                                <span class="step-num">2</span>
-                                <span>Verifikasi</span>
-                            </div>
-                            <i class="fa-solid fa-angle-right step-sep"></i>
-                            <div class="lapor-step-item">
-                                <span class="step-num">3</span>
-                                <span>Tindak Lanjut</span>
-                            </div>
-                        </div>
-
-                        <!-- Keunggulan -->
-                        <ul class="lapor-benefit-list">
-                            <li>
-                                <span class="benefit-icon"><i class="fa-solid fa-building-shield"></i></span>
-                                <span>Terhubung langsung ke <strong>Pemkab Banjarnegara</strong></span>
-                            </li>
-                            <li>
-                                <span class="benefit-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
-                                <span>Pantau progres penanganan secara <strong>real-time</strong></span>
-                            </li>
-                            <li>
-                                <span class="benefit-icon"><i class="fa-solid fa-lock"></i></span>
-                                <span>Identitas pelapor terjamin aman di <strong>lapor.go.id</strong></span>
-                            </li>
-                        </ul>
-
-                        <!-- Tombol CTA -->
-                        <div class="lapor-cta-wrap">
-                            <a href="https://www.lapor.go.id/instansi/pemerintah-kabupaten-banjarnegara"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="lapor-cta-link-btn">
-                                <span>Buat Laporan di SP4N LAPOR!</span>
-                                <span class="cta-icon-pill"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                            </a>
-                            <span class="lapor-note-sub"><i class="fa-solid fa-globe"></i> Portal Resmi &bull; lapor.go.id</span>
                         </div>
                     </div>
                 </div>
+
+                <!-- KOLOM 3: 3 TOMBOL PENGADUAN DENGAN BADGE LINGKARAN BESAR -->
+                <div class="feedback-anim-col">
+                    <div class="right-action-list">
+                        <!-- Tombol 1: Survei Kepuasan Masyarakat -->
+                        <a href="https://forms.gle/LINK_GOOGLE_FORM_SURVEI"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="badge-pill-btn btn-theme-skm">
+                            <span class="badge-circle-icon">
+                                <span class="badge-icon-ring"></span>
+                                <i class="fa-solid fa-poll-h badge-main-glyph"></i>
+                                <span class="badge-mini-tag"><i class="fa-solid fa-star"></i></span>
+                            </span>
+                            <span class="badge-btn-text">
+                                <span class="badge-btn-eyebrow">Indeks Layanan</span>
+                                <span class="badge-btn-main">Survey Kepuasan Masyarakat</span>
+                                <span class="badge-btn-sub">Bulan November &bull; Isi Sekarang</span>
+                            </span>
+                            <span class="badge-arrow-cta"><i class="fa-solid fa-chevron-right"></i></span>
+                        </a>
+
+                        <!-- Tombol 2: Pengaduan & Saran -->
+                        <a href="https://forms.gle/LINK_PENGADUAN_DAN_SARAN"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="badge-pill-btn btn-theme-aduan">
+                            <span class="badge-circle-icon">
+                                <span class="badge-icon-ring"></span>
+                                <i class="fa-solid fa-comments badge-main-glyph"></i>
+                                <span class="badge-mini-tag"><i class="fa-solid fa-heart"></i></span>
+                            </span>
+                            <span class="badge-btn-text">
+                                <span class="badge-btn-eyebrow">Suara Warga</span>
+                                <span class="badge-btn-main">Pengaduan &amp; Saran</span>
+                                <span class="badge-btn-sub">Untuk Peningkatan Layanan Puskesmas</span>
+                            </span>
+                            <span class="badge-arrow-cta"><i class="fa-solid fa-chevron-right"></i></span>
+                        </a>
+
+                        <!-- Tombol 3: Lapor Korupsi -->
+                        <a href="https://www.lapor.go.id/instansi/pemerintah-kabupaten-banjarnegara"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="badge-pill-btn btn-theme-korupsi">
+                            <span class="badge-circle-icon">
+                                <span class="badge-icon-ring"></span>
+                                <i class="fa-solid fa-shield-halved badge-main-glyph"></i>
+                                <span class="badge-mini-tag"><i class="fa-solid fa-exclamation"></i></span>
+                            </span>
+                            <span class="badge-btn-text">
+                                <span class="badge-btn-eyebrow">Zona Integritas</span>
+                                <span class="badge-btn-sub">Tahu tindak pidana korupsi?</span>
+                                <span class="badge-btn-highlight">LAPORKAN DI SINI</span>
+                            </span>
+                            <span class="badge-arrow-cta"><i class="fa-solid fa-chevron-right"></i></span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    {{-- ================= SECTION 6: PETA LOKASI (COMPACT & EYE-CATCHING) ================= --}}
+    <section id="lokasi" class="section map-section">
+        <div class="map-container">
+
+            <div class="sec-head reveal map-sec-head">
+                <span class="eyebrow"><i class="fa-solid fa-location-dot"></i> Temukan Kami</span>
+                <h2>Lokasi Puskesmas</h2>
             </div>
 
-            <!-- KOLOM 2: INFOGRAFIS SURVEI KEPUASAN MASYARAKAT (RASIO POSTER A4) -->
-            <div class="feedback-anim-col skm-col-center">
-                <div class="skm-center-card">
-                    <div class="skm-ratio-box">
-                        <div class="swiper skm-manual-swiper">
-                            <div class="swiper-wrapper">
-                                <div class="swiper-slide">
-                                    <img src="{{ asset('images/skm-infografis-1.jpg') }}"
-                                         alt="Infografis Survei Kepuasan Masyarakat 1"
-                                         loading="lazy"
-                                         onerror="this.onerror=null;this.src='{{ $placeholder }}'">
+            <div class="map-card reveal">
+                <div class="map-inner">
+                    <div class="map-top">
+                        <div class="map-place">
+                            <div class="map-pin">
+                                <i class="fa-solid fa-hospital"></i>
+                            </div>
+                            <div class="map-place-text">
+                                <div class="map-title-row">
+                                    <strong>{{ $namaPuskesmas }}</strong>
+                                    <span class="map-city-pill"><i class="fa-solid fa-map-pin"></i> Banjarnegara</span>
                                 </div>
-                                <div class="swiper-slide">
-                                    <img src="{{ asset('images/skm-infografis-2.jpg') }}"
-                                         alt="Infografis Survei Kepuasan Masyarakat 2"
-                                         loading="lazy"
-                                         onerror="this.onerror=null;this.src='{{ $placeholder }}'">
-                                </div>
+                                <span>{{ $alamat }}</span>
                             </div>
-
-                            <!-- Tombol Navigasi Manual -->
-                            <div class="swiper-button-prev" aria-label="Slide sebelumnya"></div>
-                            <div class="swiper-button-next" aria-label="Slide berikutnya"></div>
-                            <div class="swiper-pagination"></div>
                         </div>
+
+                        <a href="{{ $mapsLink }}" target="_blank" rel="noopener" class="map-cta-btn">
+                            <i class="fa-solid fa-diamond-turn-right"></i>
+                            <span>Petunjuk Arah</span>
+                        </a>
+                    </div>
+
+                    <div class="map-frame">
+                        <iframe src="{{ config('puskesmas.maps_embed_url') }}"
+                                allowfullscreen
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Peta lokasi {{ $namaPuskesmas }}"></iframe>
                     </div>
                 </div>
             </div>
-
-            <!-- KOLOM 3: 3 TOMBOL PENGADUAN DENGAN BADGE LINGKARAN BESAR -->
-            <div class="feedback-anim-col">
-                <div class="right-action-list">
-                    <!-- Tombol 1: Survei Kepuasan Masyarakat -->
-                    <a href="https://forms.gle/LINK_GOOGLE_FORM_SURVEI"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="badge-pill-btn btn-theme-skm">
-                        <span class="badge-circle-icon">
-                            <span class="badge-icon-ring"></span>
-                            <i class="fa-solid fa-poll-h badge-main-glyph"></i>
-                            <span class="badge-mini-tag"><i class="fa-solid fa-star"></i></span>
-                        </span>
-                        <span class="badge-btn-text">
-                            <span class="badge-btn-eyebrow">Indeks Layanan</span>
-                            <span class="badge-btn-main">Survey Kepuasan Masyarakat</span>
-                            <span class="badge-btn-sub">Bulan November &bull; Isi Sekarang</span>
-                        </span>
-                        <span class="badge-arrow-cta"><i class="fa-solid fa-chevron-right"></i></span>
-                    </a>
-
-                    <!-- Tombol 2: Pengaduan & Saran -->
-                    <a href="https://forms.gle/LINK_PENGADUAN_DAN_SARAN"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="badge-pill-btn btn-theme-aduan">
-                        <span class="badge-circle-icon">
-                            <span class="badge-icon-ring"></span>
-                            <i class="fa-solid fa-comments badge-main-glyph"></i>
-                            <span class="badge-mini-tag"><i class="fa-solid fa-heart"></i></span>
-                        </span>
-                        <span class="badge-btn-text">
-                            <span class="badge-btn-eyebrow">Suara Warga</span>
-                            <span class="badge-btn-main">Pengaduan &amp; Saran</span>
-                            <span class="badge-btn-sub">Untuk Peningkatan Layanan Puskesmas</span>
-                        </span>
-                        <span class="badge-arrow-cta"><i class="fa-solid fa-chevron-right"></i></span>
-                    </a>
-
-                    <!-- Tombol 3: Lapor Korupsi -->
-                    <a href="https://www.lapor.go.id/instansi/pemerintah-kabupaten-banjarnegara"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="badge-pill-btn btn-theme-korupsi">
-                        <span class="badge-circle-icon">
-                            <span class="badge-icon-ring"></span>
-                            <i class="fa-solid fa-shield-halved badge-main-glyph"></i>
-                            <span class="badge-mini-tag"><i class="fa-solid fa-exclamation"></i></span>
-                        </span>
-                        <span class="badge-btn-text">
-                            <span class="badge-btn-eyebrow">Zona Integritas</span>
-                            <span class="badge-btn-sub">Tahu tindak pidana korupsi?</span>
-                            <span class="badge-btn-highlight">LAPORKAN DI SINI</span>
-                        </span>
-                        <span class="badge-arrow-cta"><i class="fa-solid fa-chevron-right"></i></span>
-                    </a>
-                </div>
-            </div>
-
         </div>
-    </div>
-</section>
-
-
-      {{-- ================= SECTION 6: PETA LOKASI (COMPACT & EYE-CATCHING) ================= --}}
-<section id="lokasi" class="section map-section">
-    <div class="map-container">
-
-        <div class="sec-head reveal map-sec-head">
-            <span class="eyebrow"><i class="fa-solid fa-location-dot"></i> Temukan Kami</span>
-            <h2>Lokasi Puskesmas</h2>
-        </div>
-
-        <div class="map-card reveal">
-            <div class="map-inner">
-                <div class="map-top">
-                    <div class="map-place">
-                        <div class="map-pin">
-                            <i class="fa-solid fa-hospital"></i>
-                        </div>
-                        <div class="map-place-text">
-                            <div class="map-title-row">
-                                <strong>{{ $namaPuskesmas }}</strong>
-                                <span class="map-city-pill"><i class="fa-solid fa-map-pin"></i> Banjarnegara</span>
-                            </div>
-                            <span>{{ $alamat }}</span>
-                        </div>
-                    </div>
-
-                    <a href="{{ $mapsLink }}" target="_blank" rel="noopener" class="map-cta-btn">
-                        <i class="fa-solid fa-diamond-turn-right"></i>
-                        <span>Petunjuk Arah</span>
-                    </a>
-                </div>
-
-                <div class="map-frame">
-                    <iframe src="{{ config('puskesmas.maps_embed_url') }}"
-                            allowfullscreen
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="Peta lokasi {{ $namaPuskesmas }}"></iframe>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-</main>
+    </section>
+    </main>
 
     {{-- ===================== FOOTER ===================== --}}
     <footer class="footer" id="kontak">
@@ -3394,6 +3363,7 @@
             <div class="lb-count" id="lb-count"></div>
         </figure>
     </div>
+
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
@@ -3613,78 +3583,77 @@
         })();
 
         (function() {
-    // Membuat elemen <style> secara dinamis via JavaScript
-    const animationStyles = document.createElement("style");
-    animationStyles.type = "text/css";
-    animationStyles.innerHTML = `
-        @keyframes floatCircleA {
-            0% {
-                transform: translate(0px, 0px) scale(1);
+        const animationStyles = document.createElement("style");
+        animationStyles.type = "text/css";
+        animationStyles.innerHTML = `
+            @keyframes floatCircleA {
+                0% {
+                    transform: translate(0px, 0px) scale(1);
+                }
+                100% {
+                    transform: translate(-30px, 30px) scale(1.1);
+                }
             }
-            100% {
-                transform: translate(-30px, 30px) scale(1.1);
+
+            @keyframes floatCircleB {
+                0% {
+                    transform: translate(0px, 0px) scale(1);
+                }
+                100% {
+                    transform: translate(30px, -20px) scale(1.08);
+                }
             }
-        }
+        `;
 
-        @keyframes floatCircleB {
-            0% {
-                transform: translate(0px, 0px) scale(1);
+        // Menempelkan style ke bagian <head> halaman web
+        document.head.appendChild(animationStyles);
+        
+        console.log("Animasi background lingkaran berhasil dimuat via script!");
+            })();
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const playlistItems = document.querySelectorAll(".video-playlist .playlist-item");
+
+        playlistItems.forEach(item => {
+            const videoUrl = item.getAttribute("href");
+            const imgElement = item.querySelector(".auto-thumb");
+
+            if (videoUrl && imgElement) {
+                let videoId = "";
+                
+                // Regex untuk mendeteksi berbagai format link YouTube (watch?v=, youtu.be/, embed/)
+                const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+                const match = videoUrl.match(regExp);
+
+                if (match && match[2].length === 11) {
+                    videoId = match[2];
+                    // Secara otomatis menyusun link thumbnail kualitas tinggi dari YouTube
+                    imgElement.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+                }
             }
-            100% {
-                transform: translate(30px, -20px) scale(1.08);
-            }
-        }
-    `;
-
-    // Menempelkan style ke bagian <head> halaman web
-    document.head.appendChild(animationStyles);
-    
-    console.log("Animasi background lingkaran berhasil dimuat via script!");
-})();
-
-document.addEventListener("DOMContentLoaded", function() {
-    const playlistItems = document.querySelectorAll(".video-playlist .playlist-item");
-
-    playlistItems.forEach(item => {
-        const videoUrl = item.getAttribute("href");
-        const imgElement = item.querySelector(".auto-thumb");
-
-        if (videoUrl && imgElement) {
-            let videoId = "";
-            
-            // Regex untuk mendeteksi berbagai format link YouTube (watch?v=, youtu.be/, embed/)
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-            const match = videoUrl.match(regExp);
-
-            if (match && match[2].length === 11) {
-                videoId = match[2];
-                // Secara otomatis menyusun link thumbnail kualitas tinggi dari YouTube
-                imgElement.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-            }
-        }
-    });
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-    if (typeof Swiper !== "undefined") {
-        new Swiper(".skm-manual-swiper", {
-            loop: true,
-            effect: "fade",
-            fadeEffect: {
-                crossFade: true,
-            },
-            autoplay: false,
-            navigation: {
-                nextEl: ".skm-manual-swiper .swiper-button-next",
-                prevEl: ".skm-manual-swiper .swiper-button-prev",
-            },
-            pagination: {
-                el: ".skm-manual-swiper .swiper-pagination",
-                clickable: true,
-            },
         });
-    }
-});
+         });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            if (typeof Swiper !== "undefined") {
+                new Swiper(".skm-manual-swiper", {
+                    loop: true,
+                    effect: "fade",
+                    fadeEffect: {
+                        crossFade: true,
+                    },
+                    autoplay: false,
+                    navigation: {
+                        nextEl: ".skm-manual-swiper .swiper-button-next",
+                        prevEl: ".skm-manual-swiper .swiper-button-prev",
+                    },
+                    pagination: {
+                        el: ".skm-manual-swiper .swiper-pagination",
+                        clickable: true,
+                    },
+                });
+            }
+        });
     </script>
 </body>
 </html>

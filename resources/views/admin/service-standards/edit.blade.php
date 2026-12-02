@@ -1,161 +1,148 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Standar Layanan')
-@section('heading', 'Edit Standar Layanan')
+@section('title', 'Standar Layanan')
+@section('heading', 'Standar Layanan')
 @section('breadcrumb', 'Standar Layanan')
 
 @php
-$iconOptions = [
-    'fa-clipboard-list' => 'Clipboard List',
-    'fa-stethoscope' => 'Stethoscope (Pemeriksaan Umum)',
-    'fa-user-md' => 'User MD (Tindakan Umum)',
-    'fa-baby' => 'Baby (KIA/KB)',
-    'fa-syringe' => 'Syringe (Imunisasi)',
-    'fa-tooth' => 'Tooth (Gigi)',
-    'fa-vial' => 'Vial (Laboratorium)',
-    'fa-cash-register' => 'Kasir',
-    'fa-pills' => 'Pills (Farmasi)',
-    'fa-calendar-check' => 'Calendar (Pendaftaran)',
-    'fa-heartbeat' => 'Heartbeat (IGD)',
-    'fa-ambulance' => 'Ambulance',
-    'fa-user-nurse' => 'Nurse',
-    'fa-bed' => 'Bed',
-    'fa-notes-medical' => 'Notes Medical',
-    'fa-hospital' => 'Hospital',
-    'fa-medkit' => 'Medkit',
-    'fa-heart' => 'Heart',
-    'fa-brain' => 'Brain',
-    'fa-eye' => 'Eye',
-    'fa-ear' => 'Ear',
-    'fa-lungs' => 'Lungs',
-    'fa-bone' => 'Bone',
-    'fa-hand-holding-medical' => 'Hand Medical',
-];
+    $coverPreview = !empty($cover['image'])
+        ? asset('storage/' . ltrim($cover['image'], '/'))
+        : asset('images/standar-pelayanan-publik-cover.png');
 @endphp
 
 @section('content')
-<form action="{{ route('admin.service-standards.update', $serviceStandard) }}" method="POST" class="card" style="max-width: 800px;">
-    @csrf
-    @method('PUT')
-
+<div class="card">
     <div class="card-header">
-        <h2 class="card-title">
-            <i class="fa-solid fa-pen"></i>
-            Edit Standar Layanan
-        </h2>
-        <a href="{{ route('admin.service-standards.index') }}" class="btn btn-secondary btn-sm">
-            <i class="fa-solid fa-arrow-left"></i>
-            Kembali
-        </a>
+        <h2 class="card-title"><i class="fa-solid fa-file-medical"></i> Pengaturan Poster Standar Layanan (Ukuran A4)</h2>
     </div>
 
-    <div class="form-group">
-        <label class="form-label">
-            <i class="fa-solid fa-tag" style="margin-right: 6px; color: var(--muted);"></i>
-            Nama Layanan <span style="color: var(--danger);">*</span>
-        </label>
-        <input type="text" name="nama" value="{{ old('nama', $serviceStandard->nama) }}" required
-               placeholder="Contoh: Pelayanan Pendaftaran"
-               class="form-input">
-    </div>
+    <form action="{{ route('admin.service-standards.update') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
 
-    <div class="form-group">
-        <label class="form-label">
-            <i class="fa-solid fa-link" style="margin-right: 6px; color: var(--muted);"></i>
-            Slug URL
-        </label>
-        <input type="text" name="slug" value="{{ old('slug', $serviceStandard->slug) }}"
-               placeholder="kosongkan untuk generate otomatis"
-               class="form-input">
-        <p class="form-hint">Slug URL untuk halaman ini.</p>
-    </div>
+        {{-- SAMPUL UTAMA: STANDAR PELAYANAN PUBLIK (TIDAK MASUK DROPDOWN) --}}
+        <div style="border: 2px solid #a7f3d0; border-radius: 16px; padding: 22px; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); margin-bottom: 28px;">
+            <div style="display: inline-block; background: #047857; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px;">
+                Poster Utama (Tampil Sebelum Pelayanan Pendaftaran)
+            </div>
 
-    <div class="form-group">
-        <label class="form-label">
-            <i class="fa-solid fa-icons" style="margin-right: 6px; color: var(--muted);"></i>
-            Icon
-        </label>
-        <div style="display: flex; align-items: center; gap: 12px;">
-            <select name="icon" id="icon-select" class="form-input" style="flex: 1;">
-                <option value="">-- Pilih Icon --</option>
-                @foreach($iconOptions as $icon => $label)
-                    <option value="{{ $icon }}" {{ old('icon', $serviceStandard->icon) == $icon ? 'selected' : '' }}>
-                        {{ $label }}
-                    </option>
-                @endforeach
-            </select>
-            <div id="icon-preview" style="width: 48px; height: 48px; background: var(--mint); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
-                <i class="fa-solid {{ $serviceStandard->icon ?? 'fa-circle' }}" style="color: var(--primary-color); font-size: 20px;"></i>
+            <div class="grid grid-2" style="align-items: start; gap: 22px;">
+                <div>
+                    <div class="form-group">
+                        <label class="form-label">Judul Poster Utama *</label>
+                        <input type="text" name="cover[title]" class="form-input" value="{{ old('cover.title', $cover['title']) }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Keterangan Singkat</label>
+                        <textarea name="cover[description]" class="form-input" rows="2">{{ old('cover.description', $cover['description']) }}</textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Unggah Poster Sampul Ukuran A4 (JPG / PNG / WEBP, Maks 6 MB)</label>
+                        <input type="file"
+                               name="cover[image]"
+                               class="form-input std-file-input"
+                               data-preview="preview-cover"
+                               accept="image/jpeg,image/png,image/webp">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">Pratinjau Poster Sampul A4</label>
+                    <div style="max-width: 220px; aspect-ratio: 210 / 297; border-radius: 12px; overflow: hidden; border: 1px solid #cbd5e1; background: #ffffff; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);">
+                        <img id="preview-cover"
+                             src="{{ $coverPreview }}"
+                             alt="Pratinjau Poster Sampul"
+                             style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        <label class="form-label">
-            <i class="fa-solid fa-align-left" style="margin-right: 6px; color: var(--muted);"></i>
-            Deskripsi Singkat
-        </label>
-        <textarea name="deskripsi" rows="3"
-                  placeholder="Deskripsi singkat tentang layanan ini..."
-                  class="form-input">{{ old('deskripsi', $serviceStandard->deskripsi) }}</textarea>
-    </div>
+        {{-- 9 UNIT STANDAR LAYANAN (MASUK KE DROPDOWN) --}}
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+            @foreach ($standards as $idx => $std)
+                @php
+                    $previewUrl = !empty($std['image'])
+                        ? asset('storage/' . ltrim($std['image'], '/'))
+                        : null;
+                @endphp
 
-    <div class="form-group">
-        <label class="form-label">
-            <i class="fa-solid fa-file-lines" style="margin-right: 6px; color: var(--muted);"></i>
-            Konten Lengkap
-        </label>
-        <textarea name="konten" rows="10"
-                  placeholder="Konten lengkap tentang standar pelayanan ini..."
-                  class="form-input">{{ old('konten', $serviceStandard->konten) }}</textarea>
-        <p class="form-hint">Jelaskan secara detail standar pelayanan, persyaratan, prosedur, dan waktu pelayanan.</p>
-    </div>
+                <div style="border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; background: #f8fafc;">
+                    <input type="hidden" name="items[{{ $idx }}][slug]" value="{{ $std['slug'] }}">
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-        <div class="form-group">
-            <label class="form-label">
-                <i class="fa-solid fa-sort-numeric-up" style="margin-right: 6px; color: var(--muted);"></i>
-                Urutan Tampil
-            </label>
-            <input type="number" name="urutan" value="{{ old('urutan', $serviceStandard->urutan) }}" min="0"
-                   class="form-input">
+                    <div class="grid grid-2" style="align-items: start; gap: 22px;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 15px; color: #047857; margin-bottom: 12px;">
+                                {{ $idx + 1 }}. {{ $std['nama'] }}
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Judul Standar Layanan</label>
+                                <input type="text" name="items[{{ $idx }}][nama]" class="form-input" value="{{ old("items.$idx.nama", $std['nama']) }}" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Keterangan Singkat</label>
+                                <textarea name="items[{{ $idx }}][description]" class="form-input" rows="2">{{ old("items.$idx.description", $std['description']) }}</textarea>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Unggah Poster Ukuran A4 (JPG / PNG / WEBP, Maks 6 MB)</label>
+                                <input type="file"
+                                       name="items[{{ $idx }}][image]"
+                                       class="form-input std-file-input"
+                                       data-preview="preview-std-{{ $idx }}"
+                                       accept="image/jpeg,image/png,image/webp">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Pratinjau Poster A4</label>
+                            <div style="max-width: 210px; aspect-ratio: 210 / 297; border-radius: 10px; overflow: hidden; border: 1px solid #cbd5e1; background: #ffffff; display: flex; align-items: center; justify-content: center;">
+                                <img id="preview-std-{{ $idx }}"
+                                     src="{{ $previewUrl ?? '' }}"
+                                     alt="Pratinjau {{ $std['nama'] }}"
+                                     style="width: 100%; height: 100%; object-fit: cover; {{ $previewUrl ? '' : 'display:none;' }}">
+                                @if (!$previewUrl)
+                                    <span id="empty-std-{{ $idx }}" style="font-size: 12px; color: #94a3b8; padding: 12px; text-align: center;">
+                                        Belum ada poster A4
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
         </div>
 
-        <div class="form-group">
-            <label class="form-label">
-                <i class="fa-solid fa-toggle-on" style="margin-right: 6px; color: var(--muted);"></i>
-                Status
-            </label>
-            <select name="status" class="form-input">
-                <option value="1" {{ old('status', $serviceStandard->status) == '1' || $serviceStandard->status ? 'selected' : '' }}>
-                    Aktif - Tampilkan di website
-                </option>
-                <option value="0" {{ old('status', $serviceStandard->status) == '0' || (!$serviceStandard->status && old('status') !== null) ? 'selected' : '' }}>
-                    Nonaktif - Sembunyikan dari website
-                </option>
-            </select>
+        <div style="margin-top: 24px;">
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-save"></i> Simpan Semua Standar Layanan
+            </button>
         </div>
-    </div>
+    </form>
+</div>
 
-    <div style="display: flex; gap: 12px; padding-top: 8px;">
-        <button type="submit" class="btn btn-primary">
-            <i class="fa-solid fa-floppy-disk"></i>
-            Simpan Perubahan
-        </button>
-        <a href="{{ route('admin.service-standards.index') }}" class="btn btn-secondary">
-            <i class="fa-solid fa-xmark"></i>
-            Batal
-        </a>
-    </div>
-</form>
-
-@push('scripts')
 <script>
-    document.getElementById('icon-select').addEventListener('change', function() {
-        const preview = document.getElementById('icon-preview');
-        const icon = this.value || 'fa-circle';
-        preview.innerHTML = '<i class="fa-solid ' + icon + '" style="color: var(--primary-color); font-size: 20px;"></i>';
+    document.querySelectorAll('.std-file-input').forEach(input => {
+        input.addEventListener('change', function (e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const targetId = this.getAttribute('data-preview');
+            const imgEl = document.getElementById(targetId);
+            const emptyEl = document.getElementById(targetId.replace('preview-', 'empty-'));
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                if (imgEl) {
+                    imgEl.src = ev.target.result;
+                    imgEl.style.display = 'block';
+                }
+                if (emptyEl) emptyEl.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        });
     });
 </script>
-@endpush
 @endsection

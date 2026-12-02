@@ -764,18 +764,21 @@
 <body>
 @php
     $menus = [
-        ['admin.dashboard',        'Dashboard',           'admin.dashboard', 'fa-gauge'],
-        ['admin.sliders.index',    'Slider Utama',        'admin.sliders.*', 'fa-images'],
-        ['admin.sambutan.edit',   'Sambutan Kepala',     'admin.sambutan.*', 'fa-user-doctor'],
-        ['admin.hours.edit',      'Jam Pelayanan',       'admin.hours.*', 'fa-clock'],
-        ['admin.news.index',      'Berita & Kegiatan',    'admin.news.*', 'fa-newspaper'],
-        ['admin.gallery.index',   'Galeri Foto',         'admin.gallery.*', 'fa-photo-film'],
-        ['admin.profiles.edit',   'Profil & Visi Misi', 'admin.profiles.*', 'fa-building'],
-        ['admin.organization-structures.index', 'Struktur Organisasi', 'admin.organization-structures.*', 'fa-sitemap'],
-        ['admin.service-types.index', 'Jenis Layanan', 'admin.service-types.*', 'fa-stethoscope'],
-        ['admin.service-standards.index', 'Standar Layanan', 'admin.service-standards.*', 'fa-list-check'],
-        ['admin.service-charters.edit', 'Maklumat Layanan', 'admin.service-charters.*', 'fa-scroll'],
-        ['admin.service-qualities.edit', 'Mutu Pelayanan', 'admin.service-qualities.*', 'fa-award'],
+        ['admin.dashboard',                     'Dashboard',              'admin.dashboard',                'fa-gauge'],
+        ['admin.settings.edit',                 'Beranda, Kontak & Link', 'admin.settings.*',               'fa-sliders'],
+        ['admin.sliders.index',                 'Slider Utama',           'admin.sliders.*',                'fa-images'],
+        ['admin.sambutan.edit',                 'Sambutan Kepala',        'admin.sambutan.*',               'fa-user-doctor'],
+        ['admin.hours.edit',                    'Jam Pelayanan',          'admin.hours.*',                  'fa-clock'],
+        ['admin.news.index',                    'Berita & Kegiatan',      'admin.news.*',                   'fa-newspaper'],
+        ['admin.videos.index',                  'Video Edukasi',          'admin.videos.*',                 'fa-youtube'],
+        ['admin.gallery.index',                 'Galeri Foto',            'admin.gallery.*',                'fa-photo-film'],
+        ['admin.skm.index',                     'Poster Infografis SKM',  'admin.skm.*',                    'fa-chart-pie'],
+        ['admin.profiles.edit',                 'Profil & Visi Misi',     'admin.profiles.*',               'fa-building'],
+        ['admin.organization-structures.index', 'Struktur Organisasi',    'admin.organization-structures.*', 'fa-sitemap'],
+        ['admin.service-types.index',           'Jenis Layanan',          'admin.service-types.*',          'fa-stethoscope'],
+        ['admin.service-standards.index',       'Standar Layanan',        'admin.service-standards.*',      'fa-list-check'],
+        ['admin.service-charters.edit',         'Maklumat Layanan',       'admin.service-charters.*',       'fa-scroll'],
+        ['admin.service-qualities.edit',        'Mutu Pelayanan',         'admin.service-qualities.*',      'fa-award'],
     ];
 @endphp
 
