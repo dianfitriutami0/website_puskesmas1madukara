@@ -23,11 +23,15 @@ use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\SkmInfographicController;
 use App\Http\Controllers\Admin\ServiceCharterController;
 
+
+
 // ---------- Publik ----------
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
-Route::get('/berita/{news:slug}', [NewsController::class, 'show'])->name('news.show');
-
+Route::get('/berita', [\App\Http\Controllers\NewsController::class, 'index'])->name('news.index');
+Route::get('/berita/{slug}', [\App\Http\Controllers\NewsController::class, 'show'])->name('news.show');
+Route::get('/galeri', [\App\Http\Controllers\GalleryController::class, 'index'])->name('gallery.index');
+Route::get('/alur-pengaduan', [PageController::class, 'complaintFlow'])->name('complaint-flow');
+Route::get('/mekanisme-pengaduan', [PageController::class, 'complaintMechanism'])->name('complaint-mechanism');
 // Tentang Kami
 Route::get('/profil', [PageController::class, 'profile'])->name('profile');
 Route::get('/visi-misi', [PageController::class, 'visionMission'])->name('vision-mission');
@@ -125,4 +129,10 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     // Pengaturan Beranda, Kontak & Tautan
     Route::get('/pengaturan-beranda', [SiteSettingController::class, 'edit'])->name('settings.edit');
     Route::put('/pengaturan-beranda', [SiteSettingController::class, 'update'])->name('settings.update');
-});
+
+    Route::get('/alur-pengaduan', [\App\Http\Controllers\Admin\ComplaintFlowController::class, 'edit'])->name('complaint-flow.edit');
+    Route::put('/alur-pengaduan', [\App\Http\Controllers\Admin\ComplaintFlowController::class, 'update'])->name('complaint-flow.update');
+
+    Route::get('/mekanisme-pengaduan', [\App\Http\Controllers\Admin\ComplaintMechanismController::class, 'edit'])->name('complaint-mechanism.edit');
+    Route::put('/mekanisme-pengaduan', [\App\Http\Controllers\Admin\ComplaintMechanismController::class, 'update'])->name('complaint-mechanism.update');
+    });

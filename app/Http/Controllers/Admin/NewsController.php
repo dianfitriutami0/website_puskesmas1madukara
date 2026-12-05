@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\News;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -13,7 +15,16 @@ class NewsController extends Controller
 {
     public function index()
     {
-        return view('admin.news.index', ['news' => News::latest()->paginate(10)]);
+        $news = News::query()
+            ->when(
+                Schema::hasColumn('news', 'published_at'),
+                fn ($q) => $q->orderByDesc('published_at'),
+                fn ($q) => $q->latest()
+            )
+            ->orderByDesc('created_at')
+            ->paginate(10);
+
+        return view('admin.news.index', compact('news'));
     }
 
     public function create()
@@ -64,15 +75,35 @@ class NewsController extends Controller
 
     private function validated(Request $request, News $news): array
     {
-        $data = $request->validate([
-            'title'   => ['required', 'string', 'max:200'],
-            'slug'    => ['nullable', 'alpha_dash', 'max:220', Rule::unique('news', 'slug')->ignore($news->id)],
-            'content' => ['required', 'string'],
-            'image'   => [$news->exists ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+        $raw = $request->validate([
+            'title'        => ['required', 'string', 'max:200'],
+            'slug'         => ['nullable', 'alpha_dash', 'max:220', Rule::unique('news', 'slug')->ignore($news->id)],
+            'excerpt'      => ['nullable', 'string', 'max:500'],
+            'content'      => ['required', 'string'],
+            'image'        => [$news->exists ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'is_published' => ['nullable', 'boolean'],
+            'published_at' => ['nullable', 'date'],
         ]);
 
-        unset($data['image']);
-        $data['slug'] = $this->uniqueSlug(Str::slug($data['slug'] ?: $data['title']), $news->id);
+        $data = [
+            'title'   => $raw['title'],
+            'slug'    => $this->uniqueSlug(Str::slug($raw['slug'] ?: $raw['title']), $news->id),
+            'content' => $raw['content'],
+        ];
+
+        if (Schema::hasColumn('news', 'excerpt')) {
+            $data['excerpt'] = $raw['excerpt'] ?? null;
+        }
+
+        if (Schema::hasColumn('news', 'is_published')) {
+            $data['is_published'] = $request->boolean('is_published', true);
+        }
+
+        if (Schema::hasColumn('news', 'published_at')) {
+            $data['published_at'] = !empty($raw['published_at'])
+                ? Carbon::parse($raw['published_at'])
+                : ($news->published_at ?? now());
+        }
 
         return $data;
     }

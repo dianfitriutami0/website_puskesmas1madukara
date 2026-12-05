@@ -274,17 +274,21 @@
             display: inline-block;
         }
         .footer-logo-group {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-        }
-        .footer-logo-group img {
-            height: 72px;
-            width: auto;
-            filter: brightness(0) invert(1);
-        }
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+.footer-logo-group img {
+    height: 68px;
+    width: 68px;
+    object-fit: contain;
+}
+.footer-logo-group img:first-child {
+    transform: scale(1.12);
+    transform-origin: center;
+}
         .footer-title {
             font-size: 20px;
             font-weight: 800;
@@ -375,114 +379,7 @@
 </head>
 <body>
     {{-- HEADER --}}
-    <header class="header-wrapper" id="header-wrapper">
-        <div class="top-bar">
-            <div class="top-left">
-                <i class="fa-solid fa-phone"></i>
-                <span>(0286) 5986981</span>
-                <span class="divider">|</span>
-                <i class="fa-solid fa-envelope"></i>
-                <span>puskesmastpkesehatan@gmail.com</span>
-                <span class="divider">|</span>
-                <a href="https://wa.me/6281234567890" target="_blank" class="social-icon wa" title="WhatsApp">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </a>
-                <a href="https://instagram.com/puskesmasmadukara1" target="_blank" class="social-icon ig" title="Instagram">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-                <a href="https://youtube.com" target="_blank" class="social-icon yt" title="YouTube">
-                    <i class="fa-brands fa-youtube"></i>
-                </a>
-                <a href="https://tiktok.com" target="_blank" class="social-icon tt" title="TikTok">
-                    <i class="fa-brands fa-tiktok"></i>
-                </a>
-                <a href="https://facebook.com" target="_blank" class="social-icon fb" title="Facebook">
-                    <i class="fa-brands fa-facebook-f"></i>
-                </a>
-            </div>
-            <div class="top-right">
-                <span id="status-dot-desktop" class="status-dot"></span>
-                <span id="status-text-desktop">Memeriksa jam kerja...</span>
-            </div>
-        </div>
-
-        <nav class="navbar">
-            <a href="{{ route('home') }}" class="logo">
-                <img src="https://www.freepnglogos.com/uploads/logo-puskesmas-png/logo-puskesmas-lambang-baru-puskesmas-puskesmas-makale-3.png" alt="Logo">
-                <div>PUSKESMAS<br>MADUKARA 1</div>
-            </a>
-
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="{{ route('home') }}">Beranda</a></li>
-                <li class="nav-item dropdown-toggle">
-                    <a href="javascript:void(0)">
-                        <span>Tentang Kami</span>
-                        <i class="fa-solid fa-chevron-down nav-icon"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{ route('home') }}#sambutan">Sambutan Kepala Puskesmas</a></li>
-                        <li><a href="{{ route('profile') }}">Profil</a></li>
-                        <li><a href="{{ route('vision-mission') }}">Visi Misi dan Tata Nilai</a></li>
-                        <li><a href="{{ route('organization-structure') }}">Struktur Organisasi</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown-toggle">
-                    <a href="javascript:void(0)">
-                        <span>Layanan</span>
-                        <i class="fa-solid fa-chevron-down nav-icon"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{ route('home') }}#jam-pelayanan">Jam Pelayanan</a></li>
-                        <li><a href="{{ route('service-types.index') }}">Jenis Pelayanan</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown-toggle">
-                    <a href="javascript:void(0)">
-                        <span>Standar Layanan</span>
-                        <i class="fa-solid fa-chevron-down nav-icon"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#">Pelayanan Pendaftaran</a></li>
-                        <li><a href="#">Pelayanan Pemeriksaan Umum</a></li>
-                        <li><a href="#">Pelayanan KIA</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown-toggle">
-                    <a href="javascript:void(0)">
-                        <span>Standar Layanan</span>
-                        <i class="fa-solid fa-chevron-down nav-icon"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{ route('service-standards.index') }}">Semua Standar Layanan</a></li>
-                        <li><a href="{{ route('service-charter') }}">Maklumat Layanan</a></li>
-                        <li><a href="{{ route('service-quality') }}">Mutu Pelayanan</a></li>
-                        <li><a href="{{ route('home') }}#jam-pelayanan">Jam Pelayanan</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown-toggle">
-                    <a href="javascript:void(0)">
-                        <span>Informasi</span>
-                        <i class="fa-solid fa-chevron-down nav-icon"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{ route('news.index') }}">Berita &amp; Kegiatan</a></li>
-                        <li><a href="{{ route('home') }}#galeri">Galeri Foto</a></li>
-                        <li><a href="{{ route('home') }}#lokasi">Lokasi</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown-toggle">
-                    <a href="javascript:void(0)">
-                        <span>Pengaduan</span>
-                        <i class="fa-solid fa-chevron-down nav-icon"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#">SP4N Lapor</a></li>
-                        <li><a href="#">WBS Puskesmas</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </nav>
-    </header>
+    @include('partials.public-navbar')
 
     {{-- MAIN CONTENT --}}
     <main>
@@ -490,43 +387,7 @@
     </main>
 
     {{-- FOOTER --}}
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-col">
-                <div class="footer-logo-group">
-                    <img src="https://kemkes.go.id/app_asset/image_content/167420049363ca45ad438f30.09191866.png" alt="Logo Kemenkes">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Lambang_Kabupaten_Banjarnegara.gif" alt="Logo Banjarnegara">
-                    <img src="https://www.freepnglogos.com/uploads/logo-puskesmas-png/logo-puskesmas-lambang-baru-puskesmas-puskesmas-makale-3.png" alt="Logo">
-                </div>
-                <p class="footer-title"><strong>PUSKESMAS MADUKARA 1</strong></p>
-                <p class="footer-sub-title">KABUPATEN BANJARNEGARA</p>
-                <p class="footer-address">Jl. Raya Madukara No.KM.5, Bugar Aji, Madukara, Kec. Madukara, Kab. Banjarnegara, Jawa Tengah 53482</p>
-            </div>
-
-            <div class="footer-col">
-                <h3>HUBUNGI KAMI</h3>
-                <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span>(0286) 5986981</span></div>
-                <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>puskesmastpkesehatan@gmail.com</span></div>
-                <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span>+62 812-3456-7890</span></div>
-            </div>
-
-            <div class="footer-col">
-                <h3>STANDAR LAYANAN</h3>
-                <ul class="footer-links">
-                    <li><a href="{{ route('service-standards.index') }}">Semua Standar Layanan</a></li>
-                    <li><a href="{{ route('service-standards.show', 'pelayanan-pendaftaran') }}">Pelayanan Pendaftaran</a></li>
-                    <li><a href="{{ route('service-standards.show', 'pelayanan-pemeriksaan-umum') }}">Pelayanan Pemeriksaan Umum</a></li>
-                    <li><a href="{{ route('service-standards.show', 'pelayanan-kia') }}">Pelayanan KIA</a></li>
-                    <li><a href="{{ route('service-standards.show', 'pelayanan-gigi') }}">Pelayanan Gigi</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; {{ date('Y') }} Puskesmas Madukara 1 Kabupaten Banjarnegara. All Rights Reserved.
-                <a href="{{ route('login') }}">Admin</a></p>
-        </div>
-    </footer>
+    @include('partials.public-footer')
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>

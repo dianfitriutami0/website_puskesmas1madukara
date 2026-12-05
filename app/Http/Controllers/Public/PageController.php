@@ -59,4 +59,20 @@ class PageController extends Controller
         $quality = ServiceQuality::first();
         return view('public.pages.service-quality', compact('quality'));
     }
+
+    public function complaintFlow()
+{
+    $flow     = \App\Models\ComplaintFlow::first();
+    $settings = \App\Models\SiteSetting::allAsArray();
+
+    return view('public.complaint-flow', compact('flow', 'settings'));
+}
+
+public function complaintMechanism()
+{
+    $mechanism = \App\Models\ComplaintMechanism::first();
+    $settings  = \App\Models\SiteSetting::allAsArray();
+
+    return view('public.complaint-mechanism', compact('mechanism', 'settings'));
+}
 }

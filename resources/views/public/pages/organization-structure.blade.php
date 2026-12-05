@@ -436,8 +436,22 @@
         .footer-col h3 { font-family: 'League Spartan', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 12px; color: var(--accent-color); text-transform: uppercase; display: inline-block; }
         .footer-col h3::after { content: ''; display: block; width: 25px; height: 2px; background-color: var(--accent-color); margin-top: 4px; border-radius: 2px; }
         .footer-col h3.sub-heading { margin-top: 18px; }
-        .footer-logo-group { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; flex-wrap: wrap; }
-        .footer-logo-group img { height: 72px; width: auto; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)); transition: transform 0.3s ease; }
+        .footer-logo-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+.footer-logo-group img {
+    height: 68px;
+    width: 68px;
+    object-fit: contain;
+}
+.footer-logo-group img:first-child {
+    transform: scale(1.12);
+    transform-origin: center;
+}
         .footer-logo-group img:hover { transform: scale(1.08); }
         .footer-title { font-size: 20px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; color: #ffffff; }
         .footer-sub-title { font-size: 14px; letter-spacing: 1px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
@@ -469,113 +483,7 @@
 
 <body>
     {{-- ================= HEADER (SAMA PERSIS DENGAN WELCOME.BLADE.PHP) ================= --}}
-    <header class="header-wrapper" id="header-wrapper">
-        <div class="top-bar">
-            <div class="top-left">
-                <i class="fa-solid fa-phone"></i>
-                <span>{{ $settings['phone'] ?? '(0286) 5986981' }}</span>
-                <span class="divider">|</span>
-                <i class="fa-solid fa-envelope"></i>
-                <span>{{ $settings['email'] ?? 'puskesmas.madukara1@gmail.com' }}</span>
-                <span class="divider">|</span>
-                <a href="{{ $settings['whatsapp'] ?? 'https://wa.me/6281396916426' }}" target="_blank" rel="noopener" title="WhatsApp" class="social-icon wa"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="{{ $settings['instagram_url'] ?? 'https://instagram.com/puskesmadukara1' }}" target="_blank" rel="noopener" title="Instagram" class="social-icon ig"><i class="fa-brands fa-instagram"></i></a>
-                <a href="{{ $settings['youtube_url'] ?? 'https://youtube.com/@puskesmadukara1chanel740' }}" target="_blank" rel="noopener" title="YouTube" class="social-icon yt"><i class="fa-brands fa-youtube"></i></a>
-                <a href="{{ $settings['tiktok_url'] ?? 'https://tiktok.com/@puskesmasmadukara1' }}" target="_blank" rel="noopener" title="TikTok" class="social-icon tt"><i class="fa-brands fa-tiktok"></i></a>
-                <a href="{{ $settings['facebook_url'] ?? 'https://www.facebook.com/profile.php?id=100090966219896' }}" target="_blank" rel="noopener" title="Facebook" class="social-icon fb"><i class="fa-brands fa-facebook-f"></i></a>
-            </div>
-            <div class="top-right">
-                <span id="status-dot-desktop" class="status-dot"></span>
-                <span id="status-text-desktop">Memeriksa jam kerja...</span>
-            </div>
-        </div>
-        <nav class="navbar">
-            <a href="{{ route('home') }}" class="logo">
-                <img src="{{ $logoPuskesmas }}" alt="Logo Puskesmas">
-                <div>PUSKESMAS<br>MADUKARA 1</div>
-            </a>
-
-            <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu Utama"><i class="fa-solid fa-bars"></i></button>
-
-            <ul class="nav-menu" id="nav-menu">
-                <li class="mobile-status-bar">
-                    <span><i class="fa-solid fa-clock" style="color:var(--primary-color);"></i> Jam Pelayanan:</span>
-                    <div>
-                        <span id="status-dot-mobile" class="status-dot"></span>
-                        <span id="status-text-mobile" style="font-weight: 600;">-</span>
-                    </div>
-                </li>
-
-                <li class="mobile-search">
-                    <div class="mobile-search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" placeholder="Cari layanan atau berita...">
-                    </div>
-                </li>
-
-                <li class="nav-item"><a href="{{ route('home') }}">Beranda</a></li>
-
-                <li class="nav-item dropdown-toggle">
-                    <a href="javascript:void(0)"><span>Tentang Kami</span><i class="fa-solid fa-chevron-down nav-icon"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{ route('profile') }}">Profil</a></li>
-                        <li><a href="{{ route('vision-mission') }}">Visi Misi dan Motto</a></li>
-                        <li><a href="{{ route('vision-mission') }}#tata-nilai">Tata Nilai</a></li>
-                        <li><a href="{{ route('organization-structure') }}">Struktur Organisasi</a></li>
-                    </ul>
-                </li>
-
-                <li class="nav-item dropdown-toggle">
-                    <a href="javascript:void(0)"><span>Layanan</span><i class="fa-solid fa-chevron-down nav-icon"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{ route('service-types.index') }}#jam-pelayanan">Jam Pelayanan</a></li>
-                        <li><a href="{{ route('service-types.index') }}#jenis-pelayanan">Jenis Pelayanan</a></li>
-                        <li><a href="{{ route('service-charter') }}">Maklumat Pelayanan</a></li>
-                        <li><a href="{{ route('service-quality') }}">Mutu Pelayanan</a></li>
-                    </ul>
-                </li>
-
-                <li class="nav-item dropdown-toggle">
-                    <a href="javascript:void(0)"><span>Standar Layanan</span><i class="fa-solid fa-chevron-down nav-icon"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{ route('service-standards.index') }}#pendaftaran">Pelayanan Pendaftaran</a></li>
-                        <li><a href="{{ route('service-standards.index') }}#pemeriksaan-umum">Pelayanan Pemeriksaan Umum</a></li>
-                        <li><a href="{{ route('service-standards.index') }}#tindakan-umum">Pelayanan Tindakan Umum</a></li>
-                        <li><a href="{{ route('service-standards.index') }}#kia">Pelayanan Kesehatan Ibu dan Anak</a></li>
-                        <li><a href="{{ route('service-standards.index') }}#imunisasi">Pelayanan Imunisasi</a></li>
-                        <li><a href="{{ route('service-standards.index') }}#gigi">Pelayanan Gigi dan Mulut</a></li>
-                        <li><a href="{{ route('service-standards.index') }}#laboratorium">Pelayanan Laboratorium</a></li>
-                        <li><a href="{{ route('service-standards.index') }}#kasir">Pelayanan Kasir</a></li>
-                        <li><a href="{{ route('service-standards.index') }}#farmasi">Pelayanan Obat dan Kefarmasian</a></li>
-                    </ul>
-                </li>
-
-                <li class="nav-item dropdown-toggle dd-right">
-                    <a href="javascript:void(0)"><span>Informasi</span><i class="fa-solid fa-chevron-down nav-icon"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{ route('news.index') }}">Berita &amp; Kegiatan</a></li>
-                        <li><a href="{{ route('home') }}#galeri">Kilasan Kegiatan</a></li>
-                        <li><a href="{{ route('home') }}#lokasi">Lokasi Puskesmas</a></li>
-                        <li><a href="#kontak">Kontak Kami</a></li>
-                    </ul>
-                </li>
-
-                <li class="nav-item dropdown-toggle dd-right">
-                    <a href="javascript:void(0)"><span>Pengaduan</span><i class="fa-solid fa-chevron-down nav-icon"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{ route('home') }}#pengaduan-survei">SP4N Lapor</a></li>
-                        <li><a href="{{ route('home') }}#pengaduan-survei">WBS Puskesmas <br> Madukara 1</a></li>
-                        <li><a href="{{ route('home') }}#pengaduan-survei">Alur Pengaduan</a></li>
-                        <li><a href="{{ route('home') }}#pengaduan-survei">Mekanisme Pengaduan</a></li>
-                    </ul>
-                </li>
-
-                <li>
-                    <button class="search-btn" title="Cari Informasi"><i class="fa-solid fa-magnifying-glass"></i></button>
-                </li>
-            </ul>
-        </nav>
-    </header>
+    @include('partials.public-navbar')
 
     <main>
         {{-- HERO BANNER --}}
@@ -640,66 +548,7 @@
     </div>
 
     {{-- ===================== FOOTER (SAMA PERSIS DENGAN WELCOME.BLADE.PHP) ===================== --}}
-    <footer class="footer" id="kontak">
-        <div class="footer-container">
-
-            <div class="footer-col">
-                <div class="footer-logo-group">
-                    <img src="{{ !empty($settings['logo_kemenkes']) ? asset('storage/' . $settings['logo_kemenkes']) : 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Logo_Kementerian_Kesehatan_Republik_Indonesia_%282024_rev%29.png/1920px-Logo_Kementerian_Kesehatan_Republik_Indonesia_%282024_rev%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20240522130432' }}" alt="Logo Kemenkes">
-                    <img src="{{ !empty($settings['logo_kabupaten']) ? asset('storage/' . $settings['logo_kabupaten']) : 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Lambang_Kabupaten_Banjarnegara.gif' }}" alt="Logo Banjarnegara">
-                    <img src="{{ $logoPuskesmas }}" alt="Logo Puskesmas">
-                </div>
-                <p class="footer-title">
-                    <strong>PUSKESMAS MADUKARA 1</strong><br>
-                    <span class="footer-sub-title">KABUPATEN BANJARNEGARA</span>
-                </p>
-                <p class="footer-address">{{ $alamat }}</p>
-            </div>
-
-            <div class="footer-col">
-                <h3>HUBUNGI KAMI</h3>
-                <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span>{{ $settings['phone'] ?? '(0286) 5986981' }}</span></div>
-                <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>{{ $settings['email'] ?? 'puskesmas.madukara1@gmail.com' }}</span></div>
-                <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><a href="{{ $settings['whatsapp'] ?? 'https://wa.me/6281234567890' }}" target="_blank" rel="noopener">{{ $settings['whatsapp_display'] ?? '+62 812-3456-7890' }}</a></div>
-
-                <h3 class="sub-heading">SOSIAL MEDIA</h3>
-                <div class="footer-contact-item"><i class="fa-brands fa-instagram"></i><a href="{{ $settings['instagram_url'] ?? 'https://instagram.com/puskesmasmadukara1' }}" target="_blank" rel="noopener">&#64;puskesmasmadukara1</a></div>
-                <div class="footer-contact-item"><i class="fa-brands fa-youtube"></i><a href="{{ $settings['youtube_url'] ?? 'https://youtube.com' }}" target="_blank" rel="noopener">Puskesmas Madukara 1</a></div>
-                <div class="footer-contact-item"><i class="fa-brands fa-tiktok"></i><a href="{{ $settings['tiktok_url'] ?? 'https://tiktok.com' }}" target="_blank" rel="noopener">&#64;puskesmasmadukara1</a></div>
-                <div class="footer-contact-item"><i class="fa-brands fa-facebook-f"></i><a href="{{ $settings['facebook_url'] ?? 'https://facebook.com' }}" target="_blank" rel="noopener">Puskesmas Madukara 1</a></div>
-            </div>
-
-            <div class="footer-col">
-                <h3>STANDAR LAYANAN</h3>
-                <ul class="footer-links">
-                    <li><a href="{{ route('service-standards.index') }}#pendaftaran">Pelayanan Pendaftaran</a></li>
-                    <li><a href="{{ route('service-standards.index') }}#pemeriksaan-umum">Pelayanan Pemeriksaan Umum</a></li>
-                    <li><a href="{{ route('service-standards.index') }}#tindakan-umum">Pelayanan Tindakan Umum</a></li>
-                    <li><a href="{{ route('service-standards.index') }}#kia">Pelayanan Kesehatan Ibu dan Anak</a></li>
-                    <li><a href="{{ route('service-standards.index') }}#imunisasi">Pelayanan Imunisasi</a></li>
-                    <li><a href="{{ route('service-standards.index') }}#gigi">Pelayanan Gigi dan Mulut</a></li>
-                    <li><a href="{{ route('service-standards.index') }}#laboratorium">Pelayanan Laboratorium</a></li>
-                    <li><a href="{{ route('service-standards.index') }}#kasir">Pelayanan Kasir</a></li>
-                    <li><a href="{{ route('service-standards.index') }}#farmasi">Pelayanan Obat dan Kefarmasian</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3>PENGUNJUNG</h3>
-                <ul class="visitor-stats">
-                    <li><span>Hari Ini:</span> <span class="val">32</span></li>
-                    <li><span>Kemarin:</span> <span class="val">120</span></li>
-                    <li><span>Bulan Ini:</span> <span class="val">750</span></li>
-                    <li><span>Total:</span> <span class="val">25,240</span></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; {{ date('Y') }} Puskesmas Madukara 1 Kabupaten Banjarnegara. All Rights Reserved.
-                <a href="{{ route('login') }}">Admin</a></p>
-        </div>
-    </footer>
+    @include('partials.public-footer')
 
     <script>
         // ---------- Menu mobile ----------
