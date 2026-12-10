@@ -2364,58 +2364,79 @@
             }
         }
         /* FOOTER */
-        .footer {
-            background: linear-gradient(135deg, #047857 0%, #064e3b 60%, #022c22 100%);
-            color: #ffffff; padding: 48px 5% 18px; font-size: 13px; position: relative; overflow: hidden;
-        }
-        .footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-color), var(--sky), var(--accent-color)); }
-        .footer-container { display: flex; justify-content: space-between; gap: 30px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
-        .footer-col { flex: 1 1 210px; }
-        .footer-col h3 { font-family: 'League Spartan', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 12px; color: var(--accent-color); text-transform: uppercase; display: inline-block; }
-        .footer-col h3::after { content: ''; display: block; width: 25px; height: 2px; background-color: var(--accent-color); margin-top: 4px; border-radius: 2px; }
-        .footer-col h3.sub-heading { margin-top: 18px; }
-        .footer-logo-group {
+.footer {
+    background: linear-gradient(135deg, #047857 0%, #064e3b 60%, #022c22 100%);
+    color: #ffffff; padding: 48px 5% 18px; font-size: 13px; position: relative; overflow: hidden;
+}
+.footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-color), var(--sky), var(--accent-color)); }
+.footer-container { display: flex; justify-content: space-between; gap: 30px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
+.footer-col { flex: 1 1 210px; }
+.footer-col h3 { font-family: 'League Spartan', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 12px; color: var(--accent-color); text-transform: uppercase; display: inline-block; }
+.footer-col h3::after { content: ''; display: block; width: 25px; height: 2px; background-color: var(--accent-color); margin-top: 4px; border-radius: 2px; }
+.footer-col h3.sub-heading { margin-top: 18px; }
+
+/* PERBAIKAN UKURAN & POSISI LOGO FOOTER */
+.footer-logo-group {
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 14px;
+    gap: 22px;
+    margin-bottom: 16px;
     flex-wrap: wrap;
 }
 .footer-logo-group img {
-    height: 68px;
-    width: 68px;
+    height: 64px;
+    width: auto; /* Biarkan lebar menyesuaikan proporsi asli gambar */
     object-fit: contain;
-}
-.footer-logo-group img:first-child {
-    transform: scale(1.12);
+    transition: transform 0.25s ease;
     transform-origin: center;
 }
-        .footer-logo-group img:hover { transform: scale(1.08); }
-        .footer-title { font-size: 20px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; color: #ffffff; }
-        .footer-sub-title { font-size:--+ 14px; letter-spacing: 1px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
-        .footer-address { font-size: 13.5px; margin-top: 8px; color: rgba(255, 255, 255, 0.75); line-height: 1.6; }
-        .footer-contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; word-break: break-all; transition: transform 0.2s ease; }
-        .footer-contact-item:hover { transform: translateX(4px); }
-        .footer-contact-item a, .footer-contact-item span { color: rgba(255, 255, 255, 0.85); text-decoration: none; transition: color 0.2s ease; font-size: 12.5px; }
-        .footer-contact-item a:hover { color: #ffffff; }
-        .footer-contact-item i {
-            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); min-width: 28px; height: 28px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; color: var(--accent-color); font-size: 12px; transition: all 0.3s ease;
-        }
-        .footer-contact-item:hover i { background: var(--accent-color); color: #022c22; box-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 6px; }
-        .footer-links a { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: all 0.25s ease; font-size: 12.5px; display: inline-block; }
-        .footer-links a:hover { color: var(--accent-color); transform: translateX(5px); }
-        .footer-links a::before { content: '›'; margin-right: 6px; color: var(--accent-color); font-weight: bold; opacity: 0.6; transition: opacity 0.2s; }
-        .footer-links a:hover::before { opacity: 1; }
-        .visitor-stats { list-style: none; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px; }
-        .visitor-stats li { display: flex; justify-content: space-between; margin-bottom: 6px; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); padding-bottom: 4px; font-size: 12px; color: rgba(255, 255, 255, 0.8); }
-        .visitor-stats li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .visitor-stats .val { color: var(--accent-color); font-weight: 700; font-family: 'Courier New', Courier, monospace; letter-spacing: 0.5px; }
-        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 28px; padding-top: 14px; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, 0.6); }
-        .footer-bottom a { color: rgba(255, 255, 255, 0.45); text-decoration: none; margin-left: 10px; }
-        .footer-bottom a:hover { color: #fff; }
+/* 1. Logo Kemenkes (diperbesar karena padding PNG-nya luas) */
+.footer-logo-group img:nth-child(1) {
+    transform: scale(1.25);
+}
+.footer-logo-group img:nth-child(1):hover {
+    transform: scale(1.33);
+}
+/* 2. Logo Kabupaten Banjarnegara (sedikit diperkecil karena bentuknya tinggi) */
+.footer-logo-group img:nth-child(2) {
+    transform: scale(0.92);
+}
+.footer-logo-group img:nth-child(2):hover {
+    transform: scale(1.0);
+}
+/* 3. Logo Puskesmas (ukuran standar) */
+.footer-logo-group img:nth-child(3) {
+    transform: scale(1.02);
+}
+.footer-logo-group img:nth-child(3):hover {
+    transform: scale(1.1);
+}
+
+.footer-title { font-size: 20px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; color: #ffffff; }
+.footer-sub-title { font-size: 14px; letter-spacing: 1px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
+.footer-address { font-size: 13.5px; margin-top: 8px; color: rgba(255, 255, 255, 0.75); line-height: 1.6; }
+.footer-contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; word-break: break-all; transition: transform 0.2s ease; }
+.footer-contact-item:hover { transform: translateX(4px); }
+.footer-contact-item a, .footer-contact-item span { color: rgba(255, 255, 255, 0.85); text-decoration: none; transition: color 0.2s ease; font-size: 12.5px; }
+.footer-contact-item a:hover { color: #ffffff; }
+.footer-contact-item i {
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); min-width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--accent-color); font-size: 12px; transition: all 0.3s ease;
+}
+.footer-contact-item:hover i { background: var(--accent-color); color: #022c22; box-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 6px; }
+.footer-links a { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: all 0.25s ease; font-size: 12.5px; display: inline-block; }
+.footer-links a:hover { color: var(--accent-color); transform: translateX(5px); }
+.footer-links a::before { content: '›'; margin-right: 6px; color: var(--accent-color); font-weight: bold; opacity: 0.6; transition: opacity 0.2s; }
+.footer-links a:hover::before { opacity: 1; }
+.visitor-stats { list-style: none; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px; }
+.visitor-stats li { display: flex; justify-content: space-between; margin-bottom: 6px; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); padding-bottom: 4px; font-size: 12px; color: rgba(255, 255, 255, 0.8); }
+.visitor-stats li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.visitor-stats .val { color: var(--accent-color); font-weight: 700; font-family: 'Courier New', Courier, monospace; letter-spacing: 0.5px; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 28px; padding-top: 14px; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, 0.6); }
+.footer-bottom a { color: rgba(255, 255, 255, 0.45); text-decoration: none; margin-left: 10px; }
+.footer-bottom a:hover { color: #fff; }
 
 
         /* LIGHTBOX GALERI  */
@@ -2522,7 +2543,11 @@
     @include('partials.public-navbar')
     <main>
     {{-- HERO CAROUSEL --}}
-        <section id="beranda" aria-label="Slider utama" >
+        {{-- HEADER --}}
+    @include('partials.public-navbar')
+    <main>
+    {{-- HERO CAROUSEL --}}
+        <section id="beranda" aria-label="Slider utama" class="hero-section-wrapper">
             @if ($sliders->isNotEmpty())
                 {{-- JIKA ADA FOTO SLIDER --}}
                 <div class="swiper hero-swiper">
@@ -2551,15 +2576,114 @@
                     </div>
                 </div>
             @endif
+
+            {{-- INDIKATOR SCROLL KE BAWAH --}}
+            <a href="#quick-access" class="scroll-down-badge" aria-label="Gulir ke bawah">
+                <span class="scroll-mouse">
+                    <span class="scroll-wheel"></span>
+                </span>
+                <span class="scroll-text">Scroll ke bawah</span>
+                <svg class="scroll-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </a>
         </section>
+
+        {{-- CSS KHUSUS INDIKATOR SCROLL --}}
+        <style>
+            .hero-section-wrapper {
+                position: relative;
+            }
+
+            .scroll-down-badge {
+                position: absolute;
+                bottom: 22px;
+                right: 28px;
+                z-index: 25;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 8px 16px;
+                background: rgba(10, 77, 50, 0.85); /* Hijau tua senada navbar */
+                color: #ffffff;
+                font-size: 12.5px;
+                font-weight: 600;
+                letter-spacing: 0.3px;
+                border-radius: 50px;
+                border: 1.5px solid rgba(255, 255, 255, 0.35);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .scroll-down-badge:hover {
+                background: #065f46;
+                border-color: #facc15; /* Aksen kuning senada dots */
+                color: #ffffff;
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+            }
+
+            /* Ikon Mouse Kecil */
+            .scroll-mouse {
+                width: 14px;
+                height: 21px;
+                border: 1.8px solid #ffffff;
+                border-radius: 10px;
+                display: inline-flex;
+                justify-content: center;
+                padding-top: 3px;
+                box-sizing: border-box;
+            }
+
+            .scroll-wheel {
+                width: 2.5px;
+                height: 5px;
+                background-color: #facc15;
+                border-radius: 2px;
+                animation: mouseScrollAnim 1.5s infinite ease-in-out;
+            }
+
+            /* Animasi Panah Bawah */
+            .scroll-arrow {
+                color: #facc15;
+                animation: arrowBounceAnim 1.5s infinite ease-in-out;
+            }
+
+            @keyframes mouseScrollAnim {
+                0% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(6px); }
+            }
+
+            @keyframes arrowBounceAnim {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(3px); }
+            }
+
+            /* Penyesuaian tampilan di HP agar tidak menutupi banner */
+            @media (max-width: 768px) {
+                .scroll-down-badge {
+                    bottom: 12px;
+                    right: 12px;
+                    padding: 6px 12px;
+                    font-size: 11px;
+                }
+                .scroll-mouse {
+                    display: none; /* Sembunyikan ikon mouse di layar HP */
+                }
+            }
+        </style>
+        
         
         {{-- section tambahan --}}
-       <section class="quick-access-section" style="background-color: #f1f5f9; width: 100%; margin: 0; padding: 0px 0;">
+       <section id="quick-access" class="quick-access-section" style="background-color: #f1f5f9; width: 100%; margin: 0; padding: 0px 0;">
    
         <div class="quick-access-grid">
             
-            <!-- Kartu 1: Pendaftaran Online -->
-            <a href="#panduan-jkn" class="qa-card qa-teal">
+            <!-- Kartu 1: Pendaftaran Online -> Halaman Download Mobile JKN -->
+            <a href="https://play.google.com/store/apps/details?id=app.bpjs.mobile" target="_blank" rel="noopener noreferrer" class="qa-card qa-teal">
                 <div class="qa-bg-decor"></div>
                 <div class="qa-card-bar"></div>
                 <div class="qa-content-flex">
@@ -2577,8 +2701,8 @@
                 </div>
             </a>
 
-            <!-- Kartu 2: Jadwal Pelayanan Klaster -->
-            <a href="#jadwal" class="qa-card qa-blue">
+            <!-- Kartu 2: Jadwal Pelayanan Klaster -> Scroll ke Bagian Jadwal -->
+            <a href="#jam-pelayanan" class="qa-card qa-blue">
                 <div class="qa-bg-decor"></div>
                 <div class="qa-card-bar"></div>
                 <div class="qa-content-flex">
@@ -2596,8 +2720,8 @@
                 </div>
             </a>
 
-            <!-- Kartu 3: Layanan Gawat Darurat -->
-            <a href="#kontak" class="qa-card qa-red">
+            <!-- Kartu 3: Layanan Gawat Darurat -> Buka Pop-up WhatsApp -->
+            <a href="javascript:void(0)" onclick="openEmergencyModal()" class="qa-card qa-red">
                 <div class="qa-bg-decor"></div>
                 <div class="qa-card-bar"></div>
                 <div class="qa-content-flex">
@@ -2618,6 +2742,197 @@
             </a>
         </div>
     </section>
+
+    {{-- POP-UP MODAL GAWAT DARURAT WHATSAPP --}}
+    @php
+        // Mengambil nomor WhatsApp dari pengaturan website jika tersedia, atau ganti nomor default di bawah ini
+        $waRaw = $setting->whatsapp ?? $whatsapp ?? '6281234567890';
+        $waClean = preg_replace('/[^0-9]/', '', $waRaw);
+        $waText = urlencode('Halo UGD Puskesmas Madukara 1, saya membutuhkan bantuan layanan gawat darurat.');
+    @endphp
+
+    <div id="emergencyModal" class="emergency-modal-overlay" onclick="if(event.target === this) closeEmergencyModal()">
+        <div class="emergency-modal-box">
+            <button type="button" class="emergency-modal-close" onclick="closeEmergencyModal()" aria-label="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="emergency-modal-header">
+                <div class="emergency-modal-icon">
+                    <i class="fa-solid fa-truck-medical"></i>
+                </div>
+                <div>
+                    <span class="emergency-modal-badge">SIAGA 24 JAM</span>
+                    <h3 class="emergency-modal-title">Layanan Gawat Darurat</h3>
+                </div>
+            </div>
+
+            <p class="emergency-modal-desc">
+                Membutuhkan penanganan darurat, persalinan, atau layanan ambulans <strong>Puskesmas Madukara 1</strong>? Klik tombol di bawah untuk langsung terhubung dengan petugas piket UGD via WhatsApp.
+            </p>
+
+            <div class="emergency-modal-actions">
+                <a href="https://wa.me/{{ $waClean }}?text={{ $waText }}" target="_blank" rel="noopener noreferrer" class="emergency-btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Hubungi Sekarang</span>
+                </a>
+                <button type="button" onclick="closeEmergencyModal()" class="emergency-btn-cancel">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .emergency-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .emergency-modal-overlay.active {
+            display: flex;
+            animation: fadeInModal 0.2s ease-out;
+        }
+        .emergency-modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.25);
+            border-top: 5px solid #dc2626;
+        }
+        .emergency-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #f1f5f9;
+            color: #64748b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        .emergency-modal-close:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+        .emergency-modal-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .emergency-modal-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #fee2e2;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .emergency-modal-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #dc2626;
+            background: #fef2f2;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .emergency-modal-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .emergency-modal-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #475569;
+            margin: 0 0 22px 0;
+        }
+        .emergency-modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .emergency-btn-wa {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #16a34a;
+            color: #ffffff !important;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .emergency-btn-wa:hover {
+            background: #15803d;
+            transform: translateY(-1px);
+        }
+        .emergency-btn-wa i {
+            font-size: 18px;
+        }
+        .emergency-btn-cancel {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .emergency-btn-cancel:hover {
+            background: #f8fafc;
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+
+    <script>
+        function openEmergencyModal() {
+            document.getElementById('emergencyModal').classList.add('active');
+        }
+        function closeEmergencyModal() {
+            document.getElementById('emergencyModal').classList.remove('active');
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeEmergencyModal();
+        });
+    </script>
     
       {{-- ================= SECTION 2: SAMBUTAN KEPALA PUSKESMAS ================= --}}
     <section id="sambutan" class="welcome-section">

@@ -417,51 +417,80 @@
         .pagination-wrap { margin-top: 38px; display: flex; justify-content: center; }
 
         /* FOOTER */
-        .footer {
-            background: linear-gradient(135deg, #047857 0%, #064e3b 60%, #022c22 100%);
-            color: #ffffff; padding: 48px 5% 18px; font-size: 13px; position: relative; overflow: hidden;
-        }
-        .footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-color), var(--sky), var(--accent-color)); }
-        .footer-container { display: flex; justify-content: space-between; gap: 30px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
-        .footer-col { flex: 1 1 210px; }
-        .footer-col h3 { font-family: 'League Spartan', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 12px; color: var(--accent-color); text-transform: uppercase; display: inline-block; }
-        .footer-col h3::after { content: ''; display: block; width: 25px; height: 2px; background-color: var(--accent-color); margin-top: 4px; border-radius: 2px; }
-        .footer-col h3.sub-heading { margin-top: 18px; }
-        .footer-logo-group {
+        /* FOOTER */
+.footer {
+    background: linear-gradient(135deg, #047857 0%, #064e3b 60%, #022c22 100%);
+    color: #ffffff; padding: 48px 5% 18px; font-size: 13px; position: relative; overflow: hidden;
+}
+.footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-color), var(--sky), var(--accent-color)); }
+.footer-container { display: flex; justify-content: space-between; gap: 30px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
+.footer-col { flex: 1 1 210px; }
+.footer-col h3 { font-family: 'League Spartan', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 12px; color: var(--accent-color); text-transform: uppercase; display: inline-block; }
+.footer-col h3::after { content: ''; display: block; width: 25px; height: 2px; background-color: var(--accent-color); margin-top: 4px; border-radius: 2px; }
+.footer-col h3.sub-heading { margin-top: 18px; }
+
+/* PERBAIKAN UKURAN & POSISI LOGO FOOTER */
+.footer-logo-group {
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 14px;
+    gap: 22px;
+    margin-bottom: 16px;
     flex-wrap: wrap;
 }
 .footer-logo-group img {
-    height: 68px;
-    width: 68px;
+    height: 64px;
+    width: auto; /* Biarkan lebar menyesuaikan proporsi asli gambar */
     object-fit: contain;
-}
-.footer-logo-group img:first-child {
-    transform: scale(1.12);
+    transition: transform 0.25s ease;
     transform-origin: center;
 }
-        .footer-title { font-size: 20px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; color: #ffffff; }
-        .footer-sub-title { font-size: 14px; letter-spacing: 1px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
-        .footer-address { font-size: 13.5px; margin-top: 8px; color: rgba(255, 255, 255, 0.75); line-height: 1.6; }
-        .footer-contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-        .footer-contact-item a, .footer-contact-item span { color: rgba(255, 255, 255, 0.85); text-decoration: none; font-size: 12.5px; }
-        .footer-contact-item i {
-            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); min-width: 28px; height: 28px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; color: var(--accent-color); font-size: 12px;
-        }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 6px; }
-        .footer-links a { color: rgba(255, 255, 255, 0.75); text-decoration: none; font-size: 12.5px; }
-        .footer-links a:hover { color: var(--accent-color); }
-        .visitor-stats { list-style: none; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px; }
-        .visitor-stats li { display: flex; justify-content: space-between; margin-bottom: 6px; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); padding-bottom: 4px; font-size: 12px; color: rgba(255, 255, 255, 0.8); }
-        .visitor-stats li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .visitor-stats .val { color: var(--accent-color); font-weight: 700; font-family: 'Courier New', Courier, monospace; }
-        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 28px; padding-top: 14px; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, 0.6); }
-    </style>
+/* 1. Logo Kemenkes (diperbesar karena padding PNG-nya luas) */
+.footer-logo-group img:nth-child(1) {
+    transform: scale(1.25);
+}
+.footer-logo-group img:nth-child(1):hover {
+    transform: scale(1.33);
+}
+/* 2. Logo Kabupaten Banjarnegara (sedikit diperkecil karena bentuknya tinggi) */
+.footer-logo-group img:nth-child(2) {
+    transform: scale(0.92);
+}
+.footer-logo-group img:nth-child(2):hover {
+    transform: scale(1.0);
+}
+/* 3. Logo Puskesmas (ukuran standar) */
+.footer-logo-group img:nth-child(3) {
+    transform: scale(1.02);
+}
+.footer-logo-group img:nth-child(3):hover {
+    transform: scale(1.1);
+}
+
+.footer-title { font-size: 20px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; color: #ffffff; }
+.footer-sub-title { font-size: 14px; letter-spacing: 1px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
+.footer-address { font-size: 13.5px; margin-top: 8px; color: rgba(255, 255, 255, 0.75); line-height: 1.6; }
+.footer-contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; word-break: break-all; transition: transform 0.2s ease; }
+.footer-contact-item:hover { transform: translateX(4px); }
+.footer-contact-item a, .footer-contact-item span { color: rgba(255, 255, 255, 0.85); text-decoration: none; transition: color 0.2s ease; font-size: 12.5px; }
+.footer-contact-item a:hover { color: #ffffff; }
+.footer-contact-item i {
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); min-width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--accent-color); font-size: 12px; transition: all 0.3s ease;
+}
+.footer-contact-item:hover i { background: var(--accent-color); color: #022c22; box-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 6px; }
+.footer-links a { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: all 0.25s ease; font-size: 12.5px; display: inline-block; }
+.footer-links a:hover { color: var(--accent-color); transform: translateX(5px); }
+.footer-links a::before { content: '›'; margin-right: 6px; color: var(--accent-color); font-weight: bold; opacity: 0.6; transition: opacity 0.2s; }
+.footer-links a:hover::before { opacity: 1; }
+.visitor-stats { list-style: none; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px; }
+.visitor-stats li { display: flex; justify-content: space-between; margin-bottom: 6px; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); padding-bottom: 4px; font-size: 12px; color: rgba(255, 255, 255, 0.8); }
+.visitor-stats li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.visitor-stats .val { color: var(--accent-color); font-weight: 700; font-family: 'Courier New', Courier, monospace; letter-spacing: 0.5px; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 28px; padding-top: 14px; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, 0.6); }
+.footer-bottom a { color: rgba(255, 255, 255, 0.45); text-decoration: none; margin-left: 10px; }
+.footer-bottom a:hover { color: #fff; }    </style>
 </head>
 
 <body>

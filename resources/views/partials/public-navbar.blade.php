@@ -102,3 +102,44 @@
         </ul>
     </nav>
 </header>
+<script>
+(function () {
+    function updateJamPelayananNavbar() {
+        const sekarang = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+        const hari = sekarang.getDay();
+        const totalMenit = sekarang.getHours() * 60 + sekarang.getMinutes();
+        const jam0730 = 7 * 60 + 30;
+        const jam1030 = 10 * 60 + 30;
+        const jam1100 = 11 * 60;
+        const jam1200 = 12 * 60;
+
+        let buka = false;
+        if (hari >= 1 && hari <= 4) buka = totalMenit >= jam0730 && totalMenit < jam1200;
+        else if (hari === 5) buka = totalMenit >= jam0730 && totalMenit < jam1030;
+        else if (hari === 6) buka = totalMenit >= jam0730 && totalMenit < jam1100;
+
+        const color = buka ? '#10b981' : '#ef4444';
+        const textStatus = buka ? 'Buka (Jam Kerja)' : 'Tutup (Luar Jam Kerja)';
+
+        const dotDesktop = document.getElementById('status-dot-desktop');
+        const textDesktop = document.getElementById('status-text-desktop');
+        if (dotDesktop) dotDesktop.style.backgroundColor = color;
+        if (textDesktop) textDesktop.innerText = textStatus;
+
+        document.querySelectorAll('span, div, p').forEach(function (el) {
+            if (el.children.length === 0 && el.textContent.toLowerCase().includes('memeriksa jam kerja')) {
+                el.textContent = textStatus;
+                const prevDot = el.previousElementSibling;
+                if (prevDot) prevDot.style.backgroundColor = color;
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateJamPelayananNavbar);
+    } else {
+        updateJamPelayananNavbar();
+    }
+    setInterval(updateJamPelayananNavbar, 60000);
+})();
+</script>

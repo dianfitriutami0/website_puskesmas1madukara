@@ -25,7 +25,14 @@
             --shadow-lg: 0 25px 50px rgba(4, 120, 87, 0.25);
             --ease: cubic-bezier(.22, 1, .36, 1);
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        /* Perbaikan typo '-' menjadi '*' agar ukuran kotak & padding presisi */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
 
         body {
             min-height: 100vh;
@@ -53,8 +60,9 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%);
             animation: pulse 8s ease-in-out infinite;
+            pointer-events: none;
         }
 
         @keyframes pulse {
@@ -70,29 +78,29 @@
         }
 
         .brand-logo {
-            width: 100px;
-            height: 100px;
+            width: 104px;
+            height: 104px;
             margin: 0 auto 24px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 24px;
+            padding: 14px;
+            background: #ffffff;
+            border-radius: 26px;
             display: flex;
             align-items: center;
             justify-content: center;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+            border: 3px solid rgba(255, 204, 0, 0.65);
+            animation: float 3.5s ease-in-out infinite;
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-8px); }
         }
 
         .brand-logo img {
-            width: 70px;
-            height: 70px;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
-            filter: brightness(0) invert(1);
         }
 
         .brand-title {
@@ -102,12 +110,14 @@
             margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 2px;
+            line-height: 1.15;
         }
 
         .brand-subtitle {
             font-size: 14px;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.85);
             margin-bottom: 32px;
+            font-weight: 500;
         }
 
         .brand-features {
@@ -118,11 +128,11 @@
         .brand-features li {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             padding: 12px 0;
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.9);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .brand-features li:last-child {
@@ -130,14 +140,15 @@
         }
 
         .brand-features li i {
-            width: 32px;
-            height: 32px;
+            min-width: 34px;
+            height: 34px;
             background: rgba(255, 255, 255, 0.15);
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--accent-color);
+            font-size: 14px;
         }
 
         /* Decorative shapes */
@@ -145,6 +156,7 @@
             position: absolute;
             border-radius: 50%;
             opacity: 0.1;
+            pointer-events: none;
         }
 
         .shape-1 {
@@ -177,7 +189,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 48px;
+            padding: 48px 24px;
         }
 
         .login-card {
@@ -185,15 +197,16 @@
             max-width: 420px;
             background: #fff;
             border-radius: var(--radius);
-            padding: 40px;
+            padding: 40px 36px;
             box-shadow: var(--shadow-lg);
+            border-top: 4px solid var(--primary-color);
             animation: slideUp 0.6s var(--ease);
         }
 
         @keyframes slideUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(25px);
             }
             to {
                 opacity: 1;
@@ -203,20 +216,21 @@
 
         .login-header {
             text-align: center;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
 
         .login-header .icon {
             width: 64px;
             height: 64px;
             background: var(--mint);
-            border-radius: 16px;
+            border: 1px solid #a7f3d0;
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 16px;
             color: var(--primary-color);
-            font-size: 28px;
+            font-size: 26px;
         }
 
         .login-header h1 {
@@ -227,7 +241,7 @@
         }
 
         .login-header p {
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--muted);
         }
 
@@ -243,57 +257,85 @@
             margin-bottom: 8px;
         }
 
+        /* Perbaikan Input Wrapper & Posisi Ikon */
         .input-wrapper {
             position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
         }
 
-        .input-wrapper i {
+        /* Hanya ikon langsung di dalam input-wrapper yang ditaruh di kiri */
+        .input-wrapper > i.input-icon-left {
             position: absolute;
             left: 16px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--muted);
-            font-size: 16px;
+            font-size: 15px;
+            pointer-events: none;
+            transition: color 0.2s;
         }
 
         .form-input {
             width: 100%;
-            padding: 14px 16px 14px 48px;
+            padding: 13px 46px 13px 44px; /* Ruang kanan 46px agar teks tidak menabrak tombol mata */
             border: 2px solid var(--line);
             border-radius: var(--radius-sm);
             font-size: 14px;
             font-family: inherit;
+            color: var(--ink);
             transition: all 0.25s var(--ease);
-            background: #fff;
+            background: #f8fafc;
         }
 
         .form-input:focus {
             outline: none;
             border-color: var(--primary-color);
+            background: #fff;
             box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.1);
+        }
+
+        .input-wrapper:focus-within > i.input-icon-left {
+            color: var(--primary-color);
         }
 
         .form-input::placeholder {
             color: #94a3b8;
         }
 
+        /* Perbaikan Tombol Mata agar Pas di Dalam Kotak Kanan */
         .password-toggle {
             position: absolute;
-            right: 16px;
+            right: 10px;
             top: 50%;
             transform: translateY(-50%);
-            background: none;
+            width: 34px;
+            height: 34px;
+            background: transparent;
             border: none;
+            border-radius: 8px;
             color: var(--muted);
             cursor: pointer;
-            padding: 4px;
-            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: all 0.2s;
         }
 
         .password-toggle:hover {
             color: var(--primary-color);
+            background: var(--mint);
         }
 
+        .password-toggle i {
+            position: static;
+            transform: none;
+            pointer-events: none;
+        }
+
+        /* Perbaikan Baris Checkbox Ingat Saya */
         .form-options {
             display: flex;
             align-items: center;
@@ -302,19 +344,23 @@
         }
 
         .checkbox-wrapper {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             cursor: pointer;
-            font-size: 13px;
-            color: var(--muted);
+            font-size: 13.5px;
+            color: #475569;
+            user-select: none;
+            line-height: 1;
         }
 
         .checkbox-wrapper input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
+            margin: 0;
             accent-color: var(--primary-color);
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .forgot-link {
@@ -330,7 +376,7 @@
 
         .btn-login {
             width: 100%;
-            padding: 16px;
+            padding: 15px;
             background: linear-gradient(135deg, var(--primary-color), var(--teal));
             color: #fff;
             border: none;
@@ -344,33 +390,16 @@
             justify-content: center;
             gap: 10px;
             transition: all 0.3s var(--ease);
-            box-shadow: 0 4px 15px rgba(4, 120, 87, 0.35);
+            box-shadow: 0 6px 18px rgba(4, 120, 87, 0.3);
         }
 
         .btn-login:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(4, 120, 87, 0.45);
+            box-shadow: 0 10px 24px rgba(4, 120, 87, 0.4);
         }
 
         .btn-login:active {
             transform: translateY(0);
-        }
-
-        .login-divider {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin: 24px 0;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .login-divider::before,
-        .login-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--line);
         }
 
         .back-to-site {
@@ -384,6 +413,7 @@
             gap: 8px;
             color: var(--muted);
             font-size: 13px;
+            font-weight: 500;
             transition: color 0.2s;
         }
 
@@ -407,11 +437,14 @@
 
         .error-message i {
             font-size: 16px;
+            flex-shrink: 0;
         }
 
         /* Footer */
         .login-footer {
-            margin-top: 32px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
             text-align: center;
             font-size: 12px;
             color: var(--muted);
@@ -429,18 +462,14 @@
             }
 
             .branding-panel {
-                padding: 32px;
+                padding: 36px 24px;
                 min-height: auto;
             }
 
             .brand-logo {
-                width: 80px;
-                height: 80px;
-            }
-
-            .brand-logo img {
-                width: 55px;
-                height: 55px;
+                width: 84px;
+                height: 84px;
+                padding: 10px;
             }
 
             .brand-title {
@@ -452,7 +481,7 @@
             }
 
             .form-panel {
-                padding: 32px 24px;
+                padding: 32px 20px;
             }
 
             .login-card {
@@ -462,13 +491,13 @@
 
         @media (max-width: 480px) {
             .login-card {
-                padding: 24px 20px;
+                padding: 26px 20px;
             }
 
             .login-header .icon {
                 width: 56px;
                 height: 56px;
-                font-size: 24px;
+                font-size: 22px;
             }
 
             .login-header h1 {
@@ -487,7 +516,9 @@
 
         <div class="branding-content">
             <div class="brand-logo">
-                <img src="https://www.freepnglogos.com/uploads/logo-puskesmas-png/logo-puskesmas-lambang-baru-puskesmas-puskesmas-makale-3.png" alt="Logo Puskesmas">
+                <img src="https://puskesmasmuncan.lomboktengahkab.go.id/uploads/images/Logo_Puskesmas_Tanpa_Background.png"
+                     alt="Logo Puskesmas Madukara 1"
+                     onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/2966/2966327.png';">
             </div>
             <h2 class="brand-title">Puskesmas<br>Madukara 1</h2>
             <p class="brand-subtitle">Kabupaten Banjarnegara</p>
@@ -537,13 +568,13 @@
                 <div class="form-group">
                     <label class="form-label" for="email">Alamat Email</label>
                     <div class="input-wrapper">
-                        <i class="fa-solid fa-envelope"></i>
+                        <i class="fa-solid fa-envelope input-icon-left"></i>
                         <input type="email"
                                id="email"
                                name="email"
                                value="{{ old('email') }}"
                                class="form-input"
-                               placeholder="admin@puskesmas.go.id"
+                               placeholder="admin@puskesmas.test"
                                required
                                autofocus>
                     </div>
@@ -552,25 +583,24 @@
                 <div class="form-group">
                     <label class="form-label" for="password">Password</label>
                     <div class="input-wrapper">
-                        <i class="fa-solid fa-key"></i>
+                        <i class="fa-solid fa-key input-icon-left"></i>
                         <input type="password"
                                id="password"
                                name="password"
                                class="form-input"
                                placeholder="Masukkan password"
                                required>
-                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                        <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Tampilkan atau sembunyikan password">
                             <i class="fa-regular fa-eye" id="eye-icon"></i>
                         </button>
                     </div>
                 </div>
 
                 <div class="form-options">
-                    <label class="checkbox-wrapper">
-                        <input type="checkbox" name="remember" value="1" id="remember">
+                    <label class="checkbox-wrapper" for="remember">
+                        <input type="checkbox" name="remember" value="1" id="remember" {{ old('remember') ? 'checked' : '' }}>
                         <span>Ingat saya</span>
                     </label>
-                    {{-- <a href="#" class="forgot-link">Lupa password?</a> --}}
                 </div>
 
                 <button type="submit" class="btn-login">
@@ -582,7 +612,7 @@
             <div class="back-to-site">
                 <a href="{{ route('home') }}">
                     <i class="fa-solid fa-arrow-left"></i>
-                    Kembali ke Website
+                    <span>Kembali ke Website</span>
                 </a>
             </div>
 

@@ -48,12 +48,24 @@
 
         <div class="footer-col">
             <h3>PENGUNJUNG</h3>
-            <ul class="visitor-stats">
-                <li><span>Hari Ini:</span> <span class="val">32</span></li>
-                <li><span>Kemarin:</span> <span class="val">120</span></li>
-                <li><span>Bulan Ini:</span> <span class="val">750</span></li>
-                <li><span>Total:</span> <span class="val">25,240</span></li>
-            </ul>
+<ul class="visitor-stats">
+    <li>
+        <span>Hari Ini:</span> 
+        <span class="val">{{ number_format($visitorStats['today'] ?? 0) }}</span>
+    </li>
+    <li>
+        <span>Kemarin:</span> 
+        <span class="val">{{ number_format($visitorStats['yesterday'] ?? 0) }}</span>
+    </li>
+    <li>
+        <span>Bulan Ini:</span> 
+        <span class="val">{{ number_format($visitorStats['month'] ?? 0) }}</span>
+    </li>
+    <li>
+        <span>Total:</span> 
+        <span class="val">{{ number_format($visitorStats['total'] ?? 0) }}</span>
+    </li>
+</ul>
         </div>
     </div>
 
