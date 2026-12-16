@@ -13,6 +13,11 @@
     // Ambil data langsung dari App\Support\OperatingHours (satu sumber dengan Admin & Welcome)
     $rawClusters = \App\Support\OperatingHours::all();
 
+    // Ambil data detail ServiceType dari database (diindeks berdasarkan slug)
+    $serviceTypesBySlug = \App\Models\ServiceType::where('status', true)
+        ->get()
+        ->keyBy('slug');
+
     $subtitleMap = [
         'Klaster 2'      => 'Kesehatan Ibu, Anak & Remaja',
         'Klaster 3'      => 'Kesehatan Usia Dewasa & Lansia',
@@ -52,11 +57,18 @@
 
         $items = [];
         foreach (($c['layanan'] ?? []) as $srv) {
-            $jadwalText = $srv['jadwal'] ?? '-';
+            $namaLayanan = $srv['nama'] ?? '';
+            $srvSlug     = \Illuminate\Support\Str::slug($namaLayanan);
+            $jadwalText  = $srv['jadwal'] ?? '-';
+            $detailModel = $serviceTypesBySlug->get($srvSlug);
+
             $items[] = [
-                'nama'   => $srv['nama'] ?? '',
-                'jadwal' => $jadwalText,
-                'tipe'   => str_contains(strtolower($jadwalText), '24 jam') ? '24jam' : 'reguler',
+                'nama'       => $namaLayanan,
+                'slug'       => $srvSlug,
+                'jadwal'     => $jadwalText,
+                'tipe'       => str_contains(strtolower($jadwalText), '24 jam') ? '24jam' : 'reguler',
+                'deskripsi'  => $detailModel?->deskripsi,
+                'has_detail' => (bool) $detailModel,
             ];
         }
 
@@ -854,12 +866,17 @@
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
+            text-decoration: none;
+            color: inherit;
             transition: all 0.25s ease;
         }
         .service-row-item:hover {
             background: var(--k-soft);
             border-color: var(--k-border);
             transform: translateX(3px);
+        }
+        .service-row-item.is-clickable {
+            cursor: pointer;
         }
         @media (max-width: 520px) {
             .service-row-item {
@@ -870,8 +887,9 @@
         }
         .service-name-wrap {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 9px;
+            min-width: 0;
         }
         .service-dot {
             width: 7px;
@@ -879,12 +897,35 @@
             border-radius: 50%;
             background: var(--k-main);
             flex-shrink: 0;
+            margin-top: 6px;
         }
         .service-name {
+            display: block;
             font-size: 13px;
             font-weight: 700;
             color: var(--ink);
             line-height: 1.35;
+        }
+        .service-desc-preview {
+            display: block;
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.4;
+            margin-top: 2px;
+        }
+        .service-right-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .service-detail-arrow {
+            font-size: 11px;
+            color: var(--k-main);
+            transition: transform 0.2s ease;
+        }
+        .service-row-item.is-clickable:hover .service-detail-arrow {
+            transform: translateX(3px);
         }
 
         /* Badge Jadwal dengan Lebar Seragam & Sejajar Rapi */
@@ -1161,7 +1202,7 @@
                     <span class="section-badge"><i class="fa-solid fa-notes-medical"></i> Integrasi Layanan Primer</span>
                     <h2 class="card-heading">Jenis &amp; Jadwal Pelayanan Per Klaster</h2>
                     <p class="card-desc">
-                        Rincian jenis layanan kesehatan beserta hari pelaksanaannya di masing-masing klaster UPTD Puskesmas Madukara 1.
+                        Rincian jenis layanan kesehatan beserta hari pelaksanaannya di masing-masing klaster UPTD Puskesmas Madukara 1. Klik layanan untuk melihat informasi detail.
                     </p>
 
                     {{-- Toolbar Filter Klaster & Pencarian --}}
@@ -1200,17 +1241,42 @@
 
                                 <div class="klaster-service-list">
                                     @foreach ($klaster['items'] as $srv)
-                                        <div class="service-row-item" data-service-item>
-                                            <div class="service-name-wrap">
-                                                <span class="service-dot"></span>
-                                                <span class="service-name">{{ $srv['nama'] }}</span>
-                                            </div>
+                                        @if ($srv['has_detail'])
+                                            <a href="{{ route('service-types.show', $srv['slug']) }}"
+                                               class="service-row-item is-clickable"
+                                               data-service-item
+                                               title="Klik untuk melihat detail {{ $srv['nama'] }}">
+                                                <div class="service-name-wrap">
+                                                    <span class="service-dot"></span>
+                                                    <div>
+                                                        <span class="service-name">{{ $srv['nama'] }}</span>
+                                                        @if (!empty($srv['deskripsi']))
+                                                            <span class="service-desc-preview">{{ \Illuminate\Support\Str::limit($srv['deskripsi'], 85) }}</span>
+                                                        @endif
+                                                    </div>
+                                                </div>
 
-                                            <span class="jadwal-chip {{ $srv['tipe'] === '24jam' ? 'is-24h' : '' }}">
-                                                <span class="lbl">Jadwal</span>
-                                                <span class="val">{{ $srv['jadwal'] }}</span>
-                                            </span>
-                                        </div>
+                                                <div class="service-right-meta">
+                                                    <span class="jadwal-chip {{ $srv['tipe'] === '24jam' ? 'is-24h' : '' }}">
+                                                        <span class="lbl">Jadwal</span>
+                                                        <span class="val">{{ $srv['jadwal'] }}</span>
+                                                    </span>
+                                                    <i class="fa-solid fa-chevron-right service-detail-arrow"></i>
+                                                </div>
+                                            </a>
+                                        @else
+                                            <div class="service-row-item" data-service-item>
+                                                <div class="service-name-wrap">
+                                                    <span class="service-dot"></span>
+                                                    <span class="service-name">{{ $srv['nama'] }}</span>
+                                                </div>
+
+                                                <span class="jadwal-chip {{ $srv['tipe'] === '24jam' ? 'is-24h' : '' }}">
+                                                    <span class="lbl">Jadwal</span>
+                                                    <span class="val">{{ $srv['jadwal'] }}</span>
+                                                </span>
+                                            </div>
+                                        @endif
                                     @endforeach
                                 </div>
                             </div>

@@ -1,29 +1,30 @@
 <?php
 
+use App\Http\Controllers\Admin\ComplaintFlowController;
+use App\Http\Controllers\Admin\ComplaintMechanismController;
+use App\Http\Controllers\Admin\ComplaintWbsController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EducationalVideoController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\OperatingHourController;
 use App\Http\Controllers\Admin\OrganizationStructureController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\QuickButtonController;
 use App\Http\Controllers\Admin\SambutanController;
 use App\Http\Controllers\Admin\ServiceCharterController as AdminServiceCharterController;
 use App\Http\Controllers\Admin\ServiceQualityController;
 use App\Http\Controllers\Admin\ServiceStandardController as AdminServiceStandardController;
 use App\Http\Controllers\Admin\ServiceTypeController;
+use App\Http\Controllers\Admin\SiteSettingController;
+use App\Http\Controllers\Admin\SkmInfographicController;
 use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\NewsController;
 use App\Http\Controllers\Public\PageController;
 use App\Http\Controllers\Public\ServiceStandardController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\EducationalVideoController;
-use App\Http\Controllers\Admin\SiteSettingController;
-use App\Http\Controllers\Admin\SkmInfographicController;
-use App\Http\Controllers\Admin\ServiceCharterController;
-
-
+use App\Models\ServiceType;
 
 // ---------- Publik ----------
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -32,6 +33,7 @@ Route::get('/berita/{slug}', [\App\Http\Controllers\NewsController::class, 'show
 Route::get('/galeri', [\App\Http\Controllers\GalleryController::class, 'index'])->name('gallery.index');
 Route::get('/alur-pengaduan', [PageController::class, 'complaintFlow'])->name('complaint-flow');
 Route::get('/mekanisme-pengaduan', [PageController::class, 'complaintMechanism'])->name('complaint-mechanism');
+
 // Tentang Kami
 Route::get('/profil', [PageController::class, 'profile'])->name('profile');
 Route::get('/visi-misi', [PageController::class, 'visionMission'])->name('vision-mission');
@@ -39,7 +41,19 @@ Route::get('/struktur-organisasi', [PageController::class, 'organizationStructur
 
 // Layanan
 Route::get('/jenis-layanan', [PageController::class, 'serviceTypes'])->name('service-types.index');
-Route::get('/jenis-layanan/{slug}', [PageController::class, 'serviceTypeDetail'])->name('service-types.show');
+Route::get('/jenis-layanan/{slug}', function (string $slug) {
+    $service = ServiceType::where('slug', $slug)
+        ->where('status', true)
+        ->firstOrFail();
+
+    $otherServices = ServiceType::where('status', true)
+        ->where('id', '!=', $service->id)
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('public.service-types.show', compact('service', 'otherServices'));
+})->name('service-types.show');
 
 // Standar Layanan
 Route::get('/maklumat-layanan', [PageController::class, 'serviceCharter'])->name('service-charter');
@@ -58,40 +72,60 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Slider (4 slot)
+    // 1. BERANDA
+    // Carousel (4 slot)
     Route::get('/sliders', [SliderController::class, 'index'])->name('sliders.index');
     Route::post('/sliders/{position}', [SliderController::class, 'upsert'])
         ->whereIn('position', [1, 2, 3, 4])->name('sliders.upsert');
     Route::delete('/sliders/{position}', [SliderController::class, 'destroy'])
         ->whereIn('position', [1, 2, 3, 4])->name('sliders.destroy');
 
-    // Sambutan Kepala Puskesmas (single record)
+    // 3 Tombol di Bawah Carousel (BARU)
+    Route::get('/tombol-beranda', [QuickButtonController::class, 'edit'])->name('quick-buttons.edit');
+    Route::put('/tombol-beranda', [QuickButtonController::class, 'update'])->name('quick-buttons.update');
+
+    // Sambutan Kepala Puskesmas
     Route::get('/sambutan', [SambutanController::class, 'edit'])->name('sambutan.edit');
     Route::put('/sambutan', [SambutanController::class, 'update'])->name('sambutan.update');
 
-    // Jam pelayanan (JSON file, tanpa database)
-    Route::get('/jam-pelayanan', [OperatingHourController::class, 'edit'])->name('hours.edit');
-    Route::put('/jam-pelayanan', [OperatingHourController::class, 'update'])->name('hours.update');
+    // Video Edukasi
+    Route::get('/video-edukasi', [EducationalVideoController::class, 'index'])->name('videos.index');
+    Route::post('/video-edukasi', [EducationalVideoController::class, 'store'])->name('videos.store');
+    Route::put('/video-edukasi/{video}', [EducationalVideoController::class, 'update'])->name('videos.update');
+    Route::delete('/video-edukasi/{video}', [EducationalVideoController::class, 'destroy'])->name('videos.destroy');
 
-    // Berita & Galeri
-    Route::resource('news', AdminNewsController::class)->except('show');
-    Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');
-    Route::post('/galeri', [GalleryController::class, 'store'])->name('gallery.store');
-    Route::delete('/galeri/{gallery}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
+    // Kontak, Sosial Media & Logo
+    Route::get('/pengaturan-beranda', [SiteSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/pengaturan-beranda', [SiteSettingController::class, 'update'])->name('settings.update');
 
-    // Standar Layanan
-    Route::get('standar-layanan', [\App\Http\Controllers\Admin\ServiceStandardController::class, 'edit'])
-    ->name('service-standards.index');
-    Route::put('standar-layanan', [\App\Http\Controllers\Admin\ServiceStandardController::class, 'update'])
-    ->name('service-standards.update');
+    // Infografis SKM (tetap dipertahankan jika sewaktu-waktu diakses)
+    Route::get('/infografis-skm', [SkmInfographicController::class, 'index'])->name('skm.index');
+    Route::post('/infografis-skm', [SkmInfographicController::class, 'store'])->name('skm.store');
+    Route::delete('/infografis-skm/{skm}', [SkmInfographicController::class, 'destroy'])->name('skm.destroy');
 
-    // Profil
+    // 2. PROFIL (Dipecah 4 sub-menu)
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profiles.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profiles.update');
 
-    // Struktur Organisasi
+    Route::get('/profil/tentang', [ProfileController::class, 'editProfil'])->name('profiles.tentang.edit');
+    Route::put('/profil/tentang', [ProfileController::class, 'updateProfil'])->name('profiles.tentang.update');
+
+    Route::get('/profil/visi-misi', [ProfileController::class, 'editVisiMisi'])->name('profiles.visi-misi.edit');
+    Route::put('/profil/visi-misi', [ProfileController::class, 'updateVisiMisi'])->name('profiles.visi-misi.update');
+
+    Route::get('/profil/tata-nilai', [ProfileController::class, 'editTataNilai'])->name('profiles.tata-nilai.edit');
+    Route::put('/profil/tata-nilai', [ProfileController::class, 'updateTataNilai'])->name('profiles.tata-nilai.update');
+
+    Route::get('/profil/struktur', [ProfileController::class, 'editStruktur'])->name('profiles.struktur.edit');
+    Route::put('/profil/struktur', [ProfileController::class, 'updateStruktur'])->name('profiles.struktur.update');
+
     Route::get('/struktur-organisasi', [OrganizationStructureController::class, 'index'])->name('organization-structures.index');
     Route::put('/struktur-organisasi', [OrganizationStructureController::class, 'update'])->name('organization-structures.update');
+
+    // 3. LAYANAN
+    // Jam pelayanan
+    Route::get('/jam-pelayanan', [OperatingHourController::class, 'edit'])->name('hours.edit');
+    Route::put('/jam-pelayanan', [OperatingHourController::class, 'update'])->name('hours.update');
 
     // Jenis Layanan
     Route::get('/jenis-layanan', [ServiceTypeController::class, 'index'])->name('service-types.index');
@@ -104,35 +138,35 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('/jenis-layanan/reorder', [ServiceTypeController::class, 'reorder'])->name('service-types.reorder');
 
     // Maklumat Layanan
-   Route::get('maklumat-layanan', [\App\Http\Controllers\Admin\ServiceCharterController::class, 'edit'])
-    ->name('service-charters.edit');
-   Route::put('maklumat-layanan', [\App\Http\Controllers\Admin\ServiceCharterController::class, 'update'])
-    ->name('service-charters.update');
+    Route::get('/maklumat-layanan', [AdminServiceCharterController::class, 'edit'])->name('service-charters.edit');
+    Route::put('/maklumat-layanan', [AdminServiceCharterController::class, 'update'])->name('service-charters.update');
 
     // Mutu Pelayanan
-    Route::get('mutu-pelayanan', [\App\Http\Controllers\Admin\ServiceQualityController::class, 'edit'])
-    ->name('service-qualities.edit');
-    Route::put('mutu-pelayanan', [\App\Http\Controllers\Admin\ServiceQualityController::class, 'update'])
-    ->name('service-qualities.update');
+    Route::get('/mutu-pelayanan', [ServiceQualityController::class, 'edit'])->name('service-qualities.edit');
+    Route::put('/mutu-pelayanan', [ServiceQualityController::class, 'update'])->name('service-qualities.update');
 
-    // Video Edukasi
-    Route::get('/video-edukasi', [EducationalVideoController::class, 'index'])->name('videos.index');
-    Route::post('/video-edukasi', [EducationalVideoController::class, 'store'])->name('videos.store');
-    Route::put('/video-edukasi/{video}', [EducationalVideoController::class, 'update'])->name('videos.update');
-    Route::delete('/video-edukasi/{video}', [EducationalVideoController::class, 'destroy'])->name('videos.destroy');
+    // 4. STANDAR LAYANAN
+    Route::get('/standar-layanan', [AdminServiceStandardController::class, 'edit'])->name('service-standards.index');
+    Route::put('/standar-layanan', [AdminServiceStandardController::class, 'update'])->name('service-standards.update');
 
-    // Infografis SKM
-    Route::get('/infografis-skm', [SkmInfographicController::class, 'index'])->name('skm.index');
-    Route::post('/infografis-skm', [SkmInfographicController::class, 'store'])->name('skm.store');
-    Route::delete('/infografis-skm/{skm}', [SkmInfographicController::class, 'destroy'])->name('skm.destroy');
+    // 5. BERITA
+    Route::resource('news', AdminNewsController::class)->except('show');
 
-    // Pengaturan Beranda, Kontak & Tautan
-    Route::get('/pengaturan-beranda', [SiteSettingController::class, 'edit'])->name('settings.edit');
-    Route::put('/pengaturan-beranda', [SiteSettingController::class, 'update'])->name('settings.update');
+    // 6. GALERI
+    Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');
+    Route::post('/galeri', [GalleryController::class, 'store'])->name('gallery.store');
+    Route::delete('/galeri/{gallery}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
 
-    Route::get('/alur-pengaduan', [\App\Http\Controllers\Admin\ComplaintFlowController::class, 'edit'])->name('complaint-flow.edit');
-    Route::put('/alur-pengaduan', [\App\Http\Controllers\Admin\ComplaintFlowController::class, 'update'])->name('complaint-flow.update');
+    // 7. PENGADUAN
+    // WBS (BARU)
+    Route::get('/pengaduan-wbs', [ComplaintWbsController::class, 'edit'])->name('complaint-wbs.edit');
+    Route::put('/pengaduan-wbs', [ComplaintWbsController::class, 'update'])->name('complaint-wbs.update');
 
-    Route::get('/mekanisme-pengaduan', [\App\Http\Controllers\Admin\ComplaintMechanismController::class, 'edit'])->name('complaint-mechanism.edit');
-    Route::put('/mekanisme-pengaduan', [\App\Http\Controllers\Admin\ComplaintMechanismController::class, 'update'])->name('complaint-mechanism.update');
-    });
+    // Alur Pengaduan
+    Route::get('/alur-pengaduan', [ComplaintFlowController::class, 'edit'])->name('complaint-flow.edit');
+    Route::put('/alur-pengaduan', [ComplaintFlowController::class, 'update'])->name('complaint-flow.update');
+
+    // Mekanisme Pengaduan
+    Route::get('/mekanisme-pengaduan', [ComplaintMechanismController::class, 'edit'])->name('complaint-mechanism.edit');
+    Route::put('/mekanisme-pengaduan', [ComplaintMechanismController::class, 'update'])->name('complaint-mechanism.update');
+});

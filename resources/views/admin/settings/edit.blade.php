@@ -1,78 +1,52 @@
 @extends('layouts.admin')
 
-@section('title', 'Pengaturan Beranda, Kontak & Link')
-@section('heading', 'Pengaturan Beranda, Kontak & Tautan')
-@section('breadcrumb', 'Pengaturan Beranda')
+@section('title', 'Kontak, Sosial Media & Logo')
+@section('heading', 'Kontak, Sosial Media & Logo Instansi')
+@section('breadcrumb', 'Beranda / Kontak & Logo')
 
 @section('content')
 <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
     @csrf
     @method('PUT')
 
-    {{-- 1. Tautan Survei & Pengaduan (Bagian Bawah Beranda) --}}
+    {{-- 1. Upload Logo Instansi (Langsung Tampil di Atas) --}}
     <div class="card" style="margin-bottom:24px;">
         <div class="card-header">
-            <h2 class="card-title"><i class="fa-solid fa-bullhorn"></i> Tautan Survei Kepuasan &amp; Pengaduan (3 Kolom Bawah)</h2>
+            <h2 class="card-title"><i class="fa-solid fa-image"></i> Logo Instansi (Header &amp; Footer)</h2>
         </div>
-        <div class="grid grid-2">
+        <div class="grid grid-4">
             <div class="form-group">
-                <label class="form-label">URL SP4N LAPOR!</label>
-                <input type="url" name="span_lapor_url" class="form-input" value="{{ $settings['span_lapor_url'] ?? 'https://www.lapor.go.id/instansi/pemerintah-kabupaten-banjarnegara' }}">
+                <label class="form-label">Logo Puskesmas</label>
+                <input type="file" name="logo_puskesmas" class="form-input" accept="image/*">
+                @if(!empty($settings['logo_puskesmas']))
+                    <img src="{{ asset('storage/' . $settings['logo_puskesmas']) }}" class="thumb" style="margin-top:8px;">
+                @endif
             </div>
             <div class="form-group">
-                <label class="form-label">Link Google Form Survei Kepuasan Masyarakat (SKM)</label>
-                <input type="url" name="skm_form_url" class="form-input" value="{{ $settings['skm_form_url'] ?? '' }}" placeholder="https://forms.gle/...">
+                <label class="form-label">Logo Kemenkes</label>
+                <input type="file" name="logo_kemenkes" class="form-input" accept="image/*">
+                @if(!empty($settings['logo_kemenkes']))
+                    <img src="{{ asset('storage/' . $settings['logo_kemenkes']) }}" class="thumb" style="margin-top:8px;">
+                @endif
             </div>
             <div class="form-group">
-                <label class="form-label">Judul Tombol SKM</label>
-                <input type="text" name="skm_btn_title" class="form-input" value="{{ $settings['skm_btn_title'] ?? 'Survey Kepuasan Masyarakat' }}">
+                <label class="form-label">Logo Kab. Banjarnegara</label>
+                <input type="file" name="logo_kabupaten" class="form-input" accept="image/*">
+                @if(!empty($settings['logo_kabupaten']))
+                    <img src="{{ asset('storage/' . $settings['logo_kabupaten']) }}" class="thumb" style="margin-top:8px;">
+                @endif
             </div>
             <div class="form-group">
-                <label class="form-label">Subjudul Tombol SKM (Periode Bulan)</label>
-                <input type="text" name="skm_btn_sub" class="form-input" value="{{ $settings['skm_btn_sub'] ?? 'Bulan November • Isi Sekarang' }}">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Link Form Pengaduan &amp; Saran</label>
-                <input type="url" name="aduan_form_url" class="form-input" value="{{ $settings['aduan_form_url'] ?? '' }}" placeholder="https://forms.gle/...">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Link Form / Kanal Lapor Korupsi (WBS)</label>
-                <input type="url" name="wbs_form_url" class="form-input" value="{{ $settings['wbs_form_url'] ?? 'https://www.lapor.go.id/instansi/pemerintah-kabupaten-banjarnegara' }}">
+                <label class="form-label">Logo SP4N LAPOR!</label>
+                <input type="file" name="logo_span_lapor" class="form-input" accept="image/*">
+                @if(!empty($settings['logo_span_lapor']))
+                    <img src="{{ asset('storage/' . $settings['logo_span_lapor']) }}" class="thumb" style="margin-top:8px;">
+                @endif
             </div>
         </div>
     </div>
 
-    {{-- 2. Kartu Akses Cepat (3 Kartu di Bawah Slider) --}}
-    <div class="card" style="margin-bottom:24px;">
-        <div class="card-header">
-            <h2 class="card-title"><i class="fa-solid fa-bolt"></i> 3 Kartu Akses Cepat (Bawah Slider Utama)</h2>
-        </div>
-        <div class="grid grid-3">
-            <div>
-                <h4 style="margin-bottom:12px; color:var(--primary-color);">Kartu 1 (Pendaftaran Online)</h4>
-                <div class="form-group"><label class="form-label">Badge</label><input type="text" name="qa1_badge" class="form-input" value="{{ $settings['qa1_badge'] ?? 'Antrean Digital' }}"></div>
-                <div class="form-group"><label class="form-label">Judul</label><input type="text" name="qa1_title" class="form-input" value="{{ $settings['qa1_title'] ?? 'Pendaftaran Online' }}"></div>
-                <div class="form-group"><label class="form-label">Deskripsi</label><input type="text" name="qa1_desc" class="form-input" value="{{ $settings['qa1_desc'] ?? 'Ambil nomor antrean poli dari rumah via aplikasi Mobile JKN.' }}"></div>
-                <div class="form-group"><label class="form-label">Link Tujuan</label><input type="text" name="qa1_url" class="form-input" value="{{ $settings['qa1_url'] ?? '#panduan-jkn' }}"></div>
-            </div>
-            <div>
-                <h4 style="margin-bottom:12px; color:#2563eb;">Kartu 2 (Jadwal Klaster)</h4>
-                <div class="form-group"><label class="form-label">Badge</label><input type="text" name="qa2_badge" class="form-input" value="{{ $settings['qa2_badge'] ?? 'Integrasi Layanan Primer' }}"></div>
-                <div class="form-group"><label class="form-label">Judul</label><input type="text" name="qa2_title" class="form-input" value="{{ $settings['qa2_title'] ?? 'Jadwal Pelayanan Klaster' }}"></div>
-                <div class="form-group"><label class="form-label">Deskripsi</label><input type="text" name="qa2_desc" class="form-input" value="{{ $settings['qa2_desc'] ?? 'Cek jadwal poli dan pelayanan kesehatan sesuai klaster.' }}"></div>
-                <div class="form-group"><label class="form-label">Link Tujuan</label><input type="text" name="qa2_url" class="form-input" value="{{ $settings['qa2_url'] ?? '#jam-pelayanan' }}"></div>
-            </div>
-            <div>
-                <h4 style="margin-bottom:12px; color:#dc2626;">Kartu 3 (Gawat Darurat)</h4>
-                <div class="form-group"><label class="form-label">Badge</label><input type="text" name="qa3_badge" class="form-input" value="{{ $settings['qa3_badge'] ?? 'Siaga 24 Jam' }}"></div>
-                <div class="form-group"><label class="form-label">Judul</label><input type="text" name="qa3_title" class="form-input" value="{{ $settings['qa3_title'] ?? 'Layanan Gawat Darurat' }}"></div>
-                <div class="form-group"><label class="form-label">Deskripsi</label><input type="text" name="qa3_desc" class="form-input" value="{{ $settings['qa3_desc'] ?? 'Unit Gawat Darurat, Persalinan & Ambulans siap 24 Jam.' }}"></div>
-                <div class="form-group"><label class="form-label">Link Tujuan</label><input type="text" name="qa3_url" class="form-input" value="{{ $settings['qa3_url'] ?? '#kontak' }}"></div>
-            </div>
-        </div>
-    </div>
-
-    {{-- 3. Identitas, Kontak, Sosial Media & Peta --}}
+    {{-- 2. Identitas, Kontak, Sosial Media & Peta --}}
     <div class="card" style="margin-bottom:24px;">
         <div class="card-header">
             <h2 class="card-title"><i class="fa-solid fa-address-book"></i> Kontak, Sosial Media &amp; Peta Lokasi</h2>
@@ -125,46 +99,9 @@
         </div>
     </div>
 
-    {{-- 4. Upload Logo Instansi --}}
-    <div class="card" style="margin-bottom:24px;">
-        <div class="card-header">
-            <h2 class="card-title"><i class="fa-solid fa-image"></i> Upload Logo Instansi (Header &amp; Footer)</h2>
-        </div>
-        <div class="grid grid-4">
-            <div class="form-group">
-                <label class="form-label">Logo Puskesmas</label>
-                <input type="file" name="logo_puskesmas" class="form-input" accept="image/*">
-                @if(!empty($settings['logo_puskesmas']))
-                    <img src="{{ asset('storage/' . $settings['logo_puskesmas']) }}" class="thumb" style="margin-top:8px;">
-                @endif
-            </div>
-            <div class="form-group">
-                <label class="form-label">Logo Kemenkes</label>
-                <input type="file" name="logo_kemenkes" class="form-input" accept="image/*">
-                @if(!empty($settings['logo_kemenkes']))
-                    <img src="{{ asset('storage/' . $settings['logo_kemenkes']) }}" class="thumb" style="margin-top:8px;">
-                @endif
-            </div>
-            <div class="form-group">
-                <label class="form-label">Logo Kab. Banjarnegara</label>
-                <input type="file" name="logo_kabupaten" class="form-input" accept="image/*">
-                @if(!empty($settings['logo_kabupaten']))
-                    <img src="{{ asset('storage/' . $settings['logo_kabupaten']) }}" class="thumb" style="margin-top:8px;">
-                @endif
-            </div>
-            <div class="form-group">
-                <label class="form-label">Logo SP4N LAPOR!</label>
-                <input type="file" name="logo_span_lapor" class="form-input" accept="image/*">
-                @if(!empty($settings['logo_span_lapor']))
-                    <img src="{{ asset('storage/' . $settings['logo_span_lapor']) }}" class="thumb" style="margin-top:8px;">
-                @endif
-            </div>
-        </div>
-    </div>
-
     <div style="display:flex; justify-content:flex-end;">
         <button type="submit" class="btn btn-primary" style="padding:14px 32px; font-size:14px;">
-            <i class="fa-solid fa-save"></i> Simpan Semua Pengaturan
+            <i class="fa-solid fa-save"></i> Simpan Kontak &amp; Logo
         </button>
     </div>
 </form>

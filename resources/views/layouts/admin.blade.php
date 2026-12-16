@@ -162,9 +162,15 @@
             border-left: 3px solid transparent;
             margin-bottom: 3px;
             white-space: nowrap;
+            width: 100%;
+            background: transparent;
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            text-align: left;
         }
 
-        .nav-item i {
+        .nav-item i:first-child {
             width: 20px;
             flex-shrink: 0;
             text-align: center;
@@ -184,7 +190,87 @@
             border-left-color: var(--accent-color);
         }
 
-        .nav-item.active i {
+        .nav-item.active i:first-child {
+            color: var(--accent-color);
+            opacity: 1;
+        }
+
+        /* =========================================================
+           DROPDOWN / ACCORDION SUB-MENU SIDEBAR
+        ========================================================= */
+        .nav-group {
+            margin-bottom: 3px;
+        }
+
+        .nav-group-toggle {
+            justify-content: space-between;
+            margin-bottom: 0;
+        }
+
+        .nav-group-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .nav-chevron {
+            font-size: 10.5px;
+            opacity: 0.7;
+            transition: transform 0.25s var(--ease);
+            flex-shrink: 0;
+        }
+
+        .nav-group.open .nav-chevron {
+            transform: rotate(180deg);
+        }
+
+        .nav-submenu {
+            display: none;
+            flex-direction: column;
+            gap: 2px;
+            padding: 4px 0 6px 14px;
+            margin-left: 16px;
+            border-left: 1px dashed rgba(167, 243, 208, 0.28);
+        }
+
+        .nav-group.open .nav-submenu {
+            display: flex;
+        }
+
+        .nav-subitem {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.74);
+            font-size: 12.3px;
+            font-weight: 500;
+            border-radius: 9px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-subitem i {
+            width: 16px;
+            flex-shrink: 0;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .nav-subitem:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .nav-subitem.active {
+            background: rgba(251, 191, 36, 0.16);
+            color: #fde68a;
+            font-weight: 600;
+        }
+
+        .nav-subitem.active i {
             color: var(--accent-color);
             opacity: 1;
         }
@@ -236,8 +322,10 @@
         body.sidebar-collapsed .sidebar-brand-text,
         body.sidebar-collapsed .nav-category,
         body.sidebar-collapsed .nav-item span,
+        body.sidebar-collapsed .nav-chevron,
+        body.sidebar-collapsed .nav-submenu,
         body.sidebar-collapsed .logout-btn span {
-            display: none;
+            display: none !important;
         }
         body.sidebar-collapsed .sidebar-brand {
             justify-content: center;
@@ -247,6 +335,9 @@
             justify-content: center;
             padding: 11px;
             border-left-width: 0;
+        }
+        body.sidebar-collapsed .nav-group-label {
+            justify-content: center;
         }
         body.sidebar-collapsed .nav-item.active {
             background: rgba(251, 191, 36, 0.22);
@@ -288,7 +379,6 @@
             min-width: 0;
         }
 
-        /* TOMBOL HAMBURGER COMPACT (PADDING RAPI & TIDAK TERLALU BESAR) */
         .hamburger-btn {
             width: 38px;
             height: 38px;
@@ -646,25 +736,32 @@
 </head>
 <body>
 @php
-    $menus = [
-        ['admin.dashboard',                     'Dashboard',              'admin.dashboard',                'fa-gauge'],
-        ['admin.settings.edit',                 'Beranda, Kontak & Link', 'admin.settings.*',               'fa-sliders'],
-        ['admin.sliders.index',                 'Slider Utama',           'admin.sliders.*',                'fa-images'],
-        ['admin.sambutan.edit',                 'Sambutan Kepala',        'admin.sambutan.*',               'fa-user-doctor'],
-        ['admin.hours.edit',                    'Jam Pelayanan',          'admin.hours.*',                  'fa-clock'],
-        ['admin.news.index',                    'Berita & Kegiatan',      'admin.news.*',                   'fa-newspaper'],
-        ['admin.videos.index',                  'Video Edukasi',          'admin.videos.*',                 'fa-youtube'],
-        ['admin.gallery.index',                 'Galeri Foto',            'admin.gallery.*',                'fa-photo-film'],
-        ['admin.skm.index',                     'Poster Infografis SKM',  'admin.skm.*',                    'fa-chart-pie'],
-        ['admin.profiles.edit',                 'Profil & Visi Misi',     'admin.profiles.*',               'fa-building'],
-        ['admin.organization-structures.index', 'Struktur Organisasi',    'admin.organization-structures.*', 'fa-sitemap'],
-        ['admin.service-types.index',           'Jenis Layanan',          'admin.service-types.*',          'fa-stethoscope'],
-        ['admin.service-standards.index',       'Standar Layanan',        'admin.service-standards.*',      'fa-list-check'],
-        ['admin.service-charters.edit',         'Maklumat Layanan',       'admin.service-charters.*',       'fa-scroll'],
-        ['admin.service-qualities.edit',        'Mutu Pelayanan',         'admin.service-qualities.*',      'fa-award'],
-        ['admin.complaint-flow.edit',           'Alur Pengaduan',         'admin.complaint-flow.*',         'fa-diagram-project'],
-        ['admin.complaint-mechanism.edit',      'Mekanisme Pengaduan',    'admin.complaint-mechanism.*',    'fa-clipboard-check'],
-    ];
+    // Cek status aktif untuk setiap grup dropdown
+    $isBerandaActive = request()->routeIs(
+        'admin.sliders.*',
+        'admin.quick-buttons.*',
+        'admin.sambutan.*',
+        'admin.videos.*',
+        'admin.settings.*'
+    );
+
+    $isProfilActive = request()->routeIs(
+        'admin.profiles.*',
+        'admin.organization-structures.*'
+    );
+
+    $isLayananActive = request()->routeIs(
+        'admin.hours.*',
+        'admin.service-types.*',
+        'admin.service-charters.*',
+        'admin.service-qualities.*'
+    );
+
+    $isPengaduanActive = request()->routeIs(
+        'admin.complaint-wbs.*',
+        'admin.complaint-flow.*',
+        'admin.complaint-mechanism.*'
+    );
 @endphp
 
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
@@ -682,14 +779,178 @@
 
         <nav class="sidebar-nav" id="sidebar-nav">
             <div class="nav-category">Menu Utama</div>
-            @foreach ($menus as [$route, $label, $pattern, $icon])
-                <a href="{{ route($route) }}"
-                   title="{{ $label }}"
-                   class="nav-item {{ request()->routeIs($pattern) ? 'active' : '' }}">
-                    <i class="fa-solid {{ $icon }}"></i>
-                    <span>{{ $label }}</span>
-                </a>
-            @endforeach
+
+            {{-- Dashboard --}}
+            <a href="{{ route('admin.dashboard') }}"
+               title="Dashboard"
+               class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                <i class="fa-solid fa-gauge"></i>
+                <span>Dashboard</span>
+            </a>
+
+            {{-- 1. BERANDA (Dropdown) --}}
+            <div class="nav-group {{ $isBerandaActive ? 'open' : '' }}">
+                <button type="button"
+                        class="nav-item nav-group-toggle {{ $isBerandaActive ? 'active' : '' }}"
+                        title="Beranda">
+                    <div class="nav-group-label">
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <span>Beranda</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                </button>
+                <div class="nav-submenu">
+                    <a href="{{ route('admin.sliders.index') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.sliders.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-images"></i>
+                        <span>Carousel</span>
+                    </a>
+                    <a href="{{ route('admin.quick-buttons.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.quick-buttons.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>3 Tombol di Bawahnya</span>
+                    </a>
+                    <a href="{{ route('admin.sambutan.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.sambutan.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span>Sambutan</span>
+                    </a>
+                    <a href="{{ route('admin.videos.index') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.videos.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-video"></i>
+                        <span>Video Edukasi</span>
+                    </a>
+                    <a href="{{ route('admin.settings.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-address-book"></i>
+                        <span>Kontak, Sosmed &amp; Logo</span>
+                    </a>
+                </div>
+            </div>
+
+            {{-- 2. PROFIL (Dropdown) --}}
+            <div class="nav-group {{ $isProfilActive ? 'open' : '' }}">
+                <button type="button"
+                        class="nav-item nav-group-toggle {{ $isProfilActive ? 'active' : '' }}"
+                        title="Profil">
+                    <div class="nav-group-label">
+                        <i class="fa-solid fa-building"></i>
+                        <span>Profil</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                </button>
+                <div class="nav-submenu">
+                    <a href="{{ route('admin.profiles.tentang.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.profiles.tentang.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-hospital"></i>
+                        <span>Profil</span>
+                    </a>
+                    <a href="{{ route('admin.profiles.visi-misi.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.profiles.visi-misi.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <span>Visi, Misi &amp; Motto</span>
+                    </a>
+                    <a href="{{ route('admin.profiles.tata-nilai.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.profiles.tata-nilai.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-gem"></i>
+                        <span>Tata Nilai</span>
+                    </a>
+                    <a href="{{ route('admin.profiles.struktur.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.profiles.struktur.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-sitemap"></i>
+                        <span>Struktur</span>
+                    </a>
+                </div>
+            </div>
+
+            {{-- 3. LAYANAN (Dropdown) --}}
+            <div class="nav-group {{ $isLayananActive ? 'open' : '' }}">
+                <button type="button"
+                        class="nav-item nav-group-toggle {{ $isLayananActive ? 'active' : '' }}"
+                        title="Layanan">
+                    <div class="nav-group-label">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        <span>Layanan</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                </button>
+                <div class="nav-submenu">
+                    <a href="{{ route('admin.hours.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.hours.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Jam Pelayanan</span>
+                    </a>
+                    <a href="{{ route('admin.service-types.index') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.service-types.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>Jenis Pelayanan</span>
+                    </a>
+                    <a href="{{ route('admin.service-charters.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.service-charters.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span>Maklumat</span>
+                    </a>
+                    <a href="{{ route('admin.service-qualities.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.service-qualities.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Mutu</span>
+                    </a>
+                </div>
+            </div>
+
+            {{-- 4. STANDAR LAYANAN --}}
+            <a href="{{ route('admin.service-standards.index') }}"
+               title="Standar Layanan"
+               class="nav-item {{ request()->routeIs('admin.service-standards.*') ? 'active' : '' }}">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Standar Layanan</span>
+            </a>
+
+            {{-- 5. BERITA --}}
+            <a href="{{ route('admin.news.index') }}"
+               title="Berita"
+               class="nav-item {{ request()->routeIs('admin.news.*') ? 'active' : '' }}">
+                <i class="fa-solid fa-newspaper"></i>
+                <span>Berita</span>
+            </a>
+
+            {{-- 6. GALERI --}}
+            <a href="{{ route('admin.gallery.index') }}"
+               title="Galeri"
+               class="nav-item {{ request()->routeIs('admin.gallery.*') ? 'active' : '' }}">
+                <i class="fa-solid fa-photo-film"></i>
+                <span>Galeri</span>
+            </a>
+
+            {{-- 7. PENGADUAN (Dropdown) --}}
+            <div class="nav-group {{ $isPengaduanActive ? 'open' : '' }}">
+                <button type="button"
+                        class="nav-item nav-group-toggle {{ $isPengaduanActive ? 'active' : '' }}"
+                        title="Pengaduan">
+                    <div class="nav-group-label">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Pengaduan</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                </button>
+                <div class="nav-submenu">
+                    <a href="{{ route('admin.complaint-wbs.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.complaint-wbs.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>WBS</span>
+                    </a>
+                    <a href="{{ route('admin.complaint-flow.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.complaint-flow.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        <span>Alur</span>
+                    </a>
+                    <a href="{{ route('admin.complaint-mechanism.edit') }}"
+                       class="nav-subitem {{ request()->routeIs('admin.complaint-mechanism.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Mekanisme</span>
+                    </a>
+                </div>
+            </div>
 
             <div class="nav-divider"></div>
 
@@ -816,6 +1077,19 @@
         backdrop?.addEventListener('click', function () {
             sidebar.classList.remove('open');
             backdrop.classList.remove('show');
+        });
+
+        // 4. Accordion / Dropdown Menu Samping
+        document.querySelectorAll('.nav-group-toggle').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                // Jika sidebar sedang mode mini (compact), buka dulu agar sub-menu terlihat
+                if (window.innerWidth > 768 && document.body.classList.contains('sidebar-collapsed')) {
+                    document.body.classList.remove('sidebar-collapsed');
+                    localStorage.setItem('adminSidebarCollapsed', '0');
+                }
+                const group = btn.closest('.nav-group');
+                group.classList.toggle('open');
+            });
         });
     });
 </script>
