@@ -2682,8 +2682,17 @@
    
         <div class="quick-access-grid">
             
-            <!-- Kartu 1: Pendaftaran Online -> Halaman Download Mobile JKN -->
-            <a href="https://play.google.com/store/apps/details?id=app.bpjs.mobile" target="_blank" rel="noopener noreferrer" class="qa-card qa-teal">
+            <!-- Kartu 1: Pendaftaran Online (Dinamis dari Admin, Nonaktif jika Link Kosong) -->
+            @php
+                $qa1Link = trim($settings['qa1_url'] ?? '');
+                $hasQa1Link = !empty($qa1Link) && $qa1Link !== '#';
+            @endphp
+
+            @if($hasQa1Link)
+                <a href="{{ $qa1Link }}" target="_blank" rel="noopener noreferrer" class="qa-card qa-teal">
+            @else
+                <div class="qa-card qa-teal" style="cursor: default;">
+            @endif
                 <div class="qa-bg-decor"></div>
                 <div class="qa-card-bar"></div>
                 <div class="qa-content-flex">
@@ -2691,18 +2700,24 @@
                         <i class="fa-solid fa-mobile-screen-button"></i>
                     </div>
                     <div class="qa-text-box">
-                        <span class="qa-badge">Antrean Digital</span>
-                        <h3 class="qa-title">Pendaftaran Online</h3>
-                        <p class="qa-desc">Ambil nomor antrean poli dari rumah via aplikasi Mobile JKN.</p>
+                        <span class="qa-badge">{{ $settings['qa1_badge'] ?? 'Antrean Digital' }}</span>
+                        <h3 class="qa-title">{{ $settings['qa1_title'] ?? 'Pendaftaran Online' }}</h3>
+                        <p class="qa-desc">{{ $settings['qa1_desc'] ?? 'Ambil nomor antrean poli dari rumah via aplikasi Mobile JKN.' }}</p>
                     </div>
-                    <div class="qa-arrow">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
+                    @if($hasQa1Link)
+                        <div class="qa-arrow">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    @endif
                 </div>
-            </a>
+            @if($hasQa1Link)
+                </a>
+            @else
+                </div>
+            @endif
 
-            <!-- Kartu 2: Jadwal Pelayanan Klaster -> Scroll ke Bagian Jadwal -->
-            <a href="#jam-pelayanan" class="qa-card qa-blue">
+            <!-- Kartu 2: Jadwal Pelayanan Klaster (Tetap Scroll ke #jam-pelayanan) -->
+            <a href="{{ $settings['qa2_url'] ?? '#jam-pelayanan' }}" class="qa-card qa-blue">
                 <div class="qa-bg-decor"></div>
                 <div class="qa-card-bar"></div>
                 <div class="qa-content-flex">
@@ -2710,9 +2725,9 @@
                         <i class="fa-solid fa-calendar-check"></i>
                     </div>
                     <div class="qa-text-box">
-                        <span class="qa-badge">Integrasi Layanan Primer</span>
-                        <h3 class="qa-title">Jadwal Pelayanan Klaster</h3>
-                        <p class="qa-desc">Cek jadwal poli dan pelayanan kesehatan sesuai klaster.</p>
+                        <span class="qa-badge">{{ $settings['qa2_badge'] ?? 'Integrasi Layanan Primer' }}</span>
+                        <h3 class="qa-title">{{ $settings['qa2_title'] ?? 'Jadwal Pelayanan Klaster' }}</h3>
+                        <p class="qa-desc">{{ $settings['qa2_desc'] ?? 'Cek jadwal poli dan pelayanan kesehatan sesuai klaster.' }}</p>
                     </div>
                     <div class="qa-arrow">
                         <i class="fa-solid fa-chevron-right"></i>
@@ -2720,7 +2735,7 @@
                 </div>
             </a>
 
-            <!-- Kartu 3: Layanan Gawat Darurat -> Buka Pop-up WhatsApp -->
+            <!-- Kartu 3: Layanan Gawat Darurat (Tetap Buka Pop-up WhatsApp Darurat) -->
             <a href="javascript:void(0)" onclick="openEmergencyModal()" class="qa-card qa-red">
                 <div class="qa-bg-decor"></div>
                 <div class="qa-card-bar"></div>
@@ -2729,17 +2744,16 @@
                         <i class="fa-solid fa-truck-medical"></i>
                     </div>
                     <div class="qa-text-box">
-                        <span class="qa-badge">
-                            <span class="pulse-dot"></span> Siaga 24 Jam
-                        </span>
-                        <h3 class="qa-title">Layanan Gawat Darurat</h3>
-                        <p class="qa-desc">Unit Gawat Darurat, Persalinan & Ambulans siap 24 Jam.</p>
+                        <span class="qa-badge">{{ $settings['qa3_badge'] ?? 'Siaga 24 Jam' }}</span>
+                        <h3 class="qa-title">{{ $settings['qa3_title'] ?? 'Layanan Gawat Darurat' }}</h3>
+                        <p class="qa-desc">{{ $settings['qa3_desc'] ?? 'Unit Gawat Darurat, Persalinan & Ambulans siap 24 Jam.' }}</p>
                     </div>
                     <div class="qa-arrow">
                         <i class="fa-solid fa-chevron-right"></i>
                     </div>
                 </div>
             </a>
+
         </div>
     </section>
 

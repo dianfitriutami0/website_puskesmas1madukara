@@ -79,11 +79,13 @@
         }
 
         .sidebar-brand img {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             flex-shrink: 0;
             object-fit: contain;
-            filter: brightness(0) invert(1);
+            background: rgba(255, 255, 255, 0.92);
+            padding: 4px;
+            border-radius: 10px;
         }
 
         .sidebar-brand-text {
@@ -780,13 +782,7 @@
         <nav class="sidebar-nav" id="sidebar-nav">
             <div class="nav-category">Menu Utama</div>
 
-            {{-- Dashboard --}}
-            <a href="{{ route('admin.dashboard') }}"
-               title="Dashboard"
-               class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <i class="fa-solid fa-gauge"></i>
-                <span>Dashboard</span>
-            </a>
+            
 
             {{-- 1. BERANDA (Dropdown) --}}
             <div class="nav-group {{ $isBerandaActive ? 'open' : '' }}">
@@ -808,7 +804,7 @@
                     <a href="{{ route('admin.quick-buttons.edit') }}"
                        class="nav-subitem {{ request()->routeIs('admin.quick-buttons.*') ? 'active' : '' }}">
                         <i class="fa-solid fa-bolt"></i>
-                        <span>3 Tombol di Bawahnya</span>
+                        <span>Tombol Cepat</span>
                     </a>
                     <a href="{{ route('admin.sambutan.edit') }}"
                        class="nav-subitem {{ request()->routeIs('admin.sambutan.*') ? 'active' : '' }}">

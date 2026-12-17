@@ -11,7 +11,7 @@
 
     <div class="card" style="margin-bottom:24px;">
         <div class="card-header">
-            <h2 class="card-title"><i class="fa-solid fa-bolt"></i> Pengaturan 3 Kartu Akses Cepat (Bawah Slider Utama)</h2>
+            <h2 class="card-title"><i class="fa-solid fa-bolt"></i> Pengaturan 3 Tombol Akses Cepat</h2>
         </div>
         <div class="grid grid-3">
             <div>
@@ -19,7 +19,10 @@
                 <div class="form-group"><label class="form-label">Badge</label><input type="text" name="qa1_badge" class="form-input" value="{{ $settings['qa1_badge'] ?? 'Antrean Digital' }}"></div>
                 <div class="form-group"><label class="form-label">Judul</label><input type="text" name="qa1_title" class="form-input" value="{{ $settings['qa1_title'] ?? 'Pendaftaran Online' }}"></div>
                 <div class="form-group"><label class="form-label">Deskripsi</label><input type="text" name="qa1_desc" class="form-input" value="{{ $settings['qa1_desc'] ?? 'Ambil nomor antrean poli dari rumah via aplikasi Mobile JKN.' }}"></div>
-                <div class="form-group"><label class="form-label">Link Tujuan</label><input type="text" name="qa1_url" class="form-input" value="{{ $settings['qa1_url'] ?? '#panduan-jkn' }}"></div>
+                <div class="form-group">
+    <label class="form-label">Link Tujuan</label>
+    <input type="text" name="qa1_url" class="form-input" placeholder="Kosongkan jika belum ada link" value="{{ $settings['qa1_url'] ?? '' }}">
+</div>
             </div>
             <div>
                 <h4 style="margin-bottom:12px; color:#2563eb;">Tombol 2 (Jadwal Klaster)</h4>
